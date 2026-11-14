@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.24)
+project(WindowShade VERSION 0.1.0 LANGUAGES CXX)
+if(NOT WIN32)
+  message(FATAL_ERROR "Windows SDK and MSVC are required")
+endif()
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+add_compile_definitions(UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+add_compile_options(/W4 /permissive- /utf-8 /EHsc)
+find_program(FXC fxc PATHS "C:/Program Files (x86)/Windows Kits/10/bin/${CMAKE_VS_WINDOWS_TARGET_PLATFORM_VERSION}/x64" REQUIRED)
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
+foreach(STAGE IN ITEMS vs ps)
+  string(TOUPPER "${STAGE}" ENTRY)
+  add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/generated/${STAGE}.h"
+    COMMAND "${FXC}" /nologo /O3 /T ${STAGE}_5_0 /E ${ENTRY} /Vn ${STAGE}_bytes
+      /Fh "${CMAKE_CURRENT_BINARY_DIR}/generated/${STAGE}.h" "${CMAKE_CURRENT_SOURCE_DIR}/src/transform.hlsl"
+    DEPENDS src/transform.hlsl VERBATIM)
+endforeach()
+add_executable(WindowShade.Poc WIN32 src/poc.cpp src/app.manifest
+  "${CMAKE_CURRENT_BINARY_DIR}/generated/vs.h" "${CMAKE_CURRENT_BINARY_DIR}/generated/ps.h")
+target_include_directories(WindowShade.Poc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
+target_link_libraries(WindowShade.Poc PRIVATE d3d11 dxgi dcomp dwmapi windowsapp psapi shell32 wtsapi32)
+add_executable(WindowShade.Fixture WIN32 tools/fixture.cpp src/app.manifest)
+target_link_libraries(WindowShade.Fixture PRIVATE comctl32 shell32)

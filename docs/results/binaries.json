@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-14",
+  "configuration": "Release x64",
+  "captureBuffers": 1,
+  "outputBuffers": 2,
+  "binaries": [
+    {
+      "name": "WindowShade.Poc.exe",
+      "bytes": 102400,
+      "sha256": "13D57E2D9EAF1F64379F52509C8BFF011B18FC3565265A036C9756E390E7A401"
+    },
+    {
+      "name": "WindowShade.Fixture.exe",
+      "bytes": 22528,
+      "sha256": "100424F038ADEB6AC31835BC9C9B066D3E466D4A96F388DE28EB0AEF50754621"
+    }
+  ]
+}
