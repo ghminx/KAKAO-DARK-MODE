@@ -1,0 +1,27 @@
+[
+  {
+    "file": "build/Release/WindowShade.exe",
+    "bytes": 215040,
+    "sha256": "C1497A4E3AB7D0AF5C4DA48FDDA4473A079714317AE642BB7B7D77E5FED33ABF"
+  },
+  {
+    "file": "build/Release/WindowShade.MotionBaseline.exe",
+    "bytes": 200192,
+    "sha256": "F68FEDBE073C505BBCAD80CD72D615DF76FA66E742CC4906610F539D2CE406D1"
+  },
+  {
+    "file": "build/Release/WindowShade.MediaCheck.exe",
+    "bytes": 65024,
+    "sha256": "EEC03F606F076E6232975D26003A7BC4E27D1CFD9E9FE5AF37CFC0D232221C8F"
+  },
+  {
+    "file": "build/Release/WindowShade.MultiCheck.exe",
+    "bytes": 105472,
+    "sha256": "E9F5DA55DD1A840EAFF71D3F905FB9862A2A5C07BEEEC845F6D8A649D933D9EA"
+  },
+  {
+    "file": "build/Release/WindowShade.ColorCheck.exe",
+    "bytes": 38400,
+    "sha256": "C8C10A5A0554317E4E4DAE4A142CE627A6359CDBA1E9C94FA3D1780BC9C8A730"
+  }
+]

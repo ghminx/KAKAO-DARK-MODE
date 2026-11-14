@@ -24,6 +24,10 @@ Windows 카카오톡에 모바일 다크모드 색상을 자동 적용하는 C++
 
 사용량 막대·창 선택·미리보기·수동 영역 메뉴를 일반 화면에서 제거함. 메시지 발송·키보드 후킹·입력 중계·카카오톡 파일/DB/프로세스 메모리 변경을 수행하지 않음.
 
+창 위치 이벤트를 먼저 처리하여 이동 시 뒤따르는 현상을 줄임. Windows의 이동·크기 변경 시작 신호를 받으면 오버레이를 숨기고 종료 후 복원함. 따라서 드래그 중 원래 밝은 화면이 보일 수 있음. 계속 어두운 상태로 원본과 지연 없이 움직이는 동작은 보장하지 않음.
+
+최대 192×192의 작은 영역 지도에서 사진 후보를 찾아 원색을 유지하고, 색상 아이콘이 있는 첨부 카드 후보를 회색으로 처리함. 투명 모서리의 흰색 변환과 글자 가장자리의 과도한 밝기 변환을 보정함. 사진·카드 구분은 추정이므로 작은 사진, 특이한 배치, 흑백 아이콘 등의 오판 가능성이 남음.
+
 ## 빌드 및 시험
 
 Windows 11 x64, Visual Studio 2022 C++ Build Tools, Windows SDK 10.0.22621.0이 필요함. 외부 패키지를 내려받지 않음.
@@ -31,7 +35,9 @@ Windows 11 x64, Visual Studio 2022 C++ Build Tools, Windows SDK 10.0.22621.0이 
 ```powershell
 .\scripts\build.ps1
 .\build\Release\WindowShade.ColorCheck.exe
+.\build\Release\WindowShade.MediaCheck.exe
 .\build\Release\WindowShade.MultiCheck.exe
+.\build\Release\WindowShade.MultiCheck.exe --motion
 .\build\Release\WindowShade.InputCheck.exe --ime-only
 ```
 
@@ -39,4 +45,4 @@ Windows 11 x64, Visual Studio 2022 C++ Build Tools, Windows SDK 10.0.22621.0이 
 
 실제 카카오톡 한글 문자열 입력·삭제와, 사용자가 연 팝업의 자동 표시·가림·닫기를 확인함. 물리 키를 통한 한글 IME 조합·한자 후보·장기 사용·모든 카카오톡 버전의 호환성 완료 판정은 아님.
 
-최신 구현·실측·한계는 [4단계 결과](docs/STAGE4_RESULTS.md), 설계는 [프로젝트 문서](PROJECT_SPEC.md)에 기록함. 과거 결과는 각 단계 당시의 기록으로 유지함.
+최신 화면·이동 수정 및 실측 한계는 [5단계 결과](docs/STAGE5_RESULTS.md), 실제 입력·팝업의 이전 확인 범위는 [4단계 결과](docs/STAGE4_RESULTS.md), 설계는 [프로젝트 문서](PROJECT_SPEC.md)에 기록함. 과거 결과는 각 단계 당시의 기록으로 유지함.

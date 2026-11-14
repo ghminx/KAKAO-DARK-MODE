@@ -121,6 +121,8 @@ LRESULT ProbeCommand(HWND window, FixtureProbe command, LPARAM argument) {
         if (popup) { DestroyWindow(popup); popup = nullptr; } return 1;
     case FixtureProbe::OpenMenu: PostMessageW(window, WM_APP + 44, 0, 0); return 1;
     case FixtureProbe::CloseMenu: EndMenu(); return 1;
+    case FixtureProbe::MoveStart: NotifyWinEvent(EVENT_SYSTEM_MOVESIZESTART, window, OBJID_WINDOW, CHILDID_SELF); return 1;
+    case FixtureProbe::MoveEnd: NotifyWinEvent(EVENT_SYSTEM_MOVESIZEEND, window, OBJID_WINDOW, CHILDID_SELF); return 1;
     case FixtureProbe::RestoreInput: RestoreInput(); return 1;
     default: return 0;
     }

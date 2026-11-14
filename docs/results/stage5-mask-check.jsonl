@@ -1,0 +1,4 @@
+{"test":"empty_mask_blocks_apply","result":"PASS"}
+{"test":"preview_does_not_cover_controls","result":"PASS"}
+{"test":"preview_drag_selects_mask","result":"PASS"}
+{"test":"selected_mask_allows_apply","result":"PASS"}

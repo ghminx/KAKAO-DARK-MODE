@@ -9,6 +9,7 @@ enum class FixtureProbe : WPARAM {
     ImeStarts, ImeUpdates, ImeResults, ImeEnds, TextMatches, Editor,
     OpenPopup, ClosePopup, OpenMenu, CloseMenu, RestoreInput, CandidateShown, FocusMatches, CompositionLength,
     OpenCandidates, CloseCandidates,
+    MoveStart, MoveEnd,
 };
 constexpr wchar_t ProbeText[] = L"한글 입력 테스트";
 constexpr LRESULT EngineHasFrame = 1, EngineOverlayVisible = 2, EngineIsSuspended = 4;

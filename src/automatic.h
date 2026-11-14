@@ -44,11 +44,15 @@ struct AutomaticApp {
         DWORD pid{};
         UniqueHandle process;
         std::unique_ptr<Graphics> graphics;
-        RECT bounds{};
+        RECT bounds{}, windowBounds{};
         NormalizedRect inputRect;
-        bool seen{}, ready{}, shown{}, failed{};
-        ~Target() { graphics.reset(); if (surface) DestroyWindow(surface); }
-        void Release() { if (surface) ShowWindow(surface, SW_HIDE); graphics.reset(); ready = shown = false; }
+        bool seen{}, ready{}, shown{}, failed{}, moving{};
+        ~Target() { Release(); if (surface) DestroyWindow(surface); }
+        void Release() {
+            if (surface) ShowWindow(surface, SW_HIDE);
+            graphics.reset(); ready = shown = moving = false;
+        }
+        void Hide() { if (surface) ShowWindow(surface, SW_HIDE); shown = false; }
     };
     Options options;
     AutomaticPreferences preferences;
@@ -148,16 +152,39 @@ struct AutomaticApp {
         }
         return region;
     }
+    void AlignPositions() {
+        for (auto& target : targets) {
+            if (!target->shown || !target->surface) continue;
+            RECT window{};
+            if (!GetWindowRect(target->source, &window)) { target->Hide(); continue; }
+            if (EqualRect(&window, &target->windowBounds)) continue;
+            if (target->moving || window.right - window.left != target->windowBounds.right - target->windowBounds.left ||
+                window.bottom - window.top != target->windowBounds.bottom - target->windowBounds.top) {
+                target->Hide(); nextPolicy = 0; continue;
+            }
+            RECT bounds = target->bounds;
+            OffsetRect(&bounds, window.left - target->windowBounds.left, window.top - target->windowBounds.top);
+            const auto region = VisibleRegion(*target, bounds);
+            if (!SetWindowRgn(target->surface, region, FALSE)) { DeleteObject(region); target->Hide(); continue; }
+            SetWindowPos(target->surface, nullptr, bounds.left, bounds.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+            target->bounds = bounds; target->windowBounds = window;
+        }
+    }
     void Policy(Target& target) {
         if (!Visible(target.source) || WaitForSingleObject(target.process.value, 0) != WAIT_TIMEOUT) { target.Release(); return; }
         RECT bounds{};
         if (FAILED(DwmGetWindowAttribute(target.source, DWMWA_EXTENDED_FRAME_BOUNDS, &bounds, sizeof(bounds)))) { target.Release(); return; }
+        GUITHREADINFO gui{sizeof(gui)};
+        const bool nativeMove = GetGUIThreadInfo(GetWindowThreadProcessId(target.source, nullptr), &gui) &&
+            (gui.flags & GUI_INMOVESIZE) && gui.hwndMoveSize == target.source;
+        if (target.moving || nativeMove) { target.Hide(); return; }
         const auto region = VisibleRegion(target, bounds); RECT visible{};
         if (GetRgnBox(region, &visible) == NULLREGION) { DeleteObject(region); target.Release(); return; }
         const bool resized = bounds.right - bounds.left != target.bounds.right - target.bounds.left || bounds.bottom - bounds.top != target.bounds.bottom - target.bounds.top;
         const bool monitorChanged = target.graphics && target.graphics->monitor != MonitorFromWindow(target.source, MONITOR_DEFAULTTONEAREST);
         if (resized || monitorChanged) { target.Release(); target.failed = false; }
         target.bounds = bounds;
+        GetWindowRect(target.source, &target.windowBounds);
         struct InputRegion { RECT frame, editor{}; bool found{}; } input{bounds};
         EnumChildWindows(target.source, [](HWND child, LPARAM value) -> BOOL {
             auto& input = *reinterpret_cast<InputRegion*>(value);
@@ -174,6 +201,8 @@ struct AutomaticApp {
             target.surface = CreateWindowExW(OverlayStyles, L"KakaoDarkSurface", L"KAKAO DARK overlay", WS_POPUP,
                 bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top, nullptr, nullptr, instance, nullptr);
             if (!target.surface || !SetLayeredWindowAttributes(target.surface, 0, 255, LWA_ALPHA)) { DeleteObject(region); winrt::throw_last_error(); }
+            const COLORREF none = DWMWA_COLOR_NONE;
+            DwmSetWindowAttribute(target.surface, DWMWA_BORDER_COLOR, &none, sizeof(none));
             SetWindowDisplayAffinity(target.surface, WDA_EXCLUDEFROMCAPTURE);
         }
         if (!SetWindowRgn(target.surface, region, FALSE)) { DeleteObject(region); winrt::throw_last_error(); }
@@ -206,13 +235,14 @@ struct AutomaticApp {
         const auto now = GetTickCount64();
         if (Test() && now - started >= static_cast<ULONGLONG>(options.seconds) * 1000) { PostQuitMessage(0); return; }
         if (!preferences.dark || locked) return;
+        AlignPositions();
         if (now >= nextScan) { Discover(); nextScan = now + 500; }
         if (now >= nextPolicy) {
             for (auto& target : targets) Policy(*target);
             nextPolicy = now + 150; UpdateStatus();
         }
         for (auto& target : targets) {
-            if (!target->graphics) continue;
+            if (!target->graphics || target->moving) continue;
             try {
                 ShaderSettings shader; shader.mode = 3; shader.exclude = target->inputRect;
                 if (target->graphics->Render(shader, false)) { target->ready = true; ++frames; if (!target->shown) nextPolicy = 0; }
@@ -230,14 +260,18 @@ struct AutomaticApp {
         PROCESS_MEMORY_COUNTERS_EX memory{}; memory.cb = sizeof(memory);
         GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memory), sizeof(memory));
         DWORD handles{}; GetProcessHandleCount(GetCurrentProcess(), &handles);
-        size_t captures{}, shown{}; UINT64 payload{}; const Graphics* graphics{};
+        size_t captures{}, shown{}, photos{}, cards{}; UINT64 payload{}; const Graphics* graphics{};
         for (const auto& target : targets) {
             shown += target->shown;
-            if (target->graphics) { ++captures; graphics = target->graphics.get(); payload += UINT64(graphics->width) * graphics->height * 4 * (CaptureBuffers + OutputBuffers); }
+            if (target->graphics) {
+                ++captures; graphics = target->graphics.get(); payload += UINT64(graphics->width) * graphics->height * 4 * (CaptureBuffers + OutputBuffers);
+                photos += graphics->media.photos; cards += graphics->media.cards;
+            }
         }
         report << "{\"event\":\"automatic_sample\",\"elapsed_ms\":" << GetTickCount64() - started << ",\"dark\":" << preferences.dark
             << ",\"targets\":" << targets.size() << ",\"captures\":" << captures << ",\"overlays\":" << shown << ",\"devices\":" << (graphics ? 1 : 0)
-            << ",\"frames\":" << frames << ",\"errors\":" << errors << ",\"working_set_bytes\":" << memory.WorkingSetSize << ",\"private_commit_bytes\":" << memory.PrivateUsage
+            << ",\"frames\":" << frames << ",\"errors\":" << errors << ",\"photo_regions\":" << photos << ",\"file_card_regions\":" << cards
+            << ",\"working_set_bytes\":" << memory.WorkingSetSize << ",\"private_commit_bytes\":" << memory.PrivateUsage
             << ",\"handles\":" << handles << ",\"surface_payload_bytes_estimate\":" << payload << ",\"gpu_local_bytes\":";
         DXGI_QUERY_VIDEO_MEMORY_INFO video{};
         if (graphics && graphics->adapter && SUCCEEDED(graphics->adapter->QueryVideoMemoryInfo(0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &video))) report << video.CurrentUsage;
@@ -322,7 +356,14 @@ struct AutomaticApp {
             case ShowSettings: ShowWindow(window, SW_SHOWNORMAL); return 0;
             case WM_HOTKEY: app->EnableDark(false); return 0;
             case WM_TIMER: if (wparam == 1) app->Tick(); else app->Sample(); return 0;
-            case WindowEvent: if (wparam) app->nextScan = 0; app->nextPolicy = 0; return 0;
+            case WindowEvent:
+                if (wparam == 2 || wparam == 3) {
+                    for (auto& target : app->targets) if (target->source == reinterpret_cast<HWND>(lparam)) {
+                        target->moving = wparam == 2; if (target->moving) target->Hide();
+                    }
+                }
+                if (wparam == 1) app->nextScan = 0;
+                app->AlignPositions(); app->nextPolicy = 0; return 0;
             case WM_DISPLAYCHANGE: app->ReleaseAll(); for (auto& target : app->targets) target->failed = false; app->nextPolicy = 0; return 0;
             case WM_WTSSESSION_CHANGE:
                 if (wparam == WTS_SESSION_LOCK || wparam == WTS_CONSOLE_DISCONNECT || wparam == WTS_REMOTE_DISCONNECT) { app->locked = true; app->ReleaseAll(); }
@@ -390,9 +431,12 @@ struct AutomaticApp {
         if (!RegisterHotKey(control, 1, MOD_CONTROL | MOD_ALT | MOD_SHIFT | MOD_NOREPEAT, 'D')) winrt::throw_last_error();
         if (!WTSRegisterSessionNotification(control, NOTIFY_FOR_THIS_SESSION)) winrt::throw_last_error();
         taskbarRestart = RegisterWindowMessageW(L"TaskbarCreated"); AddTray(); Active() = this;
-        hook = SetWinEventHook(EVENT_MIN, EVENT_MAX, nullptr, [](HWINEVENTHOOK, DWORD event, HWND, LONG object, LONG child, DWORD, DWORD) {
+        hook = SetWinEventHook(EVENT_MIN, EVENT_MAX, nullptr, [](HWINEVENTHOOK, DWORD event, HWND window, LONG object, LONG child, DWORD, DWORD) {
             if (!Active()) return;
-            const bool topLevel = object == OBJID_WINDOW && child == CHILDID_SELF;
+            if (event == EVENT_SYSTEM_MOVESIZESTART || event == EVENT_SYSTEM_MOVESIZEEND) {
+                PostMessageW(Active()->control, WindowEvent, event == EVENT_SYSTEM_MOVESIZESTART ? 2 : 3, reinterpret_cast<LPARAM>(window)); return;
+            }
+            const bool topLevel = object == OBJID_WINDOW && child == CHILDID_SELF && GetAncestor(window, GA_ROOT) == window;
             if (event == EVENT_SYSTEM_FOREGROUND || (topLevel && event == EVENT_OBJECT_LOCATIONCHANGE)) PostMessageW(Active()->control, WindowEvent, 0, 0);
             else if (topLevel && (event == EVENT_OBJECT_SHOW || event == EVENT_OBJECT_HIDE)) PostMessageW(Active()->control, WindowEvent, 1, 0);
         }, 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);

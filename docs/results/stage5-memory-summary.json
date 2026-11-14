@@ -1,0 +1,23 @@
+[
+  {
+    "condition": "initial",
+    "samples": 6,
+    "ram_mean_MiB": 62.43,
+    "ram_max_MiB": 62.79,
+    "gpu_local_mean_MiB": 20.28
+  },
+  {
+    "condition": "cycles",
+    "samples": 108,
+    "ram_mean_MiB": 65.8,
+    "ram_max_MiB": 67.65,
+    "gpu_local_mean_MiB": 17.89
+  },
+  {
+    "condition": "disabled",
+    "samples": 110,
+    "ram_mean_MiB": 44.01,
+    "ram_max_MiB": 49.65,
+    "gpu_local_mean_MiB": null
+  }
+]

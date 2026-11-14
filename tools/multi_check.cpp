@@ -8,6 +8,8 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <chrono>
+#include <memory>
 #include "probe_protocol.h"
 #include "../src/palette.h"
 
@@ -163,16 +165,18 @@ void LivePopup(HWND control, bool observeExisting) {
 
 int wmain(int argc, wchar_t** argv) {
     try {
+        const bool baseline = argc == 2 && std::wstring(argv[1]) == L"--motion-baseline";
+        const bool motion = baseline || (argc == 2 && std::wstring(argv[1]) == L"--motion");
         const bool observe = argc == 2 && std::wstring(argv[1]) == L"--observe-popup";
         const bool live = observe || (argc == 2 && std::wstring(argv[1]) == L"--live");
-        if (argc > 1 && !live) return 2;
+        if (argc > 1 && !live && !motion) return 2;
         std::filesystem::create_directories(L"measurements");
         wchar_t own[32768]{}; GetModuleFileNameW(nullptr, own, 32768); const auto directory = std::filesystem::path(own).parent_path();
-        const auto settings = std::filesystem::absolute(live ? L"measurements/live-auto.settings" : L"measurements/multi.settings");
+        const auto settings = std::filesystem::absolute(live ? L"measurements/live-auto.settings" : motion ? baseline ? L"measurements/motion-before.settings" : L"measurements/motion-after.settings" : L"measurements/multi.settings");
         if (live) { std::ofstream output(settings); output << "KakaoDark 1\ndark 1\nstartup 0\n"; }
         else std::filesystem::remove(settings);
         const auto arguments = std::wstring(live ? L"--live-check" : L"--test-multi") + L" --settings \"" + settings.wstring() + L"\" --seconds 120 --report measurements/" + (live ? L"live-automatic.jsonl" : L"multi-engine.jsonl");
-        Process app; app.Start(directory / L"WindowShade.exe", arguments);
+        Process app; app.Start(directory / (baseline ? L"WindowShade.MotionBaseline.exe" : L"WindowShade.exe"), arguments + (motion ? baseline ? L" --report measurements/motion-before-engine.jsonl" : L" --report measurements/motion-after-engine.jsonl" : L""));
         auto control = Find(app.info.dwProcessId, L"KakaoDarkControl"); Check(control != nullptr, "automatic_app_ready");
         if (live) {
             Check(Wait([&] { return Query(control, 0) > 0; }), "actual_kakao_discovered_without_selection");
@@ -199,6 +203,37 @@ int wmain(int argc, wchar_t** argv) {
         Check(Wait([&] { return Query(control, 2) == 2; }), "two_window_kinds_automatically_dark_without_profiles");
         Check(Query(control, 7) == 1 && Query(control, 8) == 1, "shared_device_and_zero_copy_textures");
         const auto overlay = reinterpret_cast<HWND>(Query(control, 4, reinterpret_cast<LPARAM>(one)));
+        if (motion) {
+            std::vector<double> times;
+            std::unique_ptr<void, decltype(&CloseHandle)> timer(CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, TIMER_ALL_ACCESS), CloseHandle);
+            if (!timer) throw std::runtime_error("High resolution timer unavailable");
+            int hidden{};
+            for (int step = 0; step < 80; ++step) {
+                const int x = 40 + (step % 10) * 8, y = 40 + (step % 7) * 2;
+                const auto begin = std::chrono::steady_clock::now(); Place(one, x, y);
+                do {
+                    MSG message{}; while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) { TranslateMessage(&message); DispatchMessageW(&message); }
+                    RECT current{}; GetWindowRect(overlay, &current);
+                    if (current.left == x && current.top == y) break;
+                    LARGE_INTEGER due{}; due.QuadPart = -10000;
+                    if (!SetWaitableTimer(timer.get(), &due, 0, nullptr, nullptr, FALSE)) throw std::runtime_error("Motion timer failed");
+                    WaitForSingleObject(timer.get(), 20);
+                } while (std::chrono::steady_clock::now() - begin < std::chrono::milliseconds(150));
+                times.push_back(std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - begin).count());
+                hidden += !IsWindowVisible(overlay); Sleep(2);
+            }
+            std::sort(times.begin(), times.end());
+            std::cout << "{\"probe\":\"movement_latency\",\"steps\":80,\"median_ms\":" << times[40] << ",\"p95_ms\":" << times[76]
+                << ",\"max_ms\":" << times.back() << ",\"hidden_steps\":" << hidden << "}\n" << std::flush;
+            const bool fast = times[76] <= 1000. / 60;
+            if (!baseline) {
+                Query(one, static_cast<WPARAM>(FixtureProbe::MoveStart), 0, FixtureProbeMessage);
+                Check(Wait([&] { return !IsWindowVisible(overlay); }), "interactive_move_event_hides_overlay_without_tail");
+                Query(one, static_cast<WPARAM>(FixtureProbe::MoveEnd), 0, FixtureProbeMessage);
+                Check(Wait([&] { return IsWindowVisible(overlay); }), "interactive_move_end_restores_overlay");
+            }
+            CloseApp(app, control); Check(fast, "movement_p95_within_one_60hz_frame"); return 0;
+        }
         Check((GetWindowLongPtrW(overlay, GWL_EXSTYLE) & (WS_EX_NOACTIVATE | WS_EX_TRANSPARENT)) == (WS_EX_NOACTIVATE | WS_EX_TRANSPARENT), "overlays_do_not_activate_or_receive_input");
         const auto before = Query(control, 3); Sleep(3000);
         Check(Query(control, 3) > before && Query(control, 5) == 0, "multiple_capture_frames_progress_without_error");

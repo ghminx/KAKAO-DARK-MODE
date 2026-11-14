@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-15T01:17:25.3272007+09:00",
+  "application_running": true,
+  "application_sha256": "C1497A4E3AB7D0AF5C4DA48FDDA4473A079714317AE642BB7B7D77E5FED33ABF",
+  "startup_command": "\"C:\\WIP\\kakao_dark\\dist\\KakaoDark\\KakaoDark.exe\" --background",
+  "kakao_processes": 1,
+  "sample": {
+    "event": "automatic_sample",
+    "elapsed_ms": 50079,
+    "dark": 1,
+    "targets": 0,
+    "captures": 0,
+    "overlays": 0,
+    "devices": 0,
+    "frames": 0,
+    "errors": 0,
+    "photo_regions": 0,
+    "file_card_regions": 0,
+    "working_set_bytes": 17772544,
+    "private_commit_bytes": 2854912,
+    "handles": 186,
+    "surface_payload_bytes_estimate": 0,
+    "gpu_local_bytes": null
+  }
+}

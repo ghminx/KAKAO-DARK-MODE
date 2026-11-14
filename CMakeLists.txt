@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(WindowShade VERSION 0.4.0 LANGUAGES CXX)
+project(WindowShade VERSION 0.5.0 LANGUAGES CXX)
 if(NOT WIN32)
   message(FATAL_ERROR "Windows SDK and MSVC are required")
 endif()
@@ -17,8 +17,12 @@ foreach(STAGE IN ITEMS vs ps)
       /Fh "${CMAKE_CURRENT_BINARY_DIR}/generated/${STAGE}.h" "${CMAKE_CURRENT_SOURCE_DIR}/src/transform.hlsl"
     DEPENDS src/transform.hlsl src/palette.h VERBATIM)
 endforeach()
+add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/generated/media.h"
+  COMMAND "${FXC}" /nologo /O3 /T cs_5_0 /E CS /Vn media_bytes
+    /Fh "${CMAKE_CURRENT_BINARY_DIR}/generated/media.h" "${CMAKE_CURRENT_SOURCE_DIR}/src/media.hlsl"
+  DEPENDS src/media.hlsl VERBATIM)
 add_executable(WindowShade.Poc WIN32 src/poc.cpp src/profile.cpp src/app.manifest
-  "${CMAKE_CURRENT_BINARY_DIR}/generated/vs.h" "${CMAKE_CURRENT_BINARY_DIR}/generated/ps.h")
+  "${CMAKE_CURRENT_BINARY_DIR}/generated/vs.h" "${CMAKE_CURRENT_BINARY_DIR}/generated/ps.h" "${CMAKE_CURRENT_BINARY_DIR}/generated/media.h")
 target_include_directories(WindowShade.Poc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 set_target_properties(WindowShade.Poc PROPERTIES OUTPUT_NAME WindowShade)
 target_link_libraries(WindowShade.Poc PRIVATE d3d11 dxgi dcomp dwmapi windowsapp psapi shell32 wtsapi32 advapi32)
@@ -34,3 +38,7 @@ add_executable(WindowShade.ColorCheck tools/color_check.cpp)
 target_include_directories(WindowShade.ColorCheck PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_link_libraries(WindowShade.ColorCheck PRIVATE d3d11 windowsapp)
 add_dependencies(WindowShade.ColorCheck WindowShade.Poc)
+add_executable(WindowShade.MediaCheck tools/media_check.cpp)
+target_include_directories(WindowShade.MediaCheck PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
+target_link_libraries(WindowShade.MediaCheck PRIVATE d3d11 windowsapp)
+add_dependencies(WindowShade.MediaCheck WindowShade.Poc)

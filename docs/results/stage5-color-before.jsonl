@@ -1,0 +1,2 @@
+{"test":"transparent_corner_stays_transparent","result":"FAIL","actual_rgb":15921906,"expected_rgb":0}
+{"test":"black_photo_pixel_stays_black","result":"FAIL","actual_rgb":15921906,"expected_rgb":0}

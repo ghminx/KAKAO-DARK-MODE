@@ -14,8 +14,10 @@ struct ShaderSettings {
     NormalizedRect apply{0, 0, 1, 1};
     NormalizedRect exclude{0, 0, .15f, 1}; // mode 2의 보호 영역 또는 mode 3의 자동 입력창 영역
     float backgroundR{}, backgroundG{}, backgroundB{}, backgroundKnown{};
+    uint32_t mediaWidth{}, mediaHeight{};
+    float frameBorder{}, reserved{};
 };
-static_assert(sizeof(ShaderSettings) == 64);
+static_assert(sizeof(ShaderSettings) == 80);
 
 inline NormalizedRect SelectionRect(int x1, int y1, int x2, int y2, int width, int height) {
     const auto x = [width](int value) { return std::clamp(static_cast<float>(value) / width, 0.f, 1.f); };

@@ -26,6 +26,7 @@
 #include "mask.h"
 #include "profile.h"
 #include "dashboard.h"
+#include "media_mask.h"
 #include "../tools/probe_protocol.h"
 #include "vs.h"
 #include "ps.h"
@@ -72,6 +73,8 @@ struct Graphics {
     bool directFrames{};
     bool backgroundMeasured{};
     std::array<float, 4> background{};
+    MediaMask media;
+    UINT sourceDpi{96};
 
     void DetectBackground(ID3D11Texture2D* texture) {
         // 전체 영상 복사 없이 가장자리 12개 색상만 비교하여 단색 대화 배경 추정
@@ -94,8 +97,9 @@ struct Graphics {
         }
         context->Unmap(samples.get(), 0);
         const float red = ((dominant >> 16) & 255) / 255.f, green = ((dominant >> 8) & 255) / 255.f, blue = (dominant & 255) / 255.f;
-        if (most >= 7 && std::max({red, green, blue}) - std::min({red, green, blue}) > .07f && .2126f * red + .7152f * green + .0722f * blue > .45f)
-            background = {red, green, blue, 1};
+        const float light = .2126f * red + .7152f * green + .0722f * blue;
+        if (most >= 7 && light > .45f) background = {red, green, blue, 1};
+        else if (most >= 9 && light < .35f) background = {red, green, blue, -1};
         backgroundMeasured = true;
     }
 
@@ -190,6 +194,8 @@ struct Graphics {
         check_hresult(device->CreateBuffer(&bufferDesc, nullptr, settings.put()));
         }
         Resize(size.Width, size.Height);
+        sourceDpi = GetDpiForWindow(source);
+        if (directFrames) media.Initialize(device.get(), static_cast<UINT>(width), static_cast<UINT>(height), shared ? &shared->media : nullptr);
         if (shared) runtimeDevice = shared->runtimeDevice;
         else {
             com_ptr<IInspectable> inspectable;
@@ -224,25 +230,30 @@ struct Graphics {
                 if (!backgroundMeasured && width >= 8 && height >= 8) DetectBackground(texture.get());
                 inputView = nullptr;
                 check_hresult(device->CreateShaderResourceView(texture.get(), nullptr, inputView.put()));
+                if (background[3] >= 0) media.Update(context.get(), inputView.get(), width, height, sourceDpi, background.data(), params.exclude);
             } else context->CopySubresourceRegion(input.get(), 0, 0, 0, 0, texture.get(), 0, &box);
             texture = nullptr; access = nullptr;
             if (!directFrames) frame.Close();
             hasInput = true;
         }
         params.pixelX = 1.f / width; params.pixelY = 1.f / height;
-        if (directFrames) { params.backgroundR = background[0]; params.backgroundG = background[1]; params.backgroundB = background[2]; params.backgroundKnown = background[3]; }
+        if (directFrames) {
+            params.backgroundR = background[0]; params.backgroundG = background[1]; params.backgroundB = background[2]; params.backgroundKnown = background[3];
+            params.mediaWidth = background[3] >= 0 ? media.width : 0; params.mediaHeight = background[3] >= 0 ? media.height : 0; params.frameBorder = std::max(1.f, sourceDpi / 96.f);
+        }
         context->UpdateSubresource(settings.get(), 0, nullptr, &params, 0, 0);
         D3D11_VIEWPORT viewport{0, 0, static_cast<float>(width), static_cast<float>(height), 0, 1};
         context->RSSetViewports(1, &viewport);
         auto rtv = outputView.get(); context->OMSetRenderTargets(1, &rtv, nullptr);
         context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
         context->VSSetShader(vertex.get(), nullptr, 0); context->PSSetShader(pixel.get(), nullptr, 0);
-        auto srv = inputView.get(); context->PSSetShaderResources(0, 1, &srv);
+        ID3D11ShaderResourceView* views[]{inputView.get(), directFrames && params.mediaWidth ? media.maskView.get() : nullptr};
+        context->PSSetShaderResources(0, 2, views);
         auto samplerPtr = sampler.get(); context->PSSetSamplers(0, 1, &samplerPtr);
         auto buffer = settings.get(); context->PSSetConstantBuffers(0, 1, &buffer);
         context->Draw(3, 0);
-        srv = nullptr; context->PSSetShaderResources(0, 1, &srv);
-        check_hresult(swap->Present(1, 0));
+        views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
+        check_hresult(swap->Present(directFrames ? 0 : 1, 0));
         if (directFrames) { inputView = nullptr; frame.Close(); }
         return true;
     }
