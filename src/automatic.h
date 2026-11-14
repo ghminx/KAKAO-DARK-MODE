@@ -1,0 +1,421 @@
+#pragma once
+
+constexpr UINT AutomaticProbe = WM_APP + 40, TrayEvent = WM_APP + 41, ShowSettings = WM_APP + 42;
+
+struct AutomaticPreferences {
+    bool dark{true}, startup{true};
+};
+AutomaticPreferences ReadAutomaticPreferences(const std::filesystem::path& path) {
+    if (!std::filesystem::exists(path)) return {};
+    if (std::filesystem::file_size(path) > 128) throw std::runtime_error("Automatic settings too large");
+    std::ifstream input(path); std::string tag; int version{}, dark{}, startup{};
+    if (!(input >> tag >> version) || tag != "KakaoDark" || version != 1 ||
+        !(input >> tag >> dark) || tag != "dark" || !(input >> tag >> startup) || tag != "startup" ||
+        (dark != 0 && dark != 1) || (startup != 0 && startup != 1)) throw std::runtime_error("Invalid automatic settings");
+    input >> std::ws;
+    if (!input.eof()) throw std::runtime_error("Invalid automatic settings tail");
+    return {dark != 0, startup != 0};
+}
+void WriteAutomaticPreferences(const std::filesystem::path& path, AutomaticPreferences preferences) {
+    if (!path.parent_path().empty()) std::filesystem::create_directories(path.parent_path());
+    auto temporary = path; temporary += L".tmp";
+    { std::ofstream output(temporary); output << "KakaoDark 1\ndark " << preferences.dark << "\nstartup " << preferences.startup << '\n';
+      output.flush(); if (!output) throw std::runtime_error("Cannot save automatic settings"); }
+    if (!MoveFileExW(temporary.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) winrt::throw_last_error();
+}
+std::wstring AutomaticExecutable() {
+    std::wstring path(32768, L'\0'); const auto size = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()));
+    if (!size || size == path.size()) winrt::throw_last_error();
+    path.resize(size); return path;
+}
+void SetAutomaticStartup(bool enabled) {
+    HKEY key{};
+    const auto result = RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, nullptr, 0, KEY_SET_VALUE, nullptr, &key, nullptr);
+    if (result != ERROR_SUCCESS) winrt::throw_hresult(HRESULT_FROM_WIN32(result));
+    const auto command = L"\"" + AutomaticExecutable() + L"\" --background";
+    const auto written = enabled ? RegSetValueExW(key, L"KakaoDark", 0, REG_SZ, reinterpret_cast<const BYTE*>(command.c_str()), static_cast<DWORD>((command.size() + 1) * sizeof(wchar_t))) : RegDeleteValueW(key, L"KakaoDark");
+    RegCloseKey(key);
+    if (written != ERROR_SUCCESS && !(written == ERROR_FILE_NOT_FOUND && !enabled)) winrt::throw_hresult(HRESULT_FROM_WIN32(written));
+}
+
+struct AutomaticApp {
+    struct Target {
+        HWND source{}, surface{};
+        DWORD pid{};
+        UniqueHandle process;
+        std::unique_ptr<Graphics> graphics;
+        RECT bounds{};
+        NormalizedRect inputRect;
+        bool seen{}, ready{}, shown{}, failed{};
+        ~Target() { graphics.reset(); if (surface) DestroyWindow(surface); }
+        void Release() { if (surface) ShowWindow(surface, SW_HIDE); graphics.reset(); ready = shown = false; }
+    };
+    Options options;
+    AutomaticPreferences preferences;
+    Dashboard dashboard;
+    HWND control{}, status{}, toggle{}, startup{};
+    HINSTANCE instance{};
+    std::vector<std::unique_ptr<Target>> targets;
+    std::ofstream report;
+    HWINEVENTHOOK hook{};
+    NOTIFYICONDATAW tray{sizeof(tray)};
+    UINT taskbarRestart{};
+    bool locked{}, settingsError{}, startupError{};
+    ULONGLONG started{GetTickCount64()}, nextScan{}, nextPolicy{}, frames{}, errors{};
+    UniqueHandle singleton;
+
+    bool Test() const { return options.multiProbe || options.liveCheck; }
+    explicit AutomaticApp(Options value) : options(std::move(value)) {
+        if (!Test()) {
+            options.settingsPath = DefaultSettingsPath().parent_path() / L"automatic.txt";
+            options.report = options.settingsPath.parent_path() / L"diagnostics.jsonl";
+        }
+        try { preferences = ReadAutomaticPreferences(options.settingsPath); }
+        catch (const std::runtime_error&) { preferences = {false, false}; settingsError = true; }
+    }
+    ~AutomaticApp() {
+        if (hook) UnhookWinEvent(hook);
+        targets.clear();
+        if (control) {
+            Shell_NotifyIconW(NIM_DELETE, &tray); UnregisterHotKey(control, 1);
+            WTSUnRegisterSessionNotification(control); DestroyWindow(control);
+        }
+    }
+    void ReleaseAll() { for (auto& target : targets) target->Release(); }
+    void UpdateStatus() {
+        const auto count = std::count_if(targets.begin(), targets.end(), [](const auto& target) { return target->shown; });
+        const bool unsupported = std::any_of(targets.begin(), targets.end(), [](const auto& target) { return target->failed; });
+        std::wstring text = settingsError ? L"설정을 읽지 못했습니다. 다크모드를 다시 켜 주세요." :
+            !preferences.dark ? L"기본 화면입니다. 언제든 다시 켤 수 있습니다." :
+            unsupported ? L"일부 창은 다크모드를 적용하지 못해 기본 화면입니다." :
+            count ? L"카카오톡에 다크모드를 적용하고 있습니다." : L"카카오톡 창을 열면 자동으로 적용됩니다.";
+        if (startupError) text = L"시작 시 실행을 등록하지 못했습니다. 다시 선택해 주세요.";
+        wchar_t current[200]{}; GetWindowTextW(status, current, 200);
+        if (text != current) SetWindowTextW(status, text.c_str());
+        SetWindowTextW(toggle, preferences.dark ? L"기본 화면으로" : L"다크모드 켜기");
+    }
+    void EnableDark(bool enabled) {
+        ReleaseAll(); preferences.dark = enabled; nextScan = nextPolicy = 0;
+        if (enabled) for (auto& target : targets) target->failed = false;
+        WriteAutomaticPreferences(options.settingsPath, preferences); settingsError = false;
+        UpdateStatus(); Sample();
+    }
+    bool AllowedProcess(DWORD pid, HANDLE process) const {
+        wchar_t path[32768]{}; DWORD size = 32768;
+        if (!QueryFullProcessImageNameW(process, 0, path, &size)) return false;
+        const auto file = std::filesystem::path(path);
+        if (!options.multiProbe) return _wcsicmp(file.filename().c_str(), L"KakaoTalk.exe") == 0;
+        const auto expected = std::filesystem::path(AutomaticExecutable()).parent_path() / L"WindowShade.Fixture.exe";
+        return pid != GetCurrentProcessId() && file == expected;
+    }
+    bool OwnOverlay(HWND window) const {
+        return std::any_of(targets.begin(), targets.end(), [window](const auto& target) { return target->surface == window; });
+    }
+    static bool Visible(HWND window) {
+        if (!IsWindowVisible(window) || IsIconic(window)) return false;
+        DWORD cloaked{};
+        return FAILED(DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) || !cloaked;
+    }
+    void Discover() {
+        for (auto& target : targets) target->seen = false;
+        EnumWindows([](HWND window, LPARAM value) -> BOOL {
+            auto& app = *reinterpret_cast<AutomaticApp*>(value);
+            if (!Visible(window)) return TRUE;
+            DWORD pid{}; GetWindowThreadProcessId(window, &pid);
+            auto found = std::find_if(app.targets.begin(), app.targets.end(), [window, pid](const auto& target) {
+                return target->source == window && target->pid == pid && WaitForSingleObject(target->process.value, 0) == WAIT_TIMEOUT;
+            });
+            if (found != app.targets.end()) { (*found)->seen = true; return TRUE; }
+            UniqueHandle process{OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, pid)};
+            if (!process.value || !app.AllowedProcess(pid, process.value)) return TRUE;
+            RECT bounds{};
+            if (FAILED(DwmGetWindowAttribute(window, DWMWA_EXTENDED_FRAME_BOUNDS, &bounds, sizeof(bounds))) || bounds.right <= bounds.left || bounds.bottom <= bounds.top) return TRUE;
+            auto target = std::make_unique<Target>(); target->source = window; target->pid = pid;
+            target->process.value = process.value; process.value = nullptr; target->seen = true;
+            app.targets.push_back(std::move(target)); return TRUE;
+        }, reinterpret_cast<LPARAM>(this));
+        std::erase_if(targets, [](const auto& target) { return !target->seen; });
+    }
+    HRGN VisibleRegion(const Target& target, const RECT& bounds) const {
+        const auto region = CreateRectRgn(0, 0, bounds.right - bounds.left, bounds.bottom - bounds.top);
+        for (auto other = GetTopWindow(nullptr); other && other != target.source; other = GetWindow(other, GW_HWNDNEXT)) {
+            if (OwnOverlay(other) || !Visible(other)) continue;
+            RECT box{}, intersection{};
+            if (!GetWindowRect(other, &box)) continue;
+            if (!IntersectRect(&intersection, &bounds, &box)) continue;
+            const auto excluded = CreateRectRgn(intersection.left - bounds.left, intersection.top - bounds.top, intersection.right - bounds.left, intersection.bottom - bounds.top);
+            CombineRgn(region, region, excluded, RGN_DIFF); DeleteObject(excluded);
+        }
+        return region;
+    }
+    void Policy(Target& target) {
+        if (!Visible(target.source) || WaitForSingleObject(target.process.value, 0) != WAIT_TIMEOUT) { target.Release(); return; }
+        RECT bounds{};
+        if (FAILED(DwmGetWindowAttribute(target.source, DWMWA_EXTENDED_FRAME_BOUNDS, &bounds, sizeof(bounds)))) { target.Release(); return; }
+        const auto region = VisibleRegion(target, bounds); RECT visible{};
+        if (GetRgnBox(region, &visible) == NULLREGION) { DeleteObject(region); target.Release(); return; }
+        const bool resized = bounds.right - bounds.left != target.bounds.right - target.bounds.left || bounds.bottom - bounds.top != target.bounds.bottom - target.bounds.top;
+        const bool monitorChanged = target.graphics && target.graphics->monitor != MonitorFromWindow(target.source, MONITOR_DEFAULTTONEAREST);
+        if (resized || monitorChanged) { target.Release(); target.failed = false; }
+        target.bounds = bounds;
+        struct InputRegion { RECT frame, editor{}; bool found{}; } input{bounds};
+        EnumChildWindows(target.source, [](HWND child, LPARAM value) -> BOOL {
+            auto& input = *reinterpret_cast<InputRegion*>(value);
+            if (GetDlgCtrlID(child) != 1006 || !IsWindowVisible(child)) return TRUE;
+            wchar_t name[128]{}; GetClassNameW(child, name, 128);
+            if (_wcsnicmp(name, L"RICHEDIT", 8) != 0) return TRUE;
+            RECT editor{}; if (GetWindowRect(child, &editor)) input.found = IntersectRect(&input.editor, &input.frame, &editor) != FALSE;
+            return FALSE;
+        }, reinterpret_cast<LPARAM>(&input));
+        target.inputRect = input.found ? SelectionRect(input.editor.left - bounds.left, input.editor.top - bounds.top,
+            input.editor.right - bounds.left, input.editor.bottom - bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top) : NormalizedRect{};
+        if (target.failed) { DeleteObject(region); return; }
+        if (!target.surface) {
+            target.surface = CreateWindowExW(OverlayStyles, L"KakaoDarkSurface", L"KAKAO DARK overlay", WS_POPUP,
+                bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top, nullptr, nullptr, instance, nullptr);
+            if (!target.surface || !SetLayeredWindowAttributes(target.surface, 0, 255, LWA_ALPHA)) { DeleteObject(region); winrt::throw_last_error(); }
+            SetWindowDisplayAffinity(target.surface, WDA_EXCLUDEFROMCAPTURE);
+        }
+        if (!SetWindowRgn(target.surface, region, FALSE)) { DeleteObject(region); winrt::throw_last_error(); }
+        if (!target.graphics) {
+            const Graphics* shared{};
+            for (const auto& other : targets) if (other->graphics) { shared = other->graphics.get(); break; }
+            target.graphics = std::make_unique<Graphics>(); target.graphics->directFrames = true;
+            try { target.graphics->Initialize(target.source, target.surface, report, shared); }
+            catch (const winrt::hresult_error& error) {
+                target.Release();
+                DWORD pid{}; GetWindowThreadProcessId(target.source, &pid);
+                if (!IsWindow(target.source) || !Visible(target.source) || pid != target.pid || WaitForSingleObject(target.process.value, 0) != WAIT_TIMEOUT) return;
+                target.failed = true; ++errors;
+                report << "{\"event\":\"unsupported_window\",\"hresult\":" << static_cast<unsigned long>(error.code()) << "}\n";
+                return;
+            }
+        }
+        if (!target.ready) return;
+        if (bounds.right - bounds.left != target.graphics->width || bounds.bottom - bounds.top != target.graphics->height) { target.Release(); return; }
+        HWND above = GetWindow(target.source, GW_HWNDPREV);
+        while (above && OwnOverlay(above)) above = GetWindow(above, GW_HWNDPREV);
+        const bool topmost = (GetWindowLongPtrW(target.source, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0;
+        if (topmost != ((GetWindowLongPtrW(target.surface, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0))
+            SetWindowPos(target.surface, topmost ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+        SetWindowPos(target.surface, above ? above : topmost ? HWND_TOPMOST : HWND_TOP, bounds.left, bounds.top,
+            bounds.right - bounds.left, bounds.bottom - bounds.top, SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_SHOWWINDOW);
+        target.shown = true;
+    }
+    void Tick() {
+        const auto now = GetTickCount64();
+        if (Test() && now - started >= static_cast<ULONGLONG>(options.seconds) * 1000) { PostQuitMessage(0); return; }
+        if (!preferences.dark || locked) return;
+        if (now >= nextScan) { Discover(); nextScan = now + 500; }
+        if (now >= nextPolicy) {
+            for (auto& target : targets) Policy(*target);
+            nextPolicy = now + 150; UpdateStatus();
+        }
+        for (auto& target : targets) {
+            if (!target->graphics) continue;
+            try {
+                ShaderSettings shader; shader.mode = 3; shader.exclude = target->inputRect;
+                if (target->graphics->Render(shader, false)) { target->ready = true; ++frames; if (!target->shown) nextPolicy = 0; }
+                if (target->graphics->sizeChanged) { target->Release(); nextPolicy = 0; }
+            } catch (const winrt::hresult_error& error) {
+                target->Release();
+                DWORD pid{}; GetWindowThreadProcessId(target->source, &pid);
+                if (!IsWindow(target->source) || !Visible(target->source) || pid != target->pid || WaitForSingleObject(target->process.value, 0) != WAIT_TIMEOUT) continue;
+                target->failed = true; ++errors;
+                report << "{\"event\":\"render_error\",\"hresult\":" << static_cast<unsigned long>(error.code()) << "}\n";
+            }
+        }
+    }
+    void Sample() {
+        PROCESS_MEMORY_COUNTERS_EX memory{}; memory.cb = sizeof(memory);
+        GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memory), sizeof(memory));
+        DWORD handles{}; GetProcessHandleCount(GetCurrentProcess(), &handles);
+        size_t captures{}, shown{}; UINT64 payload{}; const Graphics* graphics{};
+        for (const auto& target : targets) {
+            shown += target->shown;
+            if (target->graphics) { ++captures; graphics = target->graphics.get(); payload += UINT64(graphics->width) * graphics->height * 4 * (CaptureBuffers + OutputBuffers); }
+        }
+        report << "{\"event\":\"automatic_sample\",\"elapsed_ms\":" << GetTickCount64() - started << ",\"dark\":" << preferences.dark
+            << ",\"targets\":" << targets.size() << ",\"captures\":" << captures << ",\"overlays\":" << shown << ",\"devices\":" << (graphics ? 1 : 0)
+            << ",\"frames\":" << frames << ",\"errors\":" << errors << ",\"working_set_bytes\":" << memory.WorkingSetSize << ",\"private_commit_bytes\":" << memory.PrivateUsage
+            << ",\"handles\":" << handles << ",\"surface_payload_bytes_estimate\":" << payload << ",\"gpu_local_bytes\":";
+        DXGI_QUERY_VIDEO_MEMORY_INFO video{};
+        if (graphics && graphics->adapter && SUCCEEDED(graphics->adapter->QueryVideoMemoryInfo(0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &video))) report << video.CurrentUsage;
+        else report << "null";
+        report << "}\n"; report.flush();
+    }
+    void Layout(UINT dpi, UINT previous) {
+        dashboard.Fonts(dpi);
+        const auto place = [&](HWND child, int x, int y, int width, int height) {
+            MoveWindow(child, dashboard.Px(x), dashboard.Px(y), dashboard.Px(width), dashboard.Px(height), TRUE);
+            SendMessageW(child, WM_SETFONT, reinterpret_cast<WPARAM>(dashboard.body), TRUE);
+        };
+        (void)previous;
+        place(status, 28, 102, 364, 42); place(toggle, 28, 155, 230, 36);
+        place(GetDlgItem(control, 203), 272, 155, 120, 36); place(startup, 28, 204, 364, 30);
+        RECT rect{0, 0, dashboard.Px(420), dashboard.Px(254)};
+        AdjustWindowRectExForDpi(&rect, static_cast<DWORD>(GetWindowLongPtrW(control, GWL_STYLE)), FALSE, 0, dpi);
+        SetWindowPos(control, nullptr, 0, 0, rect.right - rect.left, rect.bottom - rect.top, SWP_NOMOVE | SWP_NOACTIVATE | SWP_NOZORDER);
+        InvalidateRect(control, nullptr, TRUE);
+    }
+    void AddTray() {
+        tray.hWnd = control; tray.uID = 1; tray.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
+        tray.uCallbackMessage = TrayEvent; tray.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+        wcscpy_s(tray.szTip, L"KAKAO DARK · 눌러서 열기");
+        if (!Shell_NotifyIconW(NIM_ADD, &tray)) throw std::runtime_error("Cannot add tray icon");
+        tray.uVersion = NOTIFYICON_VERSION_4; Shell_NotifyIconW(NIM_SETVERSION, &tray);
+    }
+    void Menu() {
+        const auto menu = CreatePopupMenu();
+        AppendMenuW(menu, MF_STRING, 204, L"KAKAO DARK 열기");
+        AppendMenuW(menu, MF_STRING, 201, preferences.dark ? L"기본 화면으로" : L"다크모드 켜기");
+        AppendMenuW(menu, MF_STRING | (preferences.startup ? MF_CHECKED : 0), 202, L"컴퓨터 시작 시 자동 실행");
+        AppendMenuW(menu, MF_SEPARATOR, 0, nullptr); AppendMenuW(menu, MF_STRING, 205, L"완전히 종료");
+        POINT point{}; GetCursorPos(&point); SetForegroundWindow(control);
+        const auto command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, point.x, point.y, 0, control, nullptr);
+        DestroyMenu(menu); if (command) PostMessageW(control, WM_COMMAND, command, 0);
+        PostMessageW(control, WM_NULL, 0, 0);
+    }
+    static LRESULT CALLBACK Surface(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
+        if (message == WM_MOUSEACTIVATE) return MA_NOACTIVATE;
+        if (message == WM_NCHITTEST) return HTTRANSPARENT;
+        return DefWindowProcW(window, message, wparam, lparam);
+    }
+    static LRESULT CALLBACK Window(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
+        auto app = reinterpret_cast<AutomaticApp*>(GetWindowLongPtrW(window, GWLP_USERDATA));
+        if (message == WM_NCCREATE) {
+            app = static_cast<AutomaticApp*>(reinterpret_cast<CREATESTRUCTW*>(lparam)->lpCreateParams);
+            SetWindowLongPtrW(window, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(app));
+        }
+        if (!app) return DefWindowProcW(window, message, wparam, lparam);
+        try {
+            if (message == app->taskbarRestart && app->taskbarRestart) { app->AddTray(); return 0; }
+            switch (message) {
+            case WM_PAINT: app->dashboard.Paint(window); return 0;
+            case WM_PRINTCLIENT: app->dashboard.Paint(window, reinterpret_cast<HDC>(wparam)); return 0;
+            case WM_ERASEBKGND: return 1;
+            case WM_DRAWITEM: app->dashboard.Button(*reinterpret_cast<DRAWITEMSTRUCT*>(lparam)); return TRUE;
+            case WM_CTLCOLORSTATIC: case WM_CTLCOLORBTN:
+                SetTextColor(reinterpret_cast<HDC>(wparam), Dashboard::Text); SetBkColor(reinterpret_cast<HDC>(wparam), Dashboard::Background);
+                return reinterpret_cast<LRESULT>(app->dashboard.background);
+            case WM_DPICHANGED: {
+                const auto rect = reinterpret_cast<RECT*>(lparam);
+                SetWindowPos(window, nullptr, rect->left, rect->top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+                app->Layout(HIWORD(wparam), app->dashboard.dpi); return 0;
+            }
+            case WM_COMMAND:
+                switch (LOWORD(wparam)) {
+                case 201: app->EnableDark(!app->preferences.dark); break;
+                case 202: {
+                    const bool enabled = reinterpret_cast<HWND>(lparam) == app->startup ? SendMessageW(app->startup, BM_GETCHECK, 0, 0) == BST_CHECKED : !app->preferences.startup;
+                    if (!app->Test()) SetAutomaticStartup(enabled);
+                    auto next = app->preferences; next.startup = enabled;
+                    WriteAutomaticPreferences(app->options.settingsPath, next); app->preferences = next; app->startupError = false;
+                    SendMessageW(app->startup, BM_SETCHECK, enabled ? BST_CHECKED : BST_UNCHECKED, 0); app->UpdateStatus(); break;
+                }
+                case 203: ShowWindow(window, SW_HIDE); break;
+                case 204: ShowWindow(window, SW_SHOWNORMAL); SetForegroundWindow(window); break;
+                case 205: app->ReleaseAll(); PostQuitMessage(0); break;
+                }
+                return 0;
+            case WM_CLOSE: ShowWindow(window, SW_HIDE); return 0;
+            case ShowSettings: ShowWindow(window, SW_SHOWNORMAL); return 0;
+            case WM_HOTKEY: app->EnableDark(false); return 0;
+            case WM_TIMER: if (wparam == 1) app->Tick(); else app->Sample(); return 0;
+            case WindowEvent: if (wparam) app->nextScan = 0; app->nextPolicy = 0; return 0;
+            case WM_DISPLAYCHANGE: app->ReleaseAll(); for (auto& target : app->targets) target->failed = false; app->nextPolicy = 0; return 0;
+            case WM_WTSSESSION_CHANGE:
+                if (wparam == WTS_SESSION_LOCK || wparam == WTS_CONSOLE_DISCONNECT || wparam == WTS_REMOTE_DISCONNECT) { app->locked = true; app->ReleaseAll(); }
+                else if (wparam == WTS_SESSION_UNLOCK || wparam == WTS_CONSOLE_CONNECT || wparam == WTS_REMOTE_CONNECT) { app->locked = false; app->nextScan = app->nextPolicy = 0; }
+                return 0;
+            case WM_POWERBROADCAST:
+                if (wparam == PBT_APMSUSPEND) { app->locked = true; app->ReleaseAll(); }
+                else if (wparam == PBT_APMRESUMEAUTOMATIC) { app->locked = false; app->nextPolicy = 0; }
+                return TRUE;
+            case TrayEvent:
+                if (LOWORD(lparam) == WM_CONTEXTMENU) app->Menu();
+                else if (LOWORD(lparam) == NIN_SELECT || LOWORD(lparam) == NIN_KEYSELECT) ShowWindow(window, SW_SHOWNORMAL);
+                return 0;
+            case AutomaticProbe:
+                if (!app->Test()) return 0;
+                if (wparam == 0) return static_cast<LRESULT>(app->targets.size());
+                if (wparam == 1) return std::count_if(app->targets.begin(), app->targets.end(), [](const auto& target) { return target->graphics != nullptr; });
+                if (wparam == 2) return std::count_if(app->targets.begin(), app->targets.end(), [](const auto& target) { return target->shown; });
+                if (wparam == 3) return static_cast<LRESULT>(app->frames);
+                if (wparam == 4) { for (const auto& target : app->targets) if (target->source == reinterpret_cast<HWND>(lparam)) return reinterpret_cast<LRESULT>(target->surface); return 0; }
+                if (wparam == 5) { app->Sample(); return static_cast<LRESULT>(app->errors); }
+                if (wparam == 6) return app->preferences.dark;
+                if (wparam == 7) { const ID3D11Device* device{}; for (const auto& target : app->targets) if (target->graphics) { if (device && device != target->graphics->device.get()) return 0; device = target->graphics->device.get(); } return device != nullptr; }
+                if (wparam == 8) return std::all_of(app->targets.begin(), app->targets.end(), [](const auto& target) { return !target->graphics || (!target->graphics->input && target->graphics->directFrames); });
+                return 0;
+            }
+        } catch (const winrt::hresult_error& error) {
+            app->ReleaseAll(); app->preferences.dark = false; ++app->errors;
+            app->report << "{\"event\":\"automatic_error\",\"hresult\":" << static_cast<unsigned long>(error.code()) << "}\n"; app->report.flush();
+            app->UpdateStatus(); SetWindowTextW(app->status, L"오류로 기본 화면으로 돌아왔습니다. 다시 켜 주세요.");
+            if (app->Test()) PostQuitMessage(2);
+        } catch (const std::exception&) {
+            app->ReleaseAll(); app->preferences.dark = false; ++app->errors; app->UpdateStatus();
+            SetWindowTextW(app->status, L"처리를 중지했습니다. 현재는 기본 화면입니다.");
+            if (app->Test()) PostQuitMessage(2);
+        }
+        return DefWindowProcW(window, message, wparam, lparam);
+    }
+    static AutomaticApp*& Active() { static AutomaticApp* app{}; return app; }
+    bool Create(HINSTANCE value) {
+        instance = value;
+        const auto identity = Test() ? L"Local\\KakaoDark.Test." + std::to_wstring(std::hash<std::wstring>{}(options.settingsPath.wstring())) : L"Local\\KakaoDark.Automatic";
+        singleton.value = CreateMutexW(nullptr, FALSE, identity.c_str());
+        if (!singleton.value) winrt::throw_last_error();
+        if (GetLastError() == ERROR_ALREADY_EXISTS) { PostMessageW(FindWindowW(L"KakaoDarkControl", L"KAKAO DARK"), ShowSettings, 0, 0); return false; }
+        if (!options.report.parent_path().empty()) std::filesystem::create_directories(options.report.parent_path());
+        report.open(options.report); if (!report) throw std::runtime_error("Cannot open diagnostics");
+        WNDCLASSW wc{}; wc.hInstance = instance; wc.hCursor = LoadCursorW(nullptr, IDC_ARROW); wc.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+        wc.lpszClassName = L"KakaoDarkControl"; wc.lpfnWndProc = Window; wc.hbrBackground = dashboard.background;
+        if (!RegisterClassW(&wc)) winrt::throw_last_error();
+        wc.lpszClassName = L"KakaoDarkSurface"; wc.lpfnWndProc = Surface; wc.hbrBackground = nullptr;
+        if (!RegisterClassW(&wc)) winrt::throw_last_error();
+        control = CreateWindowW(L"KakaoDarkControl", L"KAKAO DARK", WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN,
+            40, 40, 420, 300, nullptr, nullptr, instance, this);
+        if (!control) winrt::throw_last_error();
+        status = CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE, 0, 0, 1, 1, control, reinterpret_cast<HMENU>(200), instance, nullptr);
+        toggle = CreateWindowW(L"BUTTON", L"기본 화면으로", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW, 0, 0, 1, 1, control, reinterpret_cast<HMENU>(201), instance, nullptr);
+        CreateWindowW(L"BUTTON", L"숨기기", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW, 0, 0, 1, 1, control, reinterpret_cast<HMENU>(203), instance, nullptr);
+        startup = CreateWindowW(L"BUTTON", L"컴퓨터 시작 시 자동 실행", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX, 0, 0, 1, 1, control, reinterpret_cast<HMENU>(202), instance, nullptr);
+        SendMessageW(startup, BM_SETCHECK, preferences.startup ? BST_CHECKED : BST_UNCHECKED, 0);
+        Layout(GetDpiForWindow(control), 96);
+        BOOL dark = TRUE; const auto color = Dashboard::Header;
+        DwmSetWindowAttribute(control, DWMWA_USE_IMMERSIVE_DARK_MODE, &dark, sizeof(dark));
+        DwmSetWindowAttribute(control, DWMWA_CAPTION_COLOR, &color, sizeof(color));
+        if (!RegisterHotKey(control, 1, MOD_CONTROL | MOD_ALT | MOD_SHIFT | MOD_NOREPEAT, 'D')) winrt::throw_last_error();
+        if (!WTSRegisterSessionNotification(control, NOTIFY_FOR_THIS_SESSION)) winrt::throw_last_error();
+        taskbarRestart = RegisterWindowMessageW(L"TaskbarCreated"); AddTray(); Active() = this;
+        hook = SetWinEventHook(EVENT_MIN, EVENT_MAX, nullptr, [](HWINEVENTHOOK, DWORD event, HWND, LONG object, LONG child, DWORD, DWORD) {
+            if (!Active()) return;
+            const bool topLevel = object == OBJID_WINDOW && child == CHILDID_SELF;
+            if (event == EVENT_SYSTEM_FOREGROUND || (topLevel && event == EVENT_OBJECT_LOCATIONCHANGE)) PostMessageW(Active()->control, WindowEvent, 0, 0);
+            else if (topLevel && (event == EVENT_OBJECT_SHOW || event == EVENT_OBJECT_HIDE)) PostMessageW(Active()->control, WindowEvent, 1, 0);
+        }, 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
+        if (!hook) winrt::throw_last_error();
+        if (!Test() && !settingsError) {
+            try { SetAutomaticStartup(preferences.startup); WriteAutomaticPreferences(options.settingsPath, preferences); }
+            catch (const winrt::hresult_error&) { startupError = true; }
+            catch (const std::runtime_error&) { startupError = true; }
+        }
+        if (!SetTimer(control, 1, 34, nullptr) || !SetTimer(control, 2, Test() ? 1000 : 10000, nullptr)) winrt::throw_last_error();
+        UpdateStatus(); Sample();
+        if (!options.background && !options.multiProbe && !options.liveCheck) ShowWindow(control, SW_SHOWNORMAL);
+        return true;
+    }
+};
+
+int RunAutomatic(Options options, HINSTANCE instance) {
+    AutomaticApp app(std::move(options));
+    if (!app.Create(instance)) return 0;
+    MSG message{}; BOOL result{};
+    while ((result = GetMessageW(&message, nullptr, 0, 0)) > 0) {
+        if (!IsDialogMessageW(app.control, &message)) { TranslateMessage(&message); DispatchMessageW(&message); }
+    }
+    app.ReleaseAll(); app.Sample(); AutomaticApp::Active() = nullptr;
+    return result == -1 ? 2 : static_cast<int>(message.wParam);
+}

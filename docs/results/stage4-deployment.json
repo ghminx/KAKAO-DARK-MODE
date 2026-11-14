@@ -1,0 +1,11 @@
+{
+  "productRunning": true,
+  "startupRegistered": true,
+  "packageMatchesBuild": true,
+  "dark": 1,
+  "captures": 3,
+  "overlays": 3,
+  "devices": 1,
+  "errors": 0,
+  "rebootPerformed": false
+}

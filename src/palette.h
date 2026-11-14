@@ -1,0 +1,12 @@
+#ifndef KAKAO_DARK_PALETTE_H
+#define KAKAO_DARK_PALETTE_H
+// 사용자 제공 모바일 화면에서 추출한 공통 색상값
+#define KAKAO_DARK_BACKGROUND 8
+#define KAKAO_DARK_CARD 40
+#define KAKAO_DARK_INPUT 28
+#define KAKAO_DARK_TEXT 242
+#define KAKAO_DARK_MUTED 166
+#define KAKAO_DARK_YELLOW_R 253
+#define KAKAO_DARK_YELLOW_G 229
+#define KAKAO_DARK_YELLOW_B 0
+#endif

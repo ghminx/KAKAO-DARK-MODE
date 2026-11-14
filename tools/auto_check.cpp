@@ -9,6 +9,7 @@
 #include <string>
 #include "probe_protocol.h"
 #include "../src/profile.h"
+#include "../src/palette.h"
 
 namespace {
 struct Process {
@@ -86,7 +87,7 @@ void DashboardSnapshot(HWND window) {
     const auto old = SelectObject(memory, bitmap);
     ShowWindow(window, SW_SHOWNOACTIVATE); UpdateWindow(window);
     PrintWindow(window, memory, PW_CLIENTONLY | 2);
-    const bool printed = GetPixel(memory, 1, 1) == RGB(23, 23, 34);
+    const bool printed = GetPixel(memory, 1, 1) == RGB(KAKAO_DARK_BACKGROUND, KAKAO_DARK_BACKGROUND, KAKAO_DARK_BACKGROUND);
     ShowWindow(window, SW_HIDE);
     SelectObject(memory, old);
     bool saved{};

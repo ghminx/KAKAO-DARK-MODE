@@ -1,0 +1,27 @@
+[
+  {
+    "name": "WindowShade.exe",
+    "bytes": 200192,
+    "sha256": "F68FEDBE073C505BBCAD80CD72D615DF76FA66E742CC4906610F539D2CE406D1"
+  },
+  {
+    "name": "WindowShade.Fixture.exe",
+    "bytes": 27136,
+    "sha256": "4FCA7A1082E8D1216BB85CF96D2A4D2F553CFAA3C41E446F96D4245F56865EC4"
+  },
+  {
+    "name": "WindowShade.InputCheck.exe",
+    "bytes": 83456,
+    "sha256": "227BEFE7D4F3B577444FF7EF99E298964BAF41CFF4CDE7EE61E7FFB15492D991"
+  },
+  {
+    "name": "WindowShade.MultiCheck.exe",
+    "bytes": 97792,
+    "sha256": "D455F0A3D05FFA18D2159F2DFA72279809B74CEB3520BD77DA540728C0B8C69B"
+  },
+  {
+    "name": "WindowShade.ColorCheck.exe",
+    "bytes": 33792,
+    "sha256": "F90EB954BDC8154405462E325677326E357274811EA9A01C427BB15A91715682"
+  }
+]

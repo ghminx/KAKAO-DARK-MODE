@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <functional>
+#include <fstream>
 #include <vector>
 #include <iomanip>
 #include "probe_protocol.h"
@@ -106,23 +107,18 @@ int wmain(int argc, wchar_t** argv) {
         Result("normalized_mask_contract", rectangle && empty ? "PASS" : "FAIL");
         ChildProcess application;
         const auto settingsFile = std::filesystem::absolute(L"measurements/selector-empty.settings");
-        SaveSettings(settingsFile, {});
-        if (!application.Start(directory / L"WindowShade.exe", L"--settings \"" + settingsFile.wstring() + L"\" --report measurements/selector-engine.jsonl")) return 2;
+        { std::ofstream output(settingsFile); output << "KakaoDark 1\ndark 0\nstartup 0\n"; }
+        if (!application.Start(directory / L"WindowShade.exe", L"--test-multi --settings \"" + settingsFile.wstring() + L"\" --report measurements/selector-engine.jsonl")) return 2;
         if (WaitForInputIdle(application.info.hProcess, 10000) != 0) return 2;
-        const auto control = FindWindowForProcess(application.info.dwProcessId, L"WindowShadeControl");
+        const auto control = FindWindowForProcess(application.info.dwProcessId, L"KakaoDarkControl");
         if (!control) return 2;
-        const auto candidateList = GetDlgItem(control, 110);
-        const auto count = SendMessageW(candidateList, CB_GETCOUNT, 0, 0);
-        const bool noSelection = SendMessageW(candidateList, CB_GETCURSEL, 0, 0) == CB_ERR;
-        const bool unchecked = SendMessageW(GetDlgItem(control, 112), BM_GETCHECK, 0, 0) == BST_UNCHECKED;
-        SendMessageW(control, WM_COMMAND, 101, 0);
-        Sleep(100);
-        const auto surface = FindWindowForProcess(application.info.dwProcessId, L"WindowShadeSurface");
-        const bool hidden = surface && !IsWindowVisible(surface);
-        Result("selector_starts_without_capture", noSelection && unchecked && hidden ? "PASS" : "FAIL");
-        std::cout << "{\"probe\":\"selector\",\"candidate_count\":" << count << ",\"automatic_selection\":false,\"overlay_visible\":" << !hidden << "}\n";
-        PostMessageW(control, WM_CLOSE, 0, 0); WaitForSingleObject(application.info.hProcess, 2000);
-        return rectangle && empty && noSelection && unchecked && hidden ? 0 : 1;
+        DWORD_PTR captures{}, enabled{};
+        const bool queried = SendMessageTimeoutW(control, WM_APP + 40, 1, 0, SMTO_ABORTIFHUNG, 1000, &captures) &&
+            SendMessageTimeoutW(control, WM_APP + 40, 6, 0, SMTO_ABORTIFHUNG, 1000, &enabled);
+        const bool stopped = queried && !captures && !enabled && !GetDlgItem(control, 110);
+        Result("basic_mode_starts_without_capture_or_manual_selector", stopped ? "PASS" : "FAIL");
+        PostMessageW(control, WM_COMMAND, 205, 0); WaitForSingleObject(application.info.hProcess, 2000);
+        return rectangle && empty && stopped ? 0 : 1;
     }
     ChildProcess fixture;
     if (!fixture.Start(directory / L"WindowShade.Fixture.exe", imeOnly || maskCheck ? L"--probe --automated" : L"--probe")) return 2;

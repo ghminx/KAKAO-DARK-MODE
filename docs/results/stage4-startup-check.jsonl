@@ -1,0 +1,4 @@
+{"test":"production_starts_from_system_directory","result":"PASS"}
+{"test":"current_user_login_startup_registered","result":"PASS"}
+{"test":"startup_checkbox_removes_registration","result":"PASS"}
+{"test":"startup_checkbox_restores_registration","result":"PASS"}

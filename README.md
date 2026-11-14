@@ -1,86 +1,42 @@
 # KAKAO DARK
 
-Windows 카카오톡을 원본 변경 없이 어둡게 표시하는 개인용 실험 버전임. 화면 제목은 **KAKAO DARK**, 실행 파일은 `WindowShade.exe`임. C++20 / Win32 / C++/WinRT / D3D11 / DirectComposition만 사용함.
+Windows 카카오톡에 모바일 다크모드 색상을 자동 적용하는 C++/Win32 프로그램임. 카카오 공식 제품과 무관함.
 
-- .NET·WPF·브라우저 UI·자체 엔진 DLL을 사용하지 않음
-- 캡처 1개·작업 텍스처 1개·출력 버퍼 2개를 사용함
-- 메시지 송수신·입력 중계·카카오톡 파일·DB·메모리 변경을 수행하지 않음
-- 화면 픽셀은 GPU/메모리에서 처리하며 메시지·창 제목·화면 이미지를 로그에 저장하지 않음
-- 카카오 및 카카오톡의 공식 제품과 무관함
+## 사용 방법
 
-## 카카오톡 적용
+`dist\KakaoDark\KakaoDark.exe`를 실행함. 최초 실행부터 창 선택이나 영역 설정 없이 표시 중인 카카오톡 창에 자동 연결함. 카카오톡을 나중에 실행하거나 새 창을 열어도 자동 적용됨.
 
-`build\Release\WindowShade.exe`를 실행함. 최초 실행은 캡처 비활성 상태임. 저장된 자동 적용 설정이 있으면 사용하는 카카오톡 창을 찾아 연결함.
+- **기본 화면으로 / 다크모드 켜기**: 모든 오버레이를 해제하거나 다시 켜는 버튼임. 선택 상태가 다음 실행에도 유지됨
+- **컴퓨터 시작 시 자동 실행**: Windows 로그인 시 실행 여부를 변경함. 최초 실행의 기본값은 켜짐임
+- **숨기기 / 창 닫기**: 알림 영역에서 계속 실행함. 트레이 아이콘을 누르면 설정창을 다시 열 수 있음
+- **완전히 종료**: 트레이 아이콘의 메뉴에서 선택함
+- **Ctrl+Alt+Shift+D**: 즉시 기본 화면으로 복원함
 
-1. 카카오톡에 로그인하고 적용할 창을 열어 둠
-2. KAKAO DARK의 **창 다시 찾기** 후 후보를 선택함. 표시되는 실행 경로 확인 필요함
-3. **로그인된 카카오톡의 적용할 창임을 확인** 항목을 선택함
-4. **미리보기**를 누른 뒤 **변환 영역 선택**으로 미리보기 이미지를 드래그함
-5. **사진 보호 영역**으로 사진·아바타 영역을 지정함. 초기값은 왼쪽 30% 전체 보호임
-6. 원본 색상 보존과 가독성을 확인한 뒤 **저장 후 적용**함. 실행 경로·창 구조·영역·배율·자동 적용 상태가 저장됨
-7. 이후 같은 종류의 카카오톡 창을 사용하면 자동 적용됨. 프로그램·카카오톡 재시작 후에도 설정이 유지됨
-8. **자동 적용 해제** 또는 **Ctrl+Alt+Shift+D**로 오버레이와 자동 적용을 끔. 해제 상태도 저장됨. 다시 켤 때 상단 체크박스 사용 가능함
+현재 PC의 로그인 시 자동 실행 등록을 완료함. 실제 재부팅은 수행하지 않았으며, 시작 시 사용되는 작업 폴더에서의 실행과 등록 해제·복원을 확인함. 실행 파일을 다른 폴더로 옮긴 경우 새 위치에서 한 번 실행하면 시작 경로가 갱신됨.
 
-초록 테두리는 변환 영역, 주황 테두리는 보호 영역임. 보호 영역은 변환 영역보다 우선함. 변환 영역을 지정하지 않으면 적용되지 않음. 현재 각 영역은 직사각형 1개씩 지원하며 사진 자동 인식 기능은 없음.
+![KAKAO DARK 간소화 화면](docs/results/stage4-dashboard.png)
 
-저장 위치는 `%LOCALAPPDATA%\WindowShade\settings.txt`임. 창 제목·대화 상대 이름·화면 이미지를 저장하지 않음. Windows 시작 시 프로그램 자동 실행 등록은 포함하지 않음.
+## 자동 적용 방식과 범위
 
-메모리 절약을 위해 캡처 엔진은 하나만 유지하며 **현재 사용하는 등록된 창 1개**에 자동 전환함. 새 창 종류는 최초 영역 확인이 필요함. 다른 앱·미등록 팝업·메뉴가 겹치면 숨김. 크기·배율 변경 시 기존 영역의 고정 거리와 우측·하단 정렬을 재계산하며 범위를 벗어나면 적용하지 않음. 앱 업데이트·레이아웃 변화 이후에는 영역 재확인이 필요함.
+보이는 카카오톡 창마다 입력을 통과시키는 오버레이를 표시함. 그래픽 장치·셰이더는 공유하고, 완전히 가려지거나 최소화된 창의 캡처는 해제함. 다른 앱·메뉴·IME 후보 창이 있는 부분을 덮지 않도록 영역을 제외함. 지원하지 않는 창은 원래 화면을 유지함.
 
-**최종 목표는 모든 카카오톡 창의 자동 다크 표시임. 현재 모든 창의 동시 표시·팝업 자동 변환·사진 자동 인식은 미구현임. 실제 카카오톡의 물리 키 입력·한자 후보창·장기 사용 호환성도 최종 판정 전임.** 최신 결과는 [3단계 검증 결과](docs/STAGE3_RESULTS.md)에 기록함.
+모바일 참고 화면의 배경 `#080808`, 카드 `#282828`, 입력창 `#1C1C1C`, 글자 `#F2F2F2`, 보조 글자 `#A6A6A6`, 노랑 `#FDE500`을 기준으로 구현함. 배경·글자 변환은 화면 픽셀 기반 처리이며 카카오톡의 내부 테마 교체가 아님. 사진·저채도 이미지·모든 UI 요소를 의미적으로 구분하여 완벽히 보존하는 기능은 미완료임.
 
-## 설정 화면
+사용량 막대·창 선택·미리보기·수동 영역 메뉴를 일반 화면에서 제거함. 메시지 발송·키보드 후킹·입력 중계·카카오톡 파일/DB/프로세스 메모리 변경을 수행하지 않음.
 
-짙은 남색 배경·둥근 버튼·노란색 적용 버튼·한국어 안내를 Win32/GDI로 구현함. 앱 RAM·그래픽 메모리·저장된 창 종류를 표시함. 수치는 프로세스의 실측값이며 전체 PC 사용률이 아님. 막대의 기준값은 자원 제한이나 성능 보장값이 아님.
+## 빌드 및 시험
 
-![KAKAO DARK 설정 화면](docs/results/stage3-dashboard.png)
-
-## 빌드
-
-Windows x64, Visual Studio 2022 C++ Build Tools, Windows SDK **10.0.22621.0** 필요함. SDK의 C++/WinRT와 FXC를 사용하며 외부 패키지를 내려받지 않음.
+Windows 11 x64, Visual Studio 2022 C++ Build Tools, Windows SDK 10.0.22621.0이 필요함. 외부 패키지를 내려받지 않음.
 
 ```powershell
 .\scripts\build.ps1
+.\build\Release\WindowShade.ColorCheck.exe
+.\build\Release\WindowShade.MultiCheck.exe
+.\build\Release\WindowShade.InputCheck.exe --ime-only
 ```
 
-주 실행 파일은 `build\Release\WindowShade.exe`임. 별도 시험 도구로 `WindowShade.Fixture.exe`, `WindowShade.InputCheck.exe`, `WindowShade.AutoCheck.exe`가 생성됨. 제품 실행에는 시험 도구가 필요하지 않으며 시스템 VC Runtime DLL은 필요함. 이전 `WindowShade.Poc.exe` 이름은 초기 기록에만 사용함.
+빌드 결과는 `build\Release\WindowShade.exe`임. 제품 실행에는 시험용 실행 파일이 필요하지 않음. Windows/VC Runtime의 시스템 DLL은 필요함.
 
-## 직접 입력 없는 자동 시험
+실제 카카오톡 한글 문자열 입력·삭제와, 사용자가 연 팝업의 자동 표시·가림·닫기를 확인함. 물리 키를 통한 한글 IME 조합·한자 후보·장기 사용·모든 카카오톡 버전의 호환성 완료 판정은 아님.
 
-```powershell
-.\build\Release\WindowShade.AutoCheck.exe
-.\scripts\test-input.ps1 -ImeOnly
-.\build\Release\WindowShade.InputCheck.exe --selector-check
-.\build\Release\WindowShade.InputCheck.exe --mask-check
-.\scripts\test.ps1 -Scenario Sizes
-.\scripts\test.ps1 -Scenario Cycles
-```
-
-- `ImeOnly`: 별도 합성 창의 실제 Windows IME로 조합·확정을 수행하고 이벤트·문자열·진행 중 조합 상태를 검증함. 키보드 입력을 전송하지 않음
-- `AutoCheck`: 격리된 합성 창·설정 파일로 자동 저장·재시작 복원·재연결·종류 전환·해제 유지·한국어 화면 배치를 검증함. 설정 창만 초점 전환 없이 렌더링하며 실제 카카오톡은 캡처하지 않음
-- `selector-check`: 비활성 시작·자동 대상 미선택·미선택 적용 차단과 정규화 좌표 계약을 검증함. 실제 카카오톡 화면을 캡처하지 않음
-- `mask-check`: 합성 창과 자체 미리보기의 메시지 처리로 영역 미선택 차단·드래그 선택·컨트롤 가림 방지를 검증함. 전역 포인터를 움직이지 않음
-- `Sizes`: 약 80초 동안 뒤쪽의 합성 창을 640×720 → 1600×1200 → 3840×2160 → 640×720으로 변경하여 캡처·렌더·메모리를 측정함
-- `Cycles`: 유효 프레임을 받은 뒤 캡처·GPU를 해제하는 과정을 100회 반복함
-
-## 오버레이 아래의 IME·팝업 시험
-
-```powershell
-.\scripts\test-input.ps1 -WaitForFocus
-```
-
-합성 Fixture에서 IME 조합·확정, 포커스 유지, 비활성 팝업, 다른 프로세스 팝업, native 메뉴, 해제를 확인함. 실제 키보드 타이핑이나 실제 카카오톡 조작을 수행하지 않음. Windows가 전경 전환을 거부하면 최대 60초 동안 Fixture 입력칸의 사용자 클릭을 기다림. 활성화되지 않으면 `NOT RUN`으로 종료함.
-
-한자 후보창은 Microsoft IME API로 실제 생성을 시도하며 확인 근거가 없으면 `NOT_SUPPORTED`로 구분함. WGC와 IME는 로그인된 Windows 그래픽 세션이 필요함. 시험 전에 다른 WindowShade를 종료해 전역 단축키 충돌을 피할 필요가 있음.
-
-Playwright는 브라우저 대상 도구이므로 자체 native 자동 시험을 사용함. [Playwright 공식 문서](https://playwright.dev/docs/library) 참조 가능함.
-
-## 메모리 측정
-
-```powershell
-.\scripts\measure.ps1 -Report measurements\sizes.jsonl
-```
-
-RAM 작업 집합·private commit과 GPU local/non-local을 구분함. 합산하지 않으며 Fixture·DWM·전체 시스템 비용을 포함하는 값도 아님. 실행 로그는 `measurements/`에 생성되어 Git 추적에서 제외됨. 검증에 사용한 합성 결과만 `docs/results/`에 별도 보존함.
-
-전체 요구사항은 [설계서](PROJECT_SPEC.md), 초기 결과는 [1단계 결과](docs/POC_RESULTS.md), 환경은 [환경 기록](docs/ENVIRONMENT.md)에 기록함.
+최신 구현·실측·한계는 [4단계 결과](docs/STAGE4_RESULTS.md), 설계는 [프로젝트 문서](PROJECT_SPEC.md)에 기록함. 과거 결과는 각 단계 당시의 기록으로 유지함.

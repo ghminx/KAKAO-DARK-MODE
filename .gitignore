@@ -1,5 +1,6 @@
 /build/
 /measurements/
+/dist/
 /.vs/
 *.user
 *.pdb

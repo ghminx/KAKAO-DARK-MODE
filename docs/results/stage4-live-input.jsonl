@@ -1,0 +1,4 @@
+{"test":"actual_kakao_hangul_value_set_verified","result":"PASS","mechanism":"UIA.ValuePattern.SetValue","keyboard_ime_composition":false}
+{"test":"actual_kakao_hangul_readback","result":"PASS"}
+{"test":"actual_kakao_test_draft_clear_verified","result":"PASS","subsequent_user_input_untouched":true}
+{"test":"send_command_invoked","value":false}

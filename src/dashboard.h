@@ -3,19 +3,16 @@
 #include <algorithm>
 #include <cstdio>
 #include <string>
+#include "palette.h"
 
 // 캡처 장치와 무관한 GDI 자원만 유지하는 설정 창 테마
 struct Dashboard {
-    static constexpr COLORREF Background = RGB(35, 35, 52), Header = RGB(23, 23, 34);
-    static constexpr COLORREF Text = RGB(237, 237, 246), Muted = RGB(179, 179, 198);
-    static constexpr COLORREF Track = RGB(64, 64, 83), Yellow = RGB(255, 220, 73);
+    static constexpr COLORREF Background = RGB(KAKAO_DARK_BACKGROUND, KAKAO_DARK_BACKGROUND, KAKAO_DARK_BACKGROUND), Header = Background;
+    static constexpr COLORREF Text = RGB(KAKAO_DARK_TEXT, KAKAO_DARK_TEXT, KAKAO_DARK_TEXT), Muted = RGB(KAKAO_DARK_MUTED, KAKAO_DARK_MUTED, KAKAO_DARK_MUTED);
+    static constexpr COLORREF Yellow = RGB(KAKAO_DARK_YELLOW_R, KAKAO_DARK_YELLOW_G, KAKAO_DARK_YELLOW_B);
     UINT dpi{96};
     HFONT body{}, heading{}, title{};
     HBRUSH background{CreateSolidBrush(Background)}, field{CreateSolidBrush(Header)};
-    SIZE_T ram{};
-    UINT64 gpu{};
-    bool gpuKnown{};
-    size_t profiles{};
     std::wstring connection{L"처음 설정"};
 
     ~Dashboard() {
@@ -43,42 +40,20 @@ struct Dashboard {
         RoundRect(dc, rect.left, rect.top, rect.right, rect.bottom, Px(radius), Px(radius));
         SelectObject(dc, oldPen); SelectObject(dc, oldBrush); DeleteObject(brush);
     }
-    void Meter(HDC dc, int y, const wchar_t* label, const std::wstring& value, double ratio, COLORREF color) const {
-        Label(dc, label, Box(28, y, 112, 25), body, Muted);
-        Rounded(dc, Box(152, y + 9, 242, 7), Track);
-        const int length = static_cast<int>(242 * std::clamp(ratio, 0., 1.));
-        if (length > 0) Rounded(dc, Box(152, y + 9, length, 7), color);
-        Label(dc, value.c_str(), Box(410, y, 192, 25), heading, Text, DT_RIGHT);
-    }
     void Paint(HWND window, HDC supplied = nullptr) const {
         PAINTSTRUCT paint{}; const auto dc = supplied ? supplied : BeginPaint(window, &paint);
         RECT client{}; GetClientRect(window, &client); FillRect(dc, &client, background);
-        const auto top = Box(0, 0, 632, 86); FillRect(dc, &top, field);
+        const auto top = RECT{0, 0, client.right, Px(86)}; FillRect(dc, &top, field);
         Rounded(dc, Box(28, 25, 9, 29), Yellow, 4);
         Label(dc, L"KAKAO DARK", Box(49, 17, 350, 40), title, Text);
-        Label(dc, L"카카오톡 다크 표시 · 최초 설정 후 자동 연결", Box(49, 55, 500, 21), body, Muted);
-        Label(dc, L"자동 연결", Box(28, 101, 100, 26), heading, Muted);
-        Label(dc, connection.c_str(), Box(150, 101, 452, 26), heading, Text, DT_RIGHT);
-        Label(dc, L"창 종류별 첫 설정", Box(28, 192, 250, 27), heading, Text);
-        Label(dc, L"창 선택 → 미리보기 → 영역 지정 → 저장 후 적용", Box(28, 221, 574, 22), body, Muted);
-        const auto pen = CreatePen(PS_SOLID, 1, Track); const auto old = SelectObject(dc, pen);
-        for (int y : {179, 486}) { MoveToEx(dc, Px(28), Px(y), nullptr); LineTo(dc, Px(604), Px(y)); }
-        SelectObject(dc, old); DeleteObject(pen);
-        wchar_t value[100]{};
-        swprintf_s(value, L"%.1f MiB", static_cast<double>(ram) / 1048576.);
-        Meter(dc, 500, L"앱 메모리", value, static_cast<double>(ram) / (128 * 1048576.), RGB(93, 202, 247));
-        swprintf_s(value, L"%.1f MiB", static_cast<double>(gpu) / 1048576.);
-        Meter(dc, 532, L"그래픽 메모리", gpuKnown ? value : L"장치 해제됨", static_cast<double>(gpu) / (256 * 1048576.), RGB(101, 224, 182));
-        swprintf_s(value, L"%zu개", profiles);
-        Meter(dc, 564, L"저장된 창 종류", value, static_cast<double>(profiles) / 32., RGB(243, 137, 196));
-        Label(dc, L"막대 기준: 앱 128 MiB · 그래픽 256 MiB · 설정 32개 / 1초마다 갱신", Box(28, 597, 576, 22), body, Muted);
+        Label(dc, L"카카오톡에 자동으로 적용합니다", Box(28, 57, 360, 21), body, Muted);
         if (!supplied) EndPaint(window, &paint);
     }
     void Button(const DRAWITEMSTRUCT& item) const {
         const bool disabled = (item.itemState & ODS_DISABLED) != 0;
-        const bool primary = item.CtlID == 101;
+        const bool primary = item.CtlID == 101 || item.CtlID == 201;
         auto rect = item.rcItem;
-        const auto fill = primary && !disabled ? Yellow : (item.itemState & ODS_SELECTED) ? RGB(70, 70, 91) : RGB(51, 51, 71);
+        const auto fill = primary && !disabled ? Yellow : (item.itemState & ODS_SELECTED) ? RGB(57, 57, 57) : RGB(KAKAO_DARK_CARD, KAKAO_DARK_CARD, KAKAO_DARK_CARD);
         Rounded(item.hDC, rect, fill);
         wchar_t label[128]{}; GetWindowTextW(item.hwndItem, label, 128);
         Label(item.hDC, label, rect, heading, disabled ? Muted : primary ? Header : Text, DT_CENTER);

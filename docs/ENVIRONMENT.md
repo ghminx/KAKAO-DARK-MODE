@@ -18,6 +18,7 @@
 - 초기 PoC·Fixture의 크기와 SHA-256은 `results/binaries.json`, 후속 실행 파일은 `results/stage2-binaries.json`에 기록함
 - 자동 연결·새 설정 화면의 실행 파일 크기와 SHA-256은 `results/stage3-binaries.json`에 기록함. 최신 시험 결과는 `STAGE3_RESULTS.md`에 정리함
 - 실제 카카오톡 캡처·입력·메모리 측정은 수행하지 않음
+- 위 항목은 초기 조사 당시의 상태임. 후속 실제 카카오톡 자동 캡처·한글 문자열·사용자 개방 팝업·메모리 관측 결과는 `STAGE4_RESULTS.md`에 별도 기록함
 
 ## 확인 방법
 

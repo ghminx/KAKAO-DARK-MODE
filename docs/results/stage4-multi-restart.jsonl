@@ -1,0 +1,735 @@
+{"event":"automatic_sample","elapsed_ms":31,"dark":0,"targets":0,"captures":0,"overlays":0,"devices":0,"frames":0,"errors":0,"working_set_bytes":16068608,"private_commit_bytes":2613248,"handles":184,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":31,"dark":1,"targets":0,"captures":0,"overlays":0,"devices":0,"frames":0,"errors":0,"working_set_bytes":16113664,"private_commit_bytes":2617344,"handles":184,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":281,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":3,"errors":0,"working_set_bytes":39030784,"private_commit_bytes":22835200,"handles":311,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":312,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":3,"errors":0,"working_set_bytes":39608320,"private_commit_bytes":22913024,"handles":322,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":578,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":7,"errors":0,"working_set_bytes":62570496,"private_commit_bytes":63668224,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":594,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":7,"errors":0,"working_set_bytes":40849408,"private_commit_bytes":22814720,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":625,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":7,"errors":0,"working_set_bytes":40849408,"private_commit_bytes":22888448,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":766,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":9,"errors":0,"working_set_bytes":62910464,"private_commit_bytes":63705088,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":812,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":9,"errors":0,"working_set_bytes":41361408,"private_commit_bytes":23617536,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":812,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":9,"errors":0,"working_set_bytes":41361408,"private_commit_bytes":24215552,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":1000,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":12,"errors":0,"working_set_bytes":63176704,"private_commit_bytes":65937408,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":1031,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":12,"errors":0,"working_set_bytes":41410560,"private_commit_bytes":23732224,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":1031,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":12,"errors":0,"working_set_bytes":41410560,"private_commit_bytes":23732224,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":1047,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":12,"errors":0,"working_set_bytes":41410560,"private_commit_bytes":24449024,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":1250,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":16,"errors":0,"working_set_bytes":63160320,"private_commit_bytes":62988288,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":1297,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":16,"errors":0,"working_set_bytes":41525248,"private_commit_bytes":23773184,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":1297,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":16,"errors":0,"working_set_bytes":41525248,"private_commit_bytes":23773184,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":1453,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":18,"errors":0,"working_set_bytes":63074304,"private_commit_bytes":63000576,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":1484,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":18,"errors":0,"working_set_bytes":41648128,"private_commit_bytes":24354816,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":1500,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":18,"errors":0,"working_set_bytes":41648128,"private_commit_bytes":24858624,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":1750,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":22,"errors":0,"working_set_bytes":63262720,"private_commit_bytes":63029248,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":1766,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":22,"errors":0,"working_set_bytes":41947136,"private_commit_bytes":24084480,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":1797,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":22,"errors":0,"working_set_bytes":41766912,"private_commit_bytes":24084480,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":1984,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":26,"errors":0,"working_set_bytes":63328256,"private_commit_bytes":63057920,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":2047,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":26,"errors":0,"working_set_bytes":42037248,"private_commit_bytes":24215552,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":2047,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":26,"errors":0,"working_set_bytes":42037248,"private_commit_bytes":24219648,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":2062,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":26,"errors":0,"working_set_bytes":42037248,"private_commit_bytes":24219648,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":2312,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":29,"errors":0,"working_set_bytes":63586304,"private_commit_bytes":62898176,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":2328,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":29,"errors":0,"working_set_bytes":42131456,"private_commit_bytes":24166400,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":2359,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":29,"errors":0,"working_set_bytes":42131456,"private_commit_bytes":24424448,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":2547,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":32,"errors":0,"working_set_bytes":63873024,"private_commit_bytes":63447040,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":2594,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":32,"errors":0,"working_set_bytes":42373120,"private_commit_bytes":25210880,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":2609,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":32,"errors":0,"working_set_bytes":42373120,"private_commit_bytes":25276416,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":2828,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":35,"errors":0,"working_set_bytes":64131072,"private_commit_bytes":63844352,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":2859,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":35,"errors":0,"working_set_bytes":42192896,"private_commit_bytes":24776704,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":2891,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":35,"errors":0,"working_set_bytes":42192896,"private_commit_bytes":25759744,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":3047,"dark":1,"targets":2,"captures":2,"overlays":1,"devices":1,"frames":37,"errors":0,"working_set_bytes":63725568,"private_commit_bytes":63807488,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":3109,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":39,"errors":0,"working_set_bytes":63778816,"private_commit_bytes":63815680,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":3125,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":39,"errors":0,"working_set_bytes":42463232,"private_commit_bytes":25993216,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":3156,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":39,"errors":0,"working_set_bytes":42233856,"private_commit_bytes":24260608,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":3375,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":42,"errors":0,"working_set_bytes":64405504,"private_commit_bytes":64573440,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":3391,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":42,"errors":0,"working_set_bytes":42262528,"private_commit_bytes":25579520,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":3422,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":42,"errors":0,"working_set_bytes":42020864,"private_commit_bytes":24240128,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":3703,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":45,"errors":0,"working_set_bytes":64446464,"private_commit_bytes":65454080,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":3750,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":45,"errors":0,"working_set_bytes":42180608,"private_commit_bytes":24600576,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":3750,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":45,"errors":0,"working_set_bytes":42180608,"private_commit_bytes":24600576,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":3953,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":48,"errors":0,"working_set_bytes":64040960,"private_commit_bytes":64622592,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":3969,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":48,"errors":0,"working_set_bytes":42373120,"private_commit_bytes":24416256,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":4000,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":48,"errors":0,"working_set_bytes":42373120,"private_commit_bytes":25260032,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":4156,"dark":1,"targets":2,"captures":2,"overlays":0,"devices":1,"frames":50,"errors":0,"working_set_bytes":63975424,"private_commit_bytes":63442944,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":4172,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":50,"errors":0,"working_set_bytes":63979520,"private_commit_bytes":63442944,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":4203,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":50,"errors":0,"working_set_bytes":42258432,"private_commit_bytes":23777280,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":4234,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":50,"errors":0,"working_set_bytes":42258432,"private_commit_bytes":23842816,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":4484,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":54,"errors":0,"working_set_bytes":64380928,"private_commit_bytes":64880640,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":4500,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":54,"errors":0,"working_set_bytes":42364928,"private_commit_bytes":24440832,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":4531,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":54,"errors":0,"working_set_bytes":42364928,"private_commit_bytes":25022464,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":4687,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":56,"errors":0,"working_set_bytes":64667648,"private_commit_bytes":65589248,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":4719,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":56,"errors":0,"working_set_bytes":42483712,"private_commit_bytes":24588288,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":4734,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":56,"errors":0,"working_set_bytes":42483712,"private_commit_bytes":24629248,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":4875,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":58,"errors":0,"working_set_bytes":64540672,"private_commit_bytes":65482752,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":4906,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":58,"errors":0,"working_set_bytes":42672128,"private_commit_bytes":24973312,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":4922,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":58,"errors":0,"working_set_bytes":42459136,"private_commit_bytes":24428544,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":5078,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":60,"errors":0,"working_set_bytes":64466944,"private_commit_bytes":65454080,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":5094,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":60,"errors":0,"working_set_bytes":42479616,"private_commit_bytes":24526848,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":5094,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":60,"errors":0,"working_set_bytes":42479616,"private_commit_bytes":24526848,"handles":325,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":5125,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":60,"errors":0,"working_set_bytes":42479616,"private_commit_bytes":24571904,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":5312,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":63,"errors":0,"working_set_bytes":64184320,"private_commit_bytes":64696320,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":5344,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":63,"errors":0,"working_set_bytes":42610688,"private_commit_bytes":24469504,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":5359,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":63,"errors":0,"working_set_bytes":42610688,"private_commit_bytes":24526848,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":5656,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":68,"errors":0,"working_set_bytes":64561152,"private_commit_bytes":63397888,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":5687,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":68,"errors":0,"working_set_bytes":42905600,"private_commit_bytes":24707072,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":5703,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":68,"errors":0,"working_set_bytes":42905600,"private_commit_bytes":24707072,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":5875,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":70,"errors":0,"working_set_bytes":65687552,"private_commit_bytes":65753088,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":5891,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":70,"errors":0,"working_set_bytes":42934272,"private_commit_bytes":24932352,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":5906,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":70,"errors":0,"working_set_bytes":42934272,"private_commit_bytes":24932352,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":6094,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":72,"errors":0,"working_set_bytes":64557056,"private_commit_bytes":65482752,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":6094,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":72,"errors":0,"working_set_bytes":64557056,"private_commit_bytes":65482752,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":6109,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":72,"errors":0,"working_set_bytes":43012096,"private_commit_bytes":25104384,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":6141,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":72,"errors":0,"working_set_bytes":42786816,"private_commit_bytes":24555520,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":6375,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":76,"errors":0,"working_set_bytes":64884736,"private_commit_bytes":65470464,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":6406,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":76,"errors":0,"working_set_bytes":42786816,"private_commit_bytes":24530944,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":6422,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":76,"errors":0,"working_set_bytes":42786816,"private_commit_bytes":24920064,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":6609,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":78,"errors":0,"working_set_bytes":64507904,"private_commit_bytes":65265664,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":6641,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":78,"errors":0,"working_set_bytes":42827776,"private_commit_bytes":24965120,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":6672,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":78,"errors":0,"working_set_bytes":42627072,"private_commit_bytes":24604672,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":6906,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":80,"errors":0,"working_set_bytes":65277952,"private_commit_bytes":66105344,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":6937,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":80,"errors":0,"working_set_bytes":42946560,"private_commit_bytes":25477120,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":6953,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":80,"errors":0,"working_set_bytes":42946560,"private_commit_bytes":25477120,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":7109,"dark":1,"targets":2,"captures":2,"overlays":0,"devices":1,"frames":81,"errors":0,"working_set_bytes":64978944,"private_commit_bytes":66043904,"handles":732,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":12853248}
+{"event":"automatic_sample","elapsed_ms":7125,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":82,"errors":0,"working_set_bytes":65011712,"private_commit_bytes":66064384,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":7156,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":82,"errors":0,"working_set_bytes":42594304,"private_commit_bytes":25071616,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":7172,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":82,"errors":0,"working_set_bytes":42594304,"private_commit_bytes":25391104,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":7375,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":84,"errors":0,"working_set_bytes":64954368,"private_commit_bytes":64163840,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":7406,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":84,"errors":0,"working_set_bytes":42676224,"private_commit_bytes":24875008,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":7406,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":84,"errors":0,"working_set_bytes":42676224,"private_commit_bytes":25063424,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":7609,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":86,"errors":0,"working_set_bytes":65024000,"private_commit_bytes":64045056,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":7641,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":86,"errors":0,"working_set_bytes":42795008,"private_commit_bytes":24879104,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":7672,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":86,"errors":0,"working_set_bytes":42795008,"private_commit_bytes":25165824,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":7875,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":90,"errors":0,"working_set_bytes":65261568,"private_commit_bytes":65884160,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":7906,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":90,"errors":0,"working_set_bytes":42692608,"private_commit_bytes":25063424,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":7922,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":90,"errors":0,"working_set_bytes":42692608,"private_commit_bytes":25063424,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":8078,"dark":1,"targets":2,"captures":2,"overlays":0,"devices":1,"frames":90,"errors":0,"working_set_bytes":63418368,"private_commit_bytes":64864256,"handles":623,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":8843264}
+{"event":"automatic_sample","elapsed_ms":8172,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":94,"errors":0,"working_set_bytes":65441792,"private_commit_bytes":66256896,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":8203,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":94,"errors":0,"working_set_bytes":42778624,"private_commit_bytes":24776704,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":8219,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":94,"errors":0,"working_set_bytes":42778624,"private_commit_bytes":24776704,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":8391,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":96,"errors":0,"working_set_bytes":65708032,"private_commit_bytes":65929216,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":8406,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":96,"errors":0,"working_set_bytes":43175936,"private_commit_bytes":25804800,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":8437,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":96,"errors":0,"working_set_bytes":42921984,"private_commit_bytes":25583616,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":8672,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":100,"errors":0,"working_set_bytes":65470464,"private_commit_bytes":65318912,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":8703,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":100,"errors":0,"working_set_bytes":43073536,"private_commit_bytes":24936448,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":8719,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":100,"errors":0,"working_set_bytes":43073536,"private_commit_bytes":24965120,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":8969,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":103,"errors":0,"working_set_bytes":65794048,"private_commit_bytes":66330624,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":9000,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":103,"errors":0,"working_set_bytes":43085824,"private_commit_bytes":25030656,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":9016,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":103,"errors":0,"working_set_bytes":43085824,"private_commit_bytes":25047040,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":9031,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":103,"errors":0,"working_set_bytes":43085824,"private_commit_bytes":25047040,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":9250,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":106,"errors":0,"working_set_bytes":65826816,"private_commit_bytes":65564672,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":9281,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":106,"errors":0,"working_set_bytes":43266048,"private_commit_bytes":25243648,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":9297,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":106,"errors":0,"working_set_bytes":43266048,"private_commit_bytes":25276416,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":9484,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":109,"errors":0,"working_set_bytes":65638400,"private_commit_bytes":66433024,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":9516,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":109,"errors":0,"working_set_bytes":43085824,"private_commit_bytes":25350144,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":9531,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":109,"errors":0,"working_set_bytes":43085824,"private_commit_bytes":25661440,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":9734,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":112,"errors":0,"working_set_bytes":65392640,"private_commit_bytes":64442368,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":9750,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":112,"errors":0,"working_set_bytes":43151360,"private_commit_bytes":25350144,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":9781,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":112,"errors":0,"working_set_bytes":43151360,"private_commit_bytes":25423872,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":9953,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":114,"errors":0,"working_set_bytes":65544192,"private_commit_bytes":66166784,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":9969,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":114,"errors":0,"working_set_bytes":42979328,"private_commit_bytes":25124864,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":10000,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":114,"errors":0,"working_set_bytes":42979328,"private_commit_bytes":25391104,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":10031,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":114,"errors":0,"working_set_bytes":42979328,"private_commit_bytes":25391104,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":10172,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":116,"errors":0,"working_set_bytes":65400832,"private_commit_bytes":65814528,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":10187,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":116,"errors":0,"working_set_bytes":43167744,"private_commit_bytes":25784320,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":10219,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":116,"errors":0,"working_set_bytes":43167744,"private_commit_bytes":25907200,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":10375,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":118,"errors":0,"working_set_bytes":65548288,"private_commit_bytes":65609728,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":10391,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":118,"errors":0,"working_set_bytes":43118592,"private_commit_bytes":25427968,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":10422,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":118,"errors":0,"working_set_bytes":43118592,"private_commit_bytes":25522176,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":10594,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":121,"errors":0,"working_set_bytes":65425408,"private_commit_bytes":66342912,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":10609,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":121,"errors":0,"working_set_bytes":48431104,"private_commit_bytes":31199232,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":10641,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":121,"errors":0,"working_set_bytes":48431104,"private_commit_bytes":31199232,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":10875,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":125,"errors":0,"working_set_bytes":65683456,"private_commit_bytes":66367488,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":10906,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":125,"errors":0,"working_set_bytes":43298816,"private_commit_bytes":25276416,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":10922,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":125,"errors":0,"working_set_bytes":43298816,"private_commit_bytes":25432064,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":11109,"dark":1,"targets":2,"captures":2,"overlays":1,"devices":1,"frames":128,"errors":0,"working_set_bytes":65904640,"private_commit_bytes":65363968,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":11125,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":128,"errors":0,"working_set_bytes":65904640,"private_commit_bytes":65363968,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":11156,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":128,"errors":0,"working_set_bytes":43712512,"private_commit_bytes":26062848,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":11172,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":128,"errors":0,"working_set_bytes":43712512,"private_commit_bytes":26148864,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":11375,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":130,"errors":0,"working_set_bytes":65421312,"private_commit_bytes":66412544,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":11406,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":130,"errors":0,"working_set_bytes":43356160,"private_commit_bytes":25980928,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":11422,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":130,"errors":0,"working_set_bytes":43110400,"private_commit_bytes":25387008,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":11609,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":132,"errors":0,"working_set_bytes":65392640,"private_commit_bytes":66396160,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":11641,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":132,"errors":0,"working_set_bytes":48365568,"private_commit_bytes":31232000,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":11656,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":132,"errors":0,"working_set_bytes":48365568,"private_commit_bytes":31232000,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":11875,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":136,"errors":0,"working_set_bytes":65888256,"private_commit_bytes":65228800,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":11891,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":136,"errors":0,"working_set_bytes":48893952,"private_commit_bytes":31191040,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":11922,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":136,"errors":0,"working_set_bytes":48893952,"private_commit_bytes":31191040,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":12094,"dark":1,"targets":2,"captures":2,"overlays":1,"devices":1,"frames":138,"errors":0,"working_set_bytes":65929216,"private_commit_bytes":66416640,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":12094,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":138,"errors":0,"working_set_bytes":65929216,"private_commit_bytes":66416640,"handles":735,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":12125,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":138,"errors":0,"working_set_bytes":48996352,"private_commit_bytes":31232000,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":12141,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":138,"errors":0,"working_set_bytes":48996352,"private_commit_bytes":31232000,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":12359,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":142,"errors":0,"working_set_bytes":66007040,"private_commit_bytes":66433024,"handles":735,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":12391,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":142,"errors":0,"working_set_bytes":43974656,"private_commit_bytes":25944064,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":12406,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":142,"errors":0,"working_set_bytes":43974656,"private_commit_bytes":25956352,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":12641,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":147,"errors":0,"working_set_bytes":66392064,"private_commit_bytes":67252224,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":12672,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":147,"errors":0,"working_set_bytes":48111616,"private_commit_bytes":30744576,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":12687,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":147,"errors":0,"working_set_bytes":48111616,"private_commit_bytes":30744576,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":12875,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":149,"errors":0,"working_set_bytes":66367488,"private_commit_bytes":66781184,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":12906,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":149,"errors":0,"working_set_bytes":49422336,"private_commit_bytes":31584256,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":12922,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":149,"errors":0,"working_set_bytes":49422336,"private_commit_bytes":31584256,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":13125,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":152,"errors":0,"working_set_bytes":66813952,"private_commit_bytes":67092480,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":13125,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":152,"errors":0,"working_set_bytes":66813952,"private_commit_bytes":67092480,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":13156,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":152,"errors":0,"working_set_bytes":44204032,"private_commit_bytes":27164672,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":13172,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":152,"errors":0,"working_set_bytes":44228608,"private_commit_bytes":27238400,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":13391,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":157,"errors":0,"working_set_bytes":66322432,"private_commit_bytes":66129920,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":13422,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":157,"errors":0,"working_set_bytes":49397760,"private_commit_bytes":32038912,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":13437,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":157,"errors":0,"working_set_bytes":49397760,"private_commit_bytes":32038912,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":13656,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":159,"errors":0,"working_set_bytes":66547712,"private_commit_bytes":67244032,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":13687,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":159,"errors":0,"working_set_bytes":49573888,"private_commit_bytes":32075776,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":13703,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":159,"errors":0,"working_set_bytes":49573888,"private_commit_bytes":32075776,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":13922,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":162,"errors":0,"working_set_bytes":66969600,"private_commit_bytes":67493888,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":13953,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":162,"errors":0,"working_set_bytes":49782784,"private_commit_bytes":32309248,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":13969,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":162,"errors":0,"working_set_bytes":49782784,"private_commit_bytes":32309248,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":14156,"dark":1,"targets":2,"captures":2,"overlays":0,"devices":1,"frames":164,"errors":0,"working_set_bytes":66932736,"private_commit_bytes":67526656,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":14203,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":165,"errors":0,"working_set_bytes":66969600,"private_commit_bytes":67534848,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":14219,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":165,"errors":0,"working_set_bytes":49840128,"private_commit_bytes":32309248,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":14250,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":165,"errors":0,"working_set_bytes":49840128,"private_commit_bytes":32309248,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":14484,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":169,"errors":0,"working_set_bytes":67026944,"private_commit_bytes":67506176,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":14516,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":169,"errors":0,"working_set_bytes":48836608,"private_commit_bytes":31014912,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":14531,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":169,"errors":0,"working_set_bytes":48836608,"private_commit_bytes":31014912,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":14766,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":173,"errors":0,"working_set_bytes":66244608,"private_commit_bytes":66285568,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":14781,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":173,"errors":0,"working_set_bytes":44175360,"private_commit_bytes":26382336,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":14812,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":173,"errors":0,"working_set_bytes":44175360,"private_commit_bytes":26423296,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":14984,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":175,"errors":0,"working_set_bytes":65642496,"private_commit_bytes":64585728,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":15016,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":175,"errors":0,"working_set_bytes":43692032,"private_commit_bytes":25329664,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":15031,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":175,"errors":0,"working_set_bytes":43692032,"private_commit_bytes":26214400,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":15031,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":175,"errors":0,"working_set_bytes":43692032,"private_commit_bytes":26214400,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":15234,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":177,"errors":0,"working_set_bytes":66506752,"private_commit_bytes":66863104,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":15281,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":177,"errors":0,"working_set_bytes":49549312,"private_commit_bytes":32354304,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":15281,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":177,"errors":0,"working_set_bytes":49549312,"private_commit_bytes":32354304,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":15531,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":181,"errors":0,"working_set_bytes":66924544,"private_commit_bytes":67588096,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":15562,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":181,"errors":0,"working_set_bytes":49876992,"private_commit_bytes":32428032,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":15562,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":181,"errors":0,"working_set_bytes":49876992,"private_commit_bytes":32428032,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":15828,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":186,"errors":0,"working_set_bytes":66916352,"private_commit_bytes":67592192,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":15859,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":186,"errors":0,"working_set_bytes":49979392,"private_commit_bytes":32358400,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":15875,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":186,"errors":0,"working_set_bytes":49979392,"private_commit_bytes":32358400,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":16047,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":189,"errors":0,"working_set_bytes":66895872,"private_commit_bytes":67571712,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":16078,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":189,"errors":0,"working_set_bytes":66895872,"private_commit_bytes":67571712,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":16094,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":189,"errors":0,"working_set_bytes":49938432,"private_commit_bytes":32391168,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":16125,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":189,"errors":0,"working_set_bytes":49938432,"private_commit_bytes":32391168,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":16312,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":191,"errors":0,"working_set_bytes":66854912,"private_commit_bytes":67559424,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":16344,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":191,"errors":0,"working_set_bytes":49897472,"private_commit_bytes":32387072,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":16359,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":191,"errors":0,"working_set_bytes":49897472,"private_commit_bytes":32387072,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":16578,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":195,"errors":0,"working_set_bytes":66969600,"private_commit_bytes":67510272,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":16609,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":195,"errors":0,"working_set_bytes":48852992,"private_commit_bytes":31297536,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":16641,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":195,"errors":0,"working_set_bytes":48852992,"private_commit_bytes":31297536,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":16844,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":197,"errors":0,"working_set_bytes":66633728,"private_commit_bytes":65236992,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":16875,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":197,"errors":0,"working_set_bytes":49786880,"private_commit_bytes":31932416,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":16891,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":197,"errors":0,"working_set_bytes":49786880,"private_commit_bytes":31932416,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":17031,"dark":1,"targets":2,"captures":2,"overlays":1,"devices":1,"frames":199,"errors":0,"working_set_bytes":66887680,"private_commit_bytes":67088384,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":17047,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":200,"errors":0,"working_set_bytes":66920448,"private_commit_bytes":67096576,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":17062,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":200,"errors":0,"working_set_bytes":49770496,"private_commit_bytes":32088064,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":17094,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":200,"errors":0,"working_set_bytes":49770496,"private_commit_bytes":32088064,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":17344,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":203,"errors":0,"working_set_bytes":66965504,"private_commit_bytes":67313664,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":17375,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":203,"errors":0,"working_set_bytes":49627136,"private_commit_bytes":32137216,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":17391,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":203,"errors":0,"working_set_bytes":49627136,"private_commit_bytes":32137216,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":17625,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":207,"errors":0,"working_set_bytes":66093056,"private_commit_bytes":66174976,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":17641,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":207,"errors":0,"working_set_bytes":49172480,"private_commit_bytes":31481856,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":17656,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":207,"errors":0,"working_set_bytes":49172480,"private_commit_bytes":31481856,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":17891,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":211,"errors":0,"working_set_bytes":67047424,"private_commit_bytes":66203648,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":17922,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":211,"errors":0,"working_set_bytes":50016256,"private_commit_bytes":32124928,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":17937,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":211,"errors":0,"working_set_bytes":50016256,"private_commit_bytes":32124928,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":18125,"dark":1,"targets":2,"captures":2,"overlays":0,"devices":1,"frames":212,"errors":0,"working_set_bytes":66732032,"private_commit_bytes":65294336,"handles":720,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":12853248}
+{"event":"automatic_sample","elapsed_ms":18141,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":213,"errors":0,"working_set_bytes":66846720,"private_commit_bytes":65376256,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":18172,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":213,"errors":0,"working_set_bytes":50003968,"private_commit_bytes":32116736,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":18187,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":213,"errors":0,"working_set_bytes":50003968,"private_commit_bytes":32116736,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":18422,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":217,"errors":0,"working_set_bytes":66908160,"private_commit_bytes":65458176,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":18453,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":217,"errors":0,"working_set_bytes":49995776,"private_commit_bytes":32137216,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":18469,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":217,"errors":0,"working_set_bytes":49995776,"private_commit_bytes":32137216,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":18703,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":220,"errors":0,"working_set_bytes":66850816,"private_commit_bytes":68603904,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":18734,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":220,"errors":0,"working_set_bytes":49922048,"private_commit_bytes":32067584,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":18750,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":220,"errors":0,"working_set_bytes":49922048,"private_commit_bytes":32067584,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":18969,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":224,"errors":0,"working_set_bytes":67133440,"private_commit_bytes":67452928,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":19000,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":224,"errors":0,"working_set_bytes":50110464,"private_commit_bytes":32288768,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":19016,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":224,"errors":0,"working_set_bytes":50110464,"private_commit_bytes":32288768,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":19031,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":224,"errors":0,"working_set_bytes":50110464,"private_commit_bytes":32288768,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":19250,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":228,"errors":0,"working_set_bytes":67035136,"private_commit_bytes":68218880,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":19266,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":228,"errors":0,"working_set_bytes":50061312,"private_commit_bytes":31629312,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":19297,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":228,"errors":0,"working_set_bytes":50061312,"private_commit_bytes":31629312,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":19531,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":232,"errors":0,"working_set_bytes":67137536,"private_commit_bytes":66863104,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":19547,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":232,"errors":0,"working_set_bytes":50192384,"private_commit_bytes":31952896,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":19578,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":232,"errors":0,"working_set_bytes":50192384,"private_commit_bytes":31952896,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":19781,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":235,"errors":0,"working_set_bytes":66809856,"private_commit_bytes":66838528,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":19812,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":235,"errors":0,"working_set_bytes":49893376,"private_commit_bytes":31686656,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":19828,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":235,"errors":0,"working_set_bytes":49893376,"private_commit_bytes":31686656,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":20031,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":237,"errors":0,"working_set_bytes":67661824,"private_commit_bytes":67633152,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":20047,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":239,"errors":0,"working_set_bytes":67715072,"private_commit_bytes":67641344,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":20062,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":239,"errors":0,"working_set_bytes":50774016,"private_commit_bytes":32423936,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":20094,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":239,"errors":0,"working_set_bytes":50774016,"private_commit_bytes":32423936,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":20297,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":242,"errors":0,"working_set_bytes":67870720,"private_commit_bytes":67641344,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":20328,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":242,"errors":0,"working_set_bytes":49528832,"private_commit_bytes":31125504,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":20344,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":242,"errors":0,"working_set_bytes":49528832,"private_commit_bytes":31125504,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":20578,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":246,"errors":0,"working_set_bytes":66916352,"private_commit_bytes":68739072,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":20609,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":246,"errors":0,"working_set_bytes":49717248,"private_commit_bytes":31592448,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":20625,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":246,"errors":0,"working_set_bytes":49717248,"private_commit_bytes":31592448,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":20859,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":250,"errors":0,"working_set_bytes":67784704,"private_commit_bytes":68366336,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":20875,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":250,"errors":0,"working_set_bytes":49426432,"private_commit_bytes":30961664,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":20906,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":250,"errors":0,"working_set_bytes":49426432,"private_commit_bytes":30961664,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":21109,"dark":1,"targets":2,"captures":2,"overlays":1,"devices":1,"frames":252,"errors":0,"working_set_bytes":67293184,"private_commit_bytes":66953216,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":21109,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":253,"errors":0,"working_set_bytes":67391488,"private_commit_bytes":66961408,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":21141,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":253,"errors":0,"working_set_bytes":50200576,"private_commit_bytes":31879168,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":21156,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":253,"errors":0,"working_set_bytes":50200576,"private_commit_bytes":31879168,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":21344,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":255,"errors":0,"working_set_bytes":67919872,"private_commit_bytes":67461120,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":21359,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":255,"errors":0,"working_set_bytes":50044928,"private_commit_bytes":31592448,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":21391,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":255,"errors":0,"working_set_bytes":50044928,"private_commit_bytes":31592448,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":21594,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":257,"errors":0,"working_set_bytes":67878912,"private_commit_bytes":67551232,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":21625,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":257,"errors":0,"working_set_bytes":50896896,"private_commit_bytes":32374784,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":21656,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":257,"errors":0,"working_set_bytes":50896896,"private_commit_bytes":32374784,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":21859,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":261,"errors":0,"working_set_bytes":67989504,"private_commit_bytes":68591616,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":21891,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":261,"errors":0,"working_set_bytes":51064832,"private_commit_bytes":33968128,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":21906,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":261,"errors":0,"working_set_bytes":51064832,"private_commit_bytes":33968128,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":22094,"dark":1,"targets":2,"captures":2,"overlays":1,"devices":1,"frames":263,"errors":0,"working_set_bytes":68108288,"private_commit_bytes":67035136,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":22125,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":265,"errors":0,"working_set_bytes":68145152,"private_commit_bytes":67043328,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":22156,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":265,"errors":0,"working_set_bytes":50950144,"private_commit_bytes":32411648,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":22187,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":265,"errors":0,"working_set_bytes":50950144,"private_commit_bytes":32411648,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":22375,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":267,"errors":0,"working_set_bytes":67919872,"private_commit_bytes":67584000,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":22406,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":267,"errors":0,"working_set_bytes":44478464,"private_commit_bytes":26333184,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":22422,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":267,"errors":0,"working_set_bytes":44478464,"private_commit_bytes":26349568,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":22703,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":271,"errors":0,"working_set_bytes":67305472,"private_commit_bytes":65794048,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":22734,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":271,"errors":0,"working_set_bytes":50315264,"private_commit_bytes":32374784,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":22750,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":271,"errors":0,"working_set_bytes":50315264,"private_commit_bytes":32374784,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":23031,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":276,"errors":0,"working_set_bytes":67190784,"private_commit_bytes":67588096,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":23047,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":276,"errors":0,"working_set_bytes":67190784,"private_commit_bytes":67588096,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":23078,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":276,"errors":0,"working_set_bytes":50176000,"private_commit_bytes":32493568,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":23094,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":276,"errors":0,"working_set_bytes":50176000,"private_commit_bytes":32493568,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":23266,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":278,"errors":0,"working_set_bytes":67289088,"private_commit_bytes":67698688,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":23297,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":278,"errors":0,"working_set_bytes":50196480,"private_commit_bytes":32505856,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":23312,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":278,"errors":0,"working_set_bytes":50196480,"private_commit_bytes":32505856,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":23500,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":280,"errors":0,"working_set_bytes":67141632,"private_commit_bytes":67665920,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":23531,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":280,"errors":0,"working_set_bytes":50257920,"private_commit_bytes":32346112,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":23547,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":280,"errors":0,"working_set_bytes":50257920,"private_commit_bytes":32346112,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":23719,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":282,"errors":0,"working_set_bytes":67489792,"private_commit_bytes":67559424,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":23734,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":282,"errors":0,"working_set_bytes":50479104,"private_commit_bytes":32268288,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":23766,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":282,"errors":0,"working_set_bytes":50479104,"private_commit_bytes":32268288,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":23969,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":284,"errors":0,"working_set_bytes":67510272,"private_commit_bytes":65822720,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":24000,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":284,"errors":0,"working_set_bytes":50585600,"private_commit_bytes":32268288,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":24016,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":284,"errors":0,"working_set_bytes":50585600,"private_commit_bytes":32268288,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":24031,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":284,"errors":0,"working_set_bytes":50585600,"private_commit_bytes":32268288,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":24203,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":286,"errors":0,"working_set_bytes":67600384,"private_commit_bytes":67477504,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":24234,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":286,"errors":0,"working_set_bytes":50536448,"private_commit_bytes":32317440,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":24250,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":286,"errors":0,"working_set_bytes":50536448,"private_commit_bytes":32317440,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":24469,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":289,"errors":0,"working_set_bytes":67608576,"private_commit_bytes":65642496,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":24500,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":289,"errors":0,"working_set_bytes":50700288,"private_commit_bytes":32342016,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":24516,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":289,"errors":0,"working_set_bytes":50700288,"private_commit_bytes":32342016,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":24766,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":293,"errors":0,"working_set_bytes":67760128,"private_commit_bytes":67432448,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":24797,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":293,"errors":0,"working_set_bytes":50671616,"private_commit_bytes":32382976,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":24812,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":293,"errors":0,"working_set_bytes":50671616,"private_commit_bytes":32382976,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":25031,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":295,"errors":0,"working_set_bytes":67497984,"private_commit_bytes":67571712,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":25062,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":295,"errors":0,"working_set_bytes":67497984,"private_commit_bytes":67571712,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":25094,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":295,"errors":0,"working_set_bytes":50569216,"private_commit_bytes":33275904,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":25109,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":295,"errors":0,"working_set_bytes":50569216,"private_commit_bytes":33275904,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":25281,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":297,"errors":0,"working_set_bytes":67600384,"private_commit_bytes":67522560,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":16785408}
+{"event":"automatic_sample","elapsed_ms":25297,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":297,"errors":0,"working_set_bytes":50765824,"private_commit_bytes":33353728,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":25328,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":297,"errors":0,"working_set_bytes":50765824,"private_commit_bytes":33353728,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":25516,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":300,"errors":0,"working_set_bytes":67608576,"private_commit_bytes":68431872,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":18751488}
+{"event":"automatic_sample","elapsed_ms":25547,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":300,"errors":0,"working_set_bytes":44101632,"private_commit_bytes":26632192,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":25562,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":300,"errors":0,"working_set_bytes":44101632,"private_commit_bytes":26705920,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":25844,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":305,"errors":0,"working_set_bytes":66056192,"private_commit_bytes":66785280,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":25875,"dark":0,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":305,"errors":0,"working_set_bytes":49127424,"private_commit_bytes":32677888,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"automatic_sample","elapsed_ms":25875,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":305,"errors":0,"working_set_bytes":49127424,"private_commit_bytes":32677888,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"display","width":3840,"height":2160,"dpi":168,"colorspace":0}
+{"event":"adapter","name":"NVIDIA GeForce RTX 3090 Ti","feature_level":45056}
+{"event":"automatic_sample","elapsed_ms":26047,"dark":1,"targets":2,"captures":2,"overlays":0,"devices":1,"frames":305,"errors":0,"working_set_bytes":64618496,"private_commit_bytes":66269184,"handles":625,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":8843264}
+{"event":"automatic_sample","elapsed_ms":26125,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":309,"errors":0,"working_set_bytes":66748416,"private_commit_bytes":68132864,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":26125,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":309,"errors":0,"working_set_bytes":66748416,"private_commit_bytes":68132864,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":26125,"dark":1,"targets":2,"captures":2,"overlays":2,"devices":1,"frames":309,"errors":0,"working_set_bytes":66748416,"private_commit_bytes":68132864,"handles":734,"surface_payload_bytes_estimate":11059200,"gpu_local_bytes":20717568}
+{"event":"automatic_sample","elapsed_ms":26156,"dark":1,"targets":2,"captures":0,"overlays":0,"devices":0,"frames":309,"errors":0,"working_set_bytes":49803264,"private_commit_bytes":32960512,"handles":324,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null}

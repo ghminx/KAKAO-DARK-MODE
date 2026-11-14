@@ -1,0 +1,12 @@
+{"test":"automatic_app_ready","result":"PASS"}
+{"test":"actual_kakao_discovered_without_selection","result":"PASS"}
+{"event":"live_test_ready","control":8329682,"pid":28068}
+{"test":"actual_kakao_overlay_visible","result":"PASS"}
+{"test":"actual_kakao_shared_device_without_copy_texture","result":"PASS"}
+{"test":"actual_input_window_overlay_visible_before_popup","result":"PASS"}
+{"test":"actual_kakao_popup_automatically_dark","result":"PASS"}
+{"test":"actual_kakao_popup_not_covered","result":"PASS"}
+{"test":"actual_kakao_popup_closed_without_selection","result":"PASS"}
+{"test":"actual_kakao_basic_mode_restores_and_releases","result":"PASS"}
+{"test":"actual_kakao_dark_mode_resumes","result":"PASS"}
+{"test":"clean_exit","result":"PASS"}

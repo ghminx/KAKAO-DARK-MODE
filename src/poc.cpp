@@ -16,6 +16,7 @@
 #include <array>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <memory>
 #include <stdexcept>
@@ -68,6 +69,35 @@ struct Graphics {
     HMONITOR monitor{};
     bool hasInput{};
     bool sizeChanged{};
+    bool directFrames{};
+    bool backgroundMeasured{};
+    std::array<float, 4> background{};
+
+    void DetectBackground(ID3D11Texture2D* texture) {
+        // 전체 영상 복사 없이 가장자리 12개 색상만 비교하여 단색 대화 배경 추정
+        D3D11_TEXTURE2D_DESC desc{}; texture->GetDesc(&desc);
+        desc.Width = 12; desc.Height = 1; desc.MipLevels = desc.ArraySize = 1;
+        desc.BindFlags = desc.MiscFlags = 0; desc.Usage = D3D11_USAGE_STAGING; desc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+        com_ptr<ID3D11Texture2D> samples; check_hresult(device->CreateTexture2D(&desc, nullptr, samples.put()));
+        for (UINT i = 0; i < 12; ++i) {
+            const auto x = static_cast<UINT>(i % 2 ? width - 1 - std::max(2, width / 100) : std::max(2, width / 100));
+            const auto y = static_cast<UINT>((i / 2 + 1) * height / 7);
+            const D3D11_BOX box{x, y, 0, x + 1, y + 1, 1};
+            context->CopySubresourceRegion(samples.get(), 0, i, 0, 0, texture, 0, &box);
+        }
+        D3D11_MAPPED_SUBRESOURCE mapped{}; check_hresult(context->Map(samples.get(), 0, D3D11_MAP_READ, 0, &mapped));
+        const auto pixels = static_cast<const UINT32*>(mapped.pData);
+        UINT32 dominant{}; int most{};
+        for (int i = 0; i < 12; ++i) {
+            int count{}; for (int j = 0; j < 12; ++j) count += (pixels[i] & 0xffffff) == (pixels[j] & 0xffffff);
+            if (count > most) { most = count; dominant = pixels[i]; }
+        }
+        context->Unmap(samples.get(), 0);
+        const float red = ((dominant >> 16) & 255) / 255.f, green = ((dominant >> 8) & 255) / 255.f, blue = (dominant & 255) / 255.f;
+        if (most >= 7 && std::max({red, green, blue}) - std::min({red, green, blue}) > .07f && .2126f * red + .7152f * green + .0722f * blue > .45f)
+            background = {red, green, blue, 1};
+        backgroundMeasured = true;
+    }
 
     ~Graphics() {
         // 프레임 소유권 반환 후 캡처를 닫고 COM 자원을 역순 해제
@@ -85,17 +115,20 @@ struct Graphics {
         desc.Width = width; desc.Height = height; desc.MipLevels = 1; desc.ArraySize = 1;
         desc.Format = DXGI_FORMAT_B8G8R8A8_UNORM; desc.SampleDesc.Count = 1;
         desc.Usage = D3D11_USAGE_DEFAULT; desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
-        check_hresult(device->CreateTexture2D(&desc, nullptr, input.put()));
-        check_hresult(device->CreateShaderResourceView(input.get(), nullptr, inputView.put()));
+        if (!directFrames) {
+            check_hresult(device->CreateTexture2D(&desc, nullptr, input.put()));
+            check_hresult(device->CreateShaderResourceView(input.get(), nullptr, inputView.put()));
+        }
         com_ptr<ID3D11Texture2D> back;
         check_hresult(swap->GetBuffer(0, __uuidof(ID3D11Texture2D), back.put_void()));
         check_hresult(device->CreateRenderTargetView(back.get(), nullptr, outputView.put()));
     }
 
-    void Initialize(HWND source, HWND surface, std::ofstream& report) {
+    void Initialize(HWND source, HWND surface, std::ofstream& report, const Graphics* shared = nullptr) {
         if (!GraphicsCaptureSession::IsSupported()) throw std::runtime_error("WGC unsupported");
         D3D_FEATURE_LEVEL feature{};
-        check_hresult(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr,
+        if (shared) { device = shared->device; context = shared->context; feature = device->GetFeatureLevel(); }
+        else check_hresult(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr,
             D3D11_CREATE_DEVICE_BGRA_SUPPORT, nullptr, 0, D3D11_SDK_VERSION, device.put(), &feature, context.put()));
         auto dxgi = device.as<IDXGIDevice>();
         com_ptr<IDXGIAdapter> baseAdapter;
@@ -136,12 +169,15 @@ struct Graphics {
         swapDesc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT; swapDesc.BufferCount = OutputBuffers;
         swapDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL; swapDesc.AlphaMode = DXGI_ALPHA_MODE_PREMULTIPLIED;
         check_hresult(factory->CreateSwapChainForComposition(device.get(), &swapDesc, nullptr, swap.put()));
-        check_hresult(DCompositionCreateDevice(dxgi.get(), __uuidof(IDCompositionDevice), composition.put_void()));
+        if (shared) composition = shared->composition;
+        else check_hresult(DCompositionCreateDevice(dxgi.get(), __uuidof(IDCompositionDevice), composition.put_void()));
         check_hresult(composition->CreateTargetForHwnd(surface, TRUE, target.put()));
         check_hresult(composition->CreateVisual(visual.put()));
         check_hresult(visual->SetContent(swap.get()));
         check_hresult(target->SetRoot(visual.get()));
         check_hresult(composition->Commit());
+        if (shared) { vertex = shared->vertex; pixel = shared->pixel; sampler = shared->sampler; settings = shared->settings; }
+        else {
         check_hresult(device->CreateVertexShader(vs_bytes, sizeof(vs_bytes), nullptr, vertex.put()));
         check_hresult(device->CreatePixelShader(ps_bytes, sizeof(ps_bytes), nullptr, pixel.put()));
         D3D11_SAMPLER_DESC samplerDesc{};
@@ -152,10 +188,14 @@ struct Graphics {
         D3D11_BUFFER_DESC bufferDesc{};
         bufferDesc.ByteWidth = sizeof(ShaderSettings); bufferDesc.Usage = D3D11_USAGE_DEFAULT; bufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
         check_hresult(device->CreateBuffer(&bufferDesc, nullptr, settings.put()));
+        }
         Resize(size.Width, size.Height);
-        com_ptr<IInspectable> inspectable;
-        check_hresult(CreateDirect3D11DeviceFromDXGIDevice(dxgi.get(), inspectable.put()));
-        runtimeDevice = inspectable.as<IDirect3DDevice>();
+        if (shared) runtimeDevice = shared->runtimeDevice;
+        else {
+            com_ptr<IInspectable> inspectable;
+            check_hresult(CreateDirect3D11DeviceFromDXGIDevice(dxgi.get(), inspectable.put()));
+            runtimeDevice = inspectable.as<IDirect3DDevice>();
+        }
         pool = Direct3D11CaptureFramePool::CreateFreeThreaded(runtimeDevice, DirectXPixelFormat::B8G8R8A8UIntNormalized, CaptureBuffers, size);
         session = pool.CreateCaptureSession(item);
         session.IsCursorCaptureEnabled(false);
@@ -180,11 +220,17 @@ struct Graphics {
             }
             // 프레임을 쌓지 않고 반환 전에 자체 GPU 텍스처에 유효 영역만 복사
             D3D11_BOX box{0, 0, 0, static_cast<UINT>(width), static_cast<UINT>(height), 1};
-            context->CopySubresourceRegion(input.get(), 0, 0, 0, 0, texture.get(), 0, &box);
-            texture = nullptr; access = nullptr; frame.Close();
+            if (directFrames) {
+                if (!backgroundMeasured && width >= 8 && height >= 8) DetectBackground(texture.get());
+                inputView = nullptr;
+                check_hresult(device->CreateShaderResourceView(texture.get(), nullptr, inputView.put()));
+            } else context->CopySubresourceRegion(input.get(), 0, 0, 0, 0, texture.get(), 0, &box);
+            texture = nullptr; access = nullptr;
+            if (!directFrames) frame.Close();
             hasInput = true;
         }
         params.pixelX = 1.f / width; params.pixelY = 1.f / height;
+        if (directFrames) { params.backgroundR = background[0]; params.backgroundG = background[1]; params.backgroundB = background[2]; params.backgroundKnown = background[3]; }
         context->UpdateSubresource(settings.get(), 0, nullptr, &params, 0, 0);
         D3D11_VIEWPORT viewport{0, 0, static_cast<float>(width), static_cast<float>(height), 0, 1};
         context->RSSetViewports(1, &viewport);
@@ -197,6 +243,7 @@ struct Graphics {
         context->Draw(3, 0);
         srv = nullptr; context->PSSetShaderResources(0, 1, &srv);
         check_hresult(swap->Present(1, 0));
+        if (directFrames) { inputView = nullptr; frame.Close(); }
         return true;
     }
 };
@@ -208,6 +255,7 @@ struct Options {
     bool overlayProbe{};
     bool fixtureMode{};
     bool autoProbe{};
+    bool multiProbe{}, liveCheck{}, background{};
     int cycles{};
     std::filesystem::path report{L"measurements/poc.jsonl"};
     std::filesystem::path settingsPath;
@@ -224,6 +272,9 @@ Options ParseOptions() {
         if (key == L"--benchmark") { options.benchmark = true; continue; }
         if (key == L"--probe-overlay") { options.overlayProbe = true; continue; }
         if (key == L"--auto-probe") { options.autoProbe = true; continue; }
+        if (key == L"--test-multi") { options.multiProbe = true; continue; }
+        if (key == L"--live-check") { options.liveCheck = true; continue; }
+        if (key == L"--background") { options.background = true; continue; }
         if (i + 1 >= argc) throw std::invalid_argument("Missing option value");
         const std::wstring value = argv[++i];
         if (key == L"--fixture-pid") options.pid = std::stoul(value);
@@ -237,6 +288,9 @@ Options ParseOptions() {
         throw std::invalid_argument("--fixture-pid PID is required for automated tests");
     if (options.benchmark && options.overlayProbe) throw std::invalid_argument("Select one test mode");
     options.fixtureMode = options.pid != 0;
+    if ((options.multiProbe || options.liveCheck) && (options.pid || options.autoProbe || options.benchmark || options.overlayProbe || options.settingsPath.empty()))
+        throw std::invalid_argument("Automatic tests require isolated --settings and no legacy test mode");
+    if (options.multiProbe && options.liveCheck) throw std::invalid_argument("Select one automatic test mode");
     if (options.autoProbe && (options.pid || options.settingsPath.empty() || options.benchmark || options.overlayProbe))
         throw std::invalid_argument("--auto-probe requires isolated --settings and no capture PID");
     if (options.settingsPath.empty() && !options.fixtureMode) options.settingsPath = DefaultSettingsPath();
@@ -249,6 +303,8 @@ struct Engine;
 Engine* activeEngine{};
 LRESULT CALLBACK ControlProc(HWND, UINT, WPARAM, LPARAM);
 LRESULT CALLBACK SurfaceProc(HWND, UINT, WPARAM, LPARAM);
+
+#include "automatic.h"
 
 struct Engine {
     Options options;
@@ -482,10 +538,6 @@ struct Engine {
             else report << "null";
         }
         report << "}\n"; report.flush();
-        dashboard.ram = memory.WorkingSetSize; dashboard.profiles = saved.profiles.size();
-        DXGI_QUERY_VIDEO_MEMORY_INFO video{};
-        dashboard.gpuKnown = graphics && graphics->adapter && SUCCEEDED(graphics->adapter->QueryVideoMemoryInfo(0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &video));
-        dashboard.gpu = dashboard.gpuKnown ? video.CurrentUsage : 0;
         dashboard.connection = overlayShown ? L"자동 적용 중" : editing ? L"영역 설정 중" : automatic ? L"자동 연결 대기" : L"자동 적용 꺼짐";
         if (control && IsWindowVisible(control) && !IsIconic(control)) InvalidateRect(control, nullptr, FALSE);
     }
@@ -898,7 +950,9 @@ LRESULT CALLBACK ControlProc(HWND window, UINT message, WPARAM wparam, LPARAM lp
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
     try {
         winrt::init_apartment(winrt::apartment_type::single_threaded);
-        Engine engine(ParseOptions()); activeEngine = &engine;
+        auto options = ParseOptions();
+        if (!options.fixtureMode && !options.autoProbe) return RunAutomatic(std::move(options), instance);
+        Engine engine(std::move(options)); activeEngine = &engine;
         engine.Create(instance);
         MSG message{}; BOOL result{};
         while ((result = GetMessageW(&message, nullptr, 0, 0)) > 0) {
