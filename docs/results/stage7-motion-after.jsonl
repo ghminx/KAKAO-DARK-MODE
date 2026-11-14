@@ -1,0 +1,17 @@
+{"test":"automatic_app_ready","result":"PASS"}
+{"test":"first_launch_waits_without_manual_configuration","result":"PASS"}
+{"test":"only_status_toggle_hide_and_startup_controls","result":"PASS"}
+{"test":"minimal_korean_ui_render","result":"PASS"}
+{"test":"two_window_kinds_automatically_dark_without_profiles","result":"PASS"}
+{"test":"shared_device_and_zero_copy_textures","result":"PASS"}
+{"test":"allowed_capture_sessions_disable_border","result":"PASS"}
+{"probe":"movement_latency","steps":80,"median_ms":2.4336,"p95_ms":6.3858,"max_ms":7.3188,"hidden_steps":0}
+{"test":"interactive_move_begin_received","result":"PASS"}
+{"test":"interactive_move_keeps_dark_surface_visible","result":"PASS"}
+{"test":"interactive_move_repositions_existing_dark_surface","result":"PASS"}
+{"test":"interactive_move_end_resumes_overlay","result":"PASS"}
+{"test":"interactive_resize_begin_received","result":"PASS"}
+{"test":"interactive_resize_hides_wrong_size_frame","result":"PASS"}
+{"test":"interactive_resize_end_rebuilds_and_resumes","result":"PASS"}
+{"test":"clean_exit","result":"PASS"}
+{"test":"movement_p95_within_one_60hz_frame","result":"PASS"}

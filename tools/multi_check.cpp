@@ -73,8 +73,10 @@ void Snapshot(HWND window) {
     RECT rect{}; GetClientRect(window, &rect);
     const auto dc = GetDC(window), memory = CreateCompatibleDC(dc);
     const auto bitmap = CreateCompatibleBitmap(dc, rect.right, rect.bottom); const auto old = SelectObject(memory, bitmap);
-    ShowWindow(window, SW_SHOWNOACTIVATE); UpdateWindow(window); PrintWindow(window, memory, PW_CLIENTONLY | 2);
-    const bool painted = GetPixel(memory, 1, 1) == RGB(KAKAO_DARK_BACKGROUND, KAKAO_DARK_BACKGROUND, KAKAO_DARK_BACKGROUND); ShowWindow(window, SW_HIDE);
+    ShowWindow(window, SW_SHOWNOACTIVATE); UpdateWindow(window);
+    const bool painted = Wait([&] { return PrintWindow(window, memory, PW_CLIENTONLY | 2) &&
+        GetPixel(memory, 1, 1) == RGB(KAKAO_DARK_BACKGROUND, KAKAO_DARK_BACKGROUND, KAKAO_DARK_BACKGROUND); }, 3000);
+    ShowWindow(window, SW_HIDE);
     SelectObject(memory, old); bool saved{};
     { Gdiplus::Bitmap image(bitmap, nullptr);
       const CLSID png{0x557cf406, 0x1a04, 0x11d3, {0x9a, 0x73, 0x00, 0x00, 0xf8, 0x1e, 0xf3, 0x2e}};
@@ -202,6 +204,7 @@ int wmain(int argc, wchar_t** argv) {
         Place(one, 40, 40); Place(two, 780, 40);
         Check(Wait([&] { return Query(control, 2) == 2; }), "two_window_kinds_automatically_dark_without_profiles");
         Check(Query(control, 7) == 1 && Query(control, 8) == 1, "shared_device_and_zero_copy_textures");
+        if (!baseline) Check(Wait([&] { return Query(control, 11) == 2; }), "allowed_capture_sessions_disable_border");
         const auto overlay = reinterpret_cast<HWND>(Query(control, 4, reinterpret_cast<LPARAM>(one)));
         if (motion) {
             std::vector<double> times;
@@ -228,9 +231,18 @@ int wmain(int argc, wchar_t** argv) {
             const bool fast = times[76] <= 1000. / 60;
             if (!baseline) {
                 Query(one, static_cast<WPARAM>(FixtureProbe::MoveStart), 0, FixtureProbeMessage);
-                Check(Wait([&] { return !IsWindowVisible(overlay); }), "interactive_move_event_hides_overlay_without_tail");
+                Check(Wait([&] { return Query(control, 10, reinterpret_cast<LPARAM>(one)) == 1; }), "interactive_move_begin_received");
+                Check(IsWindowVisible(overlay), "interactive_move_keeps_dark_surface_visible");
+                Place(one, 88, 80);
+                Check(Wait([&] { RECT r{}; GetWindowRect(overlay, &r); return IsWindowVisible(overlay) && r.left == 88 && r.top == 80; }), "interactive_move_repositions_existing_dark_surface");
                 Query(one, static_cast<WPARAM>(FixtureProbe::MoveEnd), 0, FixtureProbeMessage);
-                Check(Wait([&] { return IsWindowVisible(overlay); }), "interactive_move_end_restores_overlay");
+                Check(Wait([&] { return Query(control, 10, reinterpret_cast<LPARAM>(one)) == 0 && IsWindowVisible(overlay); }), "interactive_move_end_resumes_overlay");
+                Query(one, static_cast<WPARAM>(FixtureProbe::MoveStart), 0, FixtureProbeMessage);
+                Check(Wait([&] { return Query(control, 10, reinterpret_cast<LPARAM>(one)) == 1; }), "interactive_resize_begin_received");
+                Place(one, 88, 80, 660, 740);
+                Check(Wait([&] { return !IsWindowVisible(overlay); }), "interactive_resize_hides_wrong_size_frame");
+                Query(one, static_cast<WPARAM>(FixtureProbe::MoveEnd), 0, FixtureProbeMessage);
+                Check(Wait([&] { return IsWindowVisible(overlay) && Query(control, 10, reinterpret_cast<LPARAM>(one)) == 0; }), "interactive_resize_end_rebuilds_and_resumes");
             }
             CloseApp(app, control); Check(fast, "movement_p95_within_one_60hz_frame"); return 0;
         }

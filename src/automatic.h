@@ -158,7 +158,7 @@ struct AutomaticApp {
             RECT window{};
             if (!GetWindowRect(target->source, &window)) { target->Hide(); continue; }
             if (EqualRect(&window, &target->windowBounds)) continue;
-            if (target->moving || window.right - window.left != target->windowBounds.right - target->windowBounds.left ||
+            if (window.right - window.left != target->windowBounds.right - target->windowBounds.left ||
                 window.bottom - window.top != target->windowBounds.bottom - target->windowBounds.top) {
                 target->Hide(); nextPolicy = 0; continue;
             }
@@ -177,7 +177,10 @@ struct AutomaticApp {
         GUITHREADINFO gui{sizeof(gui)};
         const bool nativeMove = GetGUIThreadInfo(GetWindowThreadProcessId(target.source, nullptr), &gui) &&
             (gui.flags & GUI_INMOVESIZE) && gui.hwndMoveSize == target.source;
-        if (target.moving || nativeMove) { target.Hide(); return; }
+        if (nativeMove) target.moving = true;
+        // 이동 중에는 기존 출력만 재배치하고 크기가 달라질 때만 숨김
+        if ((target.moving || nativeMove) && (!target.graphics || bounds.right - bounds.left != target.graphics->width ||
+            bounds.bottom - bounds.top != target.graphics->height)) { target.Hide(); return; }
         const auto region = VisibleRegion(target, bounds); RECT visible{};
         if (GetRgnBox(region, &visible) == NULLREGION) { DeleteObject(region); target.Release(); return; }
         const bool resized = bounds.right - bounds.left != target.bounds.right - target.bounds.left || bounds.bottom - bounds.top != target.bounds.bottom - target.bounds.top;
@@ -260,17 +263,20 @@ struct AutomaticApp {
         PROCESS_MEMORY_COUNTERS_EX memory{}; memory.cb = sizeof(memory);
         GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memory), sizeof(memory));
         DWORD handles{}; GetProcessHandleCount(GetCurrentProcess(), &handles);
-        size_t captures{}, shown{}, photos{}, cards{}; UINT64 payload{}; const Graphics* graphics{};
+        size_t captures{}, shown{}, photos{}, cards{}, borderless{}, borderErrors{}; UINT64 payload{}; const Graphics* graphics{};
         for (const auto& target : targets) {
             shown += target->shown;
             if (target->graphics) {
                 ++captures; graphics = target->graphics.get(); payload += UINT64(graphics->width) * graphics->height * 4 * (CaptureBuffers + OutputBuffers);
                 photos += graphics->media.photos; cards += graphics->media.cards;
+                borderless += graphics->borderSuppressed; borderErrors += FAILED(graphics->borderError);
             }
         }
         report << "{\"event\":\"automatic_sample\",\"elapsed_ms\":" << GetTickCount64() - started << ",\"dark\":" << preferences.dark
             << ",\"targets\":" << targets.size() << ",\"captures\":" << captures << ",\"overlays\":" << shown << ",\"devices\":" << (graphics ? 1 : 0)
             << ",\"frames\":" << frames << ",\"errors\":" << errors << ",\"photo_regions\":" << photos << ",\"file_card_regions\":" << cards
+            << ",\"borderless_access\":" << BorderlessAccess.load() << ",\"borderless_access_hresult\":" << static_cast<unsigned long>(BorderlessAccessError.load())
+            << ",\"borderless_sessions\":" << borderless << ",\"border_errors\":" << borderErrors
             << ",\"working_set_bytes\":" << memory.WorkingSetSize << ",\"private_commit_bytes\":" << memory.PrivateUsage
             << ",\"handles\":" << handles << ",\"surface_payload_bytes_estimate\":" << payload << ",\"gpu_local_bytes\":";
         DXGI_QUERY_VIDEO_MEMORY_INFO video{};
@@ -359,7 +365,7 @@ struct AutomaticApp {
             case WindowEvent:
                 if (wparam == 2 || wparam == 3) {
                     for (auto& target : app->targets) if (target->source == reinterpret_cast<HWND>(lparam)) {
-                        target->moving = wparam == 2; if (target->moving) target->Hide();
+                        target->moving = wparam == 2;
                     }
                 }
                 if (wparam == 1) app->nextScan = 0;
@@ -388,6 +394,8 @@ struct AutomaticApp {
                 if (wparam == 6) return app->preferences.dark;
                 if (wparam == 7) { const ID3D11Device* device{}; for (const auto& target : app->targets) if (target->graphics) { if (device && device != target->graphics->device.get()) return 0; device = target->graphics->device.get(); } return device != nullptr; }
                 if (wparam == 8) return std::all_of(app->targets.begin(), app->targets.end(), [](const auto& target) { return !target->graphics || (!target->graphics->input && target->graphics->directFrames); });
+                if (wparam == 10) { for (const auto& target : app->targets) if (target->source == reinterpret_cast<HWND>(lparam)) return target->moving; return 0; }
+                if (wparam == 11) return std::count_if(app->targets.begin(), app->targets.end(), [](const auto& target) { return target->graphics && target->graphics->borderSuppressed; });
                 if (wparam == 9 && app->options.liveCheck) {
                     for (const auto& target : app->targets) if (target->source == reinterpret_cast<HWND>(lparam) && target->ready && target->graphics) {
                         target->graphics->diagnosticDirectory = app->options.report.parent_path();
@@ -448,7 +456,11 @@ struct AutomaticApp {
                 PostMessageW(Active()->control, WindowEvent, event == EVENT_SYSTEM_MOVESIZESTART ? 2 : 3, reinterpret_cast<LPARAM>(window)); return;
             }
             const bool topLevel = object == OBJID_WINDOW && child == CHILDID_SELF && GetAncestor(window, GA_ROOT) == window;
-            if (event == EVENT_SYSTEM_FOREGROUND || (topLevel && event == EVENT_OBJECT_LOCATIONCHANGE)) PostMessageW(Active()->control, WindowEvent, 0, 0);
+            if (topLevel && event == EVENT_OBJECT_LOCATIONCHANGE) {
+                // 등록한 UI 스레드에서 위치만 즉시 갱신하여 추가 메시지 대기 제거
+                Active()->AlignPositions(); Active()->nextPolicy = 0;
+            }
+            else if (event == EVENT_SYSTEM_FOREGROUND) PostMessageW(Active()->control, WindowEvent, 0, 0);
             else if (topLevel && (event == EVENT_OBJECT_SHOW || event == EVENT_OBJECT_HIDE)) PostMessageW(Active()->control, WindowEvent, 1, 0);
         }, 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
         if (!hook) winrt::throw_last_error();
@@ -458,6 +470,7 @@ struct AutomaticApp {
             catch (const std::runtime_error&) { startupError = true; }
         }
         if (!SetTimer(control, 1, 34, nullptr) || !SetTimer(control, 2, Test() ? 1000 : 10000, nullptr)) winrt::throw_last_error();
+        RequestBorderlessAccess();
         UpdateStatus(); Sample();
         if (!options.background && !options.multiProbe && !options.liveCheck) ShowWindow(control, SW_SHOWNORMAL);
         return true;

@@ -17,6 +17,7 @@ int main() {
             for (UINT row = y; row < y + h; ++row) std::fill(source.begin() + size_t(row) * allocation + x, source.begin() + size_t(row) * allocation + x + w, color);
         };
         fill(20, 80, 90, 90, 0xff000000);
+        fill(20, 100, 1, 1, 0xff59636c);
         fill(20, 32, 60, 40, 0xff8dc0ee); fill(35, 40, 15, 20, 0xffcccccc);
         fill(150, 80, 160, 58, 0xffffffff);
         fill(160, 91, 70, 2, 0xff000000); fill(160, 106, 55, 2, 0xff777777);
@@ -68,6 +69,7 @@ int main() {
         for (UINT y = 82; y < 168; ++y) for (UINT x = 22; x < 108; ++x) identical &= pixel(x, y) == source[size_t(y) * allocation + x];
         for (UINT y = 180; y < 221; ++y) for (UINT x = 22; x < 108; ++x) identical &= pixel(x, y) == source[size_t(y) * allocation + x];
         check(identical, "black_white_photo_pixels_preserved_without_manual_mask");
+        check(pixel(20, 100) == 0xff040404, "photo_edge_background_blend_recomposited_on_dark");
         check(pixel(40, 50) == source[size_t(50) * allocation + 40], "header_profile_picture_neutral_pixels_preserved");
         check(pixel(200, 120) == 0xff282828, "file_card_surface_is_mobile_gray");
         check(pixel(289, 105) == 0xff00aa44, "file_type_icon_original_color_preserved");

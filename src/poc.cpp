@@ -27,6 +27,7 @@
 #include "profile.h"
 #include "dashboard.h"
 #include "media_mask.h"
+#include "capture_access.h"
 #include "../tools/probe_protocol.h"
 #include "vs.h"
 #include "ps.h"
@@ -51,6 +52,14 @@ struct Graphics;
 void DumpFrame(Graphics& graphics, const std::filesystem::path& directory, UINT_PTR identity);
 
 struct Graphics {
+    bool borderAttempted{}, borderSuppressed{};
+    HRESULT borderError{};
+    void ConfigureBorder() {
+        if (borderAttempted || BorderlessAccess.load() != static_cast<int>(winrt::Windows::Security::Authorization::AppCapabilityAccess::AppCapabilityAccessStatus::Allowed)) return;
+        borderAttempted = true;
+        try { session.IsBorderRequired(false); borderSuppressed = !session.IsBorderRequired(); }
+        catch (const winrt::hresult_error& error) { borderError = error.code(); }
+    }
     std::filesystem::path diagnosticDirectory;
     UINT_PTR diagnosticIdentity{};
     com_ptr<ID3D11Device> device;
@@ -209,11 +218,13 @@ struct Graphics {
         }
         pool = Direct3D11CaptureFramePool::CreateFreeThreaded(runtimeDevice, DirectXPixelFormat::B8G8R8A8UIntNormalized, CaptureBuffers, size);
         session = pool.CreateCaptureSession(item);
+        ConfigureBorder();
         session.IsCursorCaptureEnabled(false);
         session.StartCapture();
     }
 
     bool Render(ShaderSettings params, bool force) {
+        ConfigureBorder();
         auto frame = pool.TryGetNextFrame();
         if (!frame && (!force || !hasInput)) return false;
         if (frame) {
@@ -976,6 +987,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
         if (!options.fixtureMode && !options.autoProbe) return RunAutomatic(std::move(options), instance);
         Engine engine(std::move(options)); activeEngine = &engine;
         engine.Create(instance);
+        RequestBorderlessAccess();
         MSG message{}; BOOL result{};
         while ((result = GetMessageW(&message, nullptr, 0, 0)) > 0) {
             if (!IsDialogMessageW(engine.control, &message)) { TranslateMessage(&message); DispatchMessageW(&message); }

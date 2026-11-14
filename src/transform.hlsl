@@ -46,6 +46,24 @@ float4 PS(Vertex v) : SV_TARGET {
         if (kind == 3) {
             if (detectedBackground.w > 0 && distance(original, detectedBackground.rgb) < .015)
                 return float4((KAKAO_DARK_BACKGROUND / 255.).xxx * captured.a, captured.a);
+            // 색 바탕과 혼합된 실제 경계만 분리하여 어두운 바탕에 재합성
+            if (detectedBackground.w > 0 && max(detectedBackground.r, max(detectedBackground.g, detectedBackground.b)) -
+                min(detectedBackground.r, min(detectedBackground.g, detectedBackground.b)) > .07) {
+                for (uint axis = 0; axis < 8; ++axis) {
+                    uint side = axis & 3; int radius = int((axis >> 2) + 1);
+                    int2 delta = (side == 0 ? int2(-1, 0) : side == 1 ? int2(1, 0) : side == 2 ? int2(0, -1) : int2(0, 1)) * radius;
+                    int2 limit = int2(1 / pixel) - 1;
+                    float4 outside = image.Load(int3(clamp(coordinate + delta, 0, limit), 0));
+                    float4 inside = image.Load(int3(clamp(coordinate - delta, 0, limit), 0));
+                    float3 difference = inside.rgb - detectedBackground.rgb;
+                    float lengthSquared = dot(difference, difference);
+                    if (outside.a > .99 && inside.a > .99 && distance(outside.rgb, detectedBackground.rgb) < .01 && lengthSquared > .01) {
+                        float coverage = dot(original - detectedBackground.rgb, difference) / lengthSquared;
+                        if (coverage > .02 && coverage < .98 && distance(original, lerp(detectedBackground.rgb, inside.rgb, coverage)) < .006)
+                            return float4(lerp((KAKAO_DARK_BACKGROUND / 255.).xxx, inside.rgb, coverage) * captured.a, captured.a);
+                    }
+                }
+            }
             float high = max(original.r, max(original.g, original.b)), low = min(original.r, min(original.g, original.b));
             if (high - low < .03 && low > .85) {
                 int2 step = int2(ceil(1 / pixel / mediaSize));

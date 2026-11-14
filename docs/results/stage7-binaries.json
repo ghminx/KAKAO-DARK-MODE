@@ -1,0 +1,22 @@
+[
+  {
+    "file": "WindowShade.exe",
+    "bytes": 236032,
+    "sha256": "85DDE70F110642BB7C5E20D36A81C38DF01ADBA08CFFADDD72448262FAAAD65B"
+  },
+  {
+    "file": "WindowShade.MultiCheck.exe",
+    "bytes": 109568,
+    "sha256": "F7D6701A3E203C99A8C821F635CAB056B8D0A098C9A8F6DC1BF4C98C01E7C40F"
+  },
+  {
+    "file": "WindowShade.MediaCheck.exe",
+    "bytes": 73216,
+    "sha256": "B0EDED7C6322AF23C851A5BCDF56E6EFB9DBE134C6712A8C8D05883F9DDB8DCB"
+  },
+  {
+    "file": "WindowShade.BorderCheck.exe",
+    "bytes": 47104,
+    "sha256": "10ACA084768E4BDB9DDBC7C4A521DEDB63227F2D385683DF4A89C3C07CD8CCEA"
+  }
+]
