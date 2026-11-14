@@ -36,5 +36,5 @@ void CS(uint3 id : SV_DispatchThreadID) {
             foreground |= neighbor.a > .99 && distance(neighbor.rgb, first) > .1;
         }
     }
-    flags[id.xy] = (foreground ? 1 : 0) | (white >= 3 ? 2 : 0) | (dark ? 4 : 0) | (color ? 8 : 0);
+    flags[id.xy] = (foreground ? 1 : 0) | (white >= 3 ? 2 : 0) | (dark ? 4 : 0) | (color ? 8 : 0) | (dark >= 3 && variation < .06 ? 16 : 0);
 }

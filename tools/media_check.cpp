@@ -17,6 +17,7 @@ int main() {
             for (UINT row = y; row < y + h; ++row) std::fill(source.begin() + size_t(row) * allocation + x, source.begin() + size_t(row) * allocation + x + w, color);
         };
         fill(20, 80, 90, 90, 0xff000000);
+        fill(20, 32, 60, 40, 0xff8dc0ee); fill(35, 40, 15, 20, 0xffcccccc);
         fill(150, 80, 160, 58, 0xffffffff);
         fill(160, 91, 70, 2, 0xff000000); fill(160, 106, 55, 2, 0xff777777);
         fill(278, 94, 22, 24, 0xff00aa44);
@@ -67,6 +68,7 @@ int main() {
         for (UINT y = 82; y < 168; ++y) for (UINT x = 22; x < 108; ++x) identical &= pixel(x, y) == source[size_t(y) * allocation + x];
         for (UINT y = 180; y < 221; ++y) for (UINT x = 22; x < 108; ++x) identical &= pixel(x, y) == source[size_t(y) * allocation + x];
         check(identical, "black_white_photo_pixels_preserved_without_manual_mask");
+        check(pixel(40, 50) == source[size_t(50) * allocation + 40], "header_profile_picture_neutral_pixels_preserved");
         check(pixel(200, 120) == 0xff282828, "file_card_surface_is_mobile_gray");
         check(pixel(289, 105) == 0xff00aa44, "file_type_icon_original_color_preserved");
         check(pixel(200, 91) == 0xfff2f2f2, "file_card_text_is_readable");
@@ -89,6 +91,8 @@ int main() {
         context->Unmap(staging.get(), 0);
         // 선택된 목록 행의 단색 배경이 사진과 연결되는 사례 재현
         fill(0, 70, width, 110, 0xffdddddd); fill(20, 80, 90, 90, 0xff000000);
+        for (UINT x = 150; x < 230; x += 10) fill(x, 90, 3, 60, 0xff000000);
+        fill(150, 90, 80, 3, 0xff000000); fill(150, 120, 80, 3, 0xff000000); fill(150, 147, 80, 3, 0xff000000);
         views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
         context->UpdateSubresource(input.get(), 0, nullptr, source.data(), allocation * 4, 0);
         mask.Update(context.get(), view.get(), width, height, 96, background, {});
@@ -97,7 +101,30 @@ int main() {
         context->Draw(3, 0); context->CopyResource(staging.get(), output.get());
         check_hresult(context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped));
         check(pixel(65, 125) == 0xff000000, "black_photo_in_selected_list_row_preserved");
-        check(pixel(19, 125) == source[size_t(125) * allocation + 19], "ambiguous_photo_boundary_stays_original");
+        check(pixel(19, 125) == pixel(5, 125), "photo_boundary_matches_surrounding_surface");
+        check(pixel(155, 100) == pixel(5, 100), "connected_text_strokes_do_not_preserve_a_light_rectangle");
+        context->Unmap(staging.get(), 0);
+        // 흰 바탕 전용 시험에서 누락된 파란 바탕의 ClearType 가장자리 재현
+        fill(130, 20, 170, 20, 0xffb2c7d9);
+        fill(169, 24, 2, 12, 0xff000000); fill(171, 24, 1, 12, 0xff804020);
+        views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
+        context->UpdateSubresource(input.get(), 0, nullptr, source.data(), allocation * 4, 0);
+        mask.Update(context.get(), view.get(), width, height, 96, background, {});
+        views[0] = view.get(); views[1] = mask.maskView.get(); context->PSSetShaderResources(0, 2, views);
+        context->Draw(3, 0); context->CopyResource(staging.get(), output.get());
+        check_hresult(context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped));
+        const auto blueEdge = pixel(171, 30) & 0xffffff;
+        check((blueEdge & 255) == ((blueEdge >> 8) & 255) && (blueEdge & 255) == ((blueEdge >> 16) & 255), "clear_type_on_colored_background_is_neutral");
+        context->Unmap(staging.get(), 0);
+        fill(130, 20, 170, 20, 0xffffffff);
+        fill(170, 24, 1, 12, 0xffa67676); fill(171, 24, 1, 12, 0xff76a6d4);
+        views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
+        context->UpdateSubresource(input.get(), 0, nullptr, source.data(), allocation * 4, 0);
+        views[0] = view.get(); views[1] = mask.maskView.get(); context->PSSetShaderResources(0, 2, views);
+        context->Draw(3, 0); context->CopyResource(staging.get(), output.get());
+        check_hresult(context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped));
+        const auto grayEdge = pixel(171, 30) & 0xffffff;
+        check((grayEdge & 255) == ((grayEdge >> 8) & 255) && (grayEdge & 255) == ((grayEdge >> 16) & 255), "clear_type_gray_text_without_black_core_is_neutral");
         context->Unmap(staging.get(), 0); return failed ? 1 : 0;
     } catch (const winrt::hresult_error& error) { std::cerr << "GPU test error " << static_cast<unsigned long>(error.code()) << '\n'; return 2; }
 }

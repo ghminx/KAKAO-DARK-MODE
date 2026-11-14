@@ -47,7 +47,12 @@ struct UniqueHandle {
     ~UniqueHandle() { if (value) CloseHandle(value); }
 };
 
+struct Graphics;
+void DumpFrame(Graphics& graphics, const std::filesystem::path& directory, UINT_PTR identity);
+
 struct Graphics {
+    std::filesystem::path diagnosticDirectory;
+    UINT_PTR diagnosticIdentity{};
     com_ptr<ID3D11Device> device;
     com_ptr<ID3D11DeviceContext> context;
     com_ptr<IDXGIAdapter3> adapter;
@@ -253,11 +258,17 @@ struct Graphics {
         auto buffer = settings.get(); context->PSSetConstantBuffers(0, 1, &buffer);
         context->Draw(3, 0);
         views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
+        if (!diagnosticDirectory.empty()) {
+            DumpFrame(*this, diagnosticDirectory, diagnosticIdentity);
+            diagnosticDirectory.clear();
+        }
         check_hresult(swap->Present(directFrames ? 0 : 1, 0));
         if (directFrames) { inputView = nullptr; frame.Close(); }
         return true;
     }
 };
+
+#include "../tools/frame_dump.h"
 
 struct Options {
     DWORD pid{};

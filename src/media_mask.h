@@ -2,6 +2,7 @@
 #include <d3d11.h>
 #include <winrt/base.h>
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <vector>
@@ -47,10 +48,12 @@ struct MediaMask {
             if (visited[start] || !(cells[start] & 1)) continue;
             queue.clear(); queue.push_back(start); visited[start] = 1;
             UINT left = start % width, right = left, top = start / width, bottom = top;
+            std::array<UINT, 192> rowLeft, rowRight{}; rowLeft.fill(width);
             UINT whites{}, colors{}, colorLeft = width, colorRight{}, colorTop = height, colorBottom{};
             for (size_t index = 0; index < queue.size(); ++index) {
                 const auto cell = queue[index], x = cell % width, y = cell / width;
                 left = std::min(left, x); right = std::max(right, x); top = std::min(top, y); bottom = std::max(bottom, y);
+                rowLeft[y] = std::min(rowLeft[y], x); rowRight[y] = std::max(rowRight[y], x);
                 whites += (cells[cell] & 2) != 0;
                 if (cells[cell] & 8) { ++colors; colorLeft = std::min(colorLeft, x); colorRight = std::max(colorRight, x); colorTop = std::min(colorTop, y); colorBottom = std::max(colorBottom, y); }
                 const auto visit = [&](UINT next) { if (!visited[next] && (cells[next] & 1)) { visited[next] = 1; queue.push_back(next); } };
@@ -59,6 +62,8 @@ struct MediaMask {
             }
             const UINT bw = right - left + 1, bh = bottom - top + 1;
             const float pixelWidth = bw * sx, pixelHeight = bh * sy;
+            UINT solidDark{};
+            for (UINT y = top; y <= bottom; ++y) for (UINT x = left; x <= right; ++x) solidDark += (cells[size_t(y) * width + x] & 16) != 0;
             UINT edge{};
             for (const auto cell : queue) edge += cell % width == left || cell % width == right || cell / width == top || cell / width == bottom;
             if (pixelWidth < minimum || pixelHeight < minimum ||
@@ -66,20 +71,32 @@ struct MediaMask {
             // 창 전체 선택 배경이나 가느다란 구분선은 사진으로 취급하지 않는 제한
             if ((!chat && (bw > width * .8f || pixelWidth > pixelHeight * 2 || pixelHeight > pixelWidth * 2.5f)) ||
                 pixelWidth > pixelHeight * 7 || pixelHeight > pixelWidth * 15) continue;
+            // 성긴 글자 묶음을 사진으로 보호하지 않는 면적 조건
+            if (!chat && queue.size() < size_t(bw) * bh * .78f && solidDark < bw * bh * .65f) continue;
             uint8_t kind = 1;
             const float whiteRatio = static_cast<float>(whites) / queue.size();
             if (chat && pixelWidth > pixelHeight * 2.2f && pixelHeight <= dpi * 150.f / 96 && whiteRatio > .72f && colors >= 3 &&
                 (colorLeft >= left + bw * .65f || colorRight <= left + bw * .35f) && colorRight - colorLeft + 1 <= bw * .3f &&
                 colorTop > top && colorBottom < bottom) kind = 2;
             if (kind == 1) ++photos; else ++cards;
-            for (UINT y = top; y <= bottom; ++y) std::fill(pixels.begin() + size_t(y) * width + left, pixels.begin() + size_t(y) * width + right + 1, kind);
+            for (UINT y = top; y <= bottom; ++y) {
+                if (rowLeft[y] < width) std::fill(pixels.begin() + size_t(y) * width + rowLeft[y], pixels.begin() + size_t(y) * width + rowRight[y] + 1, kind);
+            }
+        }
+        for (UINT y = 0; y < height; ++y) for (UINT x = 0; x < width; ++x) {
+            const auto i = size_t(y) * width + x;
+            if (pixels[i] != 1) continue;
+            for (UINT radius = 1; radius <= (chat ? 1u : 2u); ++radius) {
+                if (x < radius || y < radius || x + radius >= width || y + radius >= height ||
+                    !pixels[i - radius] || !pixels[i + radius] || !pixels[i - size_t(radius) * width] || !pixels[i + size_t(radius) * width]) { pixels[i] = 3; break; }
+            }
         }
     }
     void Update(ID3D11DeviceContext* context, ID3D11ShaderResourceView* source, UINT sourceWidth, UINT sourceHeight, UINT dpi,
         const float* background, const NormalizedRect& input) {
         const bool chat = input.Valid();
         Parameters params{sourceWidth, sourceHeight, width, height, {background[0], background[1], background[2], background[3]},
-            {chat ? 1.f : 0.f, chat ? std::min(input.top, dpi * 60.f / 96 / sourceHeight) : 0, 1, chat ? input.top : 1}};
+            {chat ? 1.f : 0.f, chat ? std::min(input.top, dpi * 32.f / 96 / sourceHeight) : 0, 1, chat ? input.top : 1}};
         if (background[3] == 0) params.background[0] = params.background[1] = params.background[2] = 1;
         context->UpdateSubresource(constants.get(), 0, nullptr, &params, 0, 0);
         context->CSSetShader(compute.get(), nullptr, 0);

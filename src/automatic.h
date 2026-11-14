@@ -388,6 +388,17 @@ struct AutomaticApp {
                 if (wparam == 6) return app->preferences.dark;
                 if (wparam == 7) { const ID3D11Device* device{}; for (const auto& target : app->targets) if (target->graphics) { if (device && device != target->graphics->device.get()) return 0; device = target->graphics->device.get(); } return device != nullptr; }
                 if (wparam == 8) return std::all_of(app->targets.begin(), app->targets.end(), [](const auto& target) { return !target->graphics || (!target->graphics->input && target->graphics->directFrames); });
+                if (wparam == 9 && app->options.liveCheck) {
+                    for (const auto& target : app->targets) if (target->source == reinterpret_cast<HWND>(lparam) && target->ready && target->graphics) {
+                        target->graphics->diagnosticDirectory = app->options.report.parent_path();
+                        target->graphics->diagnosticIdentity = reinterpret_cast<UINT_PTR>(target->source);
+                        app->report << "{\"event\":\"diagnostic_frame\",\"source\":" << reinterpret_cast<UINT_PTR>(target->source)
+                            << ",\"width\":" << target->graphics->width << ",\"height\":" << target->graphics->height
+                            << ",\"input_top\":" << target->inputRect.top << ",\"background_known\":" << target->graphics->background[3] << "}\n";
+                        app->report.flush(); return 1;
+                    }
+                    return 0;
+                }
                 return 0;
             }
         } catch (const winrt::hresult_error& error) {
