@@ -20,6 +20,10 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <vector>
+#include <windowsx.h>
+#include "mask.h"
+#include "../tools/probe_protocol.h"
 #include "vs.h"
 #include "ps.h"
 
@@ -144,7 +148,7 @@ struct Graphics {
         samplerDesc.MaxLOD = D3D11_FLOAT32_MAX;
         check_hresult(device->CreateSamplerState(&samplerDesc, sampler.put()));
         D3D11_BUFFER_DESC bufferDesc{};
-        bufferDesc.ByteWidth = 16; bufferDesc.Usage = D3D11_USAGE_DEFAULT; bufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+        bufferDesc.ByteWidth = sizeof(ShaderSettings); bufferDesc.Usage = D3D11_USAGE_DEFAULT; bufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
         check_hresult(device->CreateBuffer(&bufferDesc, nullptr, settings.put()));
         Resize(size.Width, size.Height);
         com_ptr<IInspectable> inspectable;
@@ -156,7 +160,7 @@ struct Graphics {
         session.StartCapture();
     }
 
-    bool Render(UINT mode, bool force) {
+    bool Render(ShaderSettings params, bool force) {
         auto frame = pool.TryGetNextFrame();
         if (!frame && (!force || !hasInput)) return false;
         if (frame) {
@@ -178,8 +182,8 @@ struct Graphics {
             texture = nullptr; access = nullptr; frame.Close();
             hasInput = true;
         }
-        std::array<UINT, 4> params{mode, 0, 0, 0};
-        context->UpdateSubresource(settings.get(), 0, nullptr, params.data(), 0, 0);
+        params.pixelX = 1.f / width; params.pixelY = 1.f / height;
+        context->UpdateSubresource(settings.get(), 0, nullptr, &params, 0, 0);
         D3D11_VIEWPORT viewport{0, 0, static_cast<float>(width), static_cast<float>(height), 0, 1};
         context->RSSetViewports(1, &viewport);
         auto rtv = outputView.get(); context->OMSetRenderTargets(1, &rtv, nullptr);
@@ -199,6 +203,8 @@ struct Options {
     DWORD pid{};
     int seconds{600};
     bool benchmark{};
+    bool overlayProbe{};
+    bool fixtureMode{};
     int cycles{};
     std::filesystem::path report{L"measurements/poc.jsonl"};
 };
@@ -212,6 +218,7 @@ Options ParseOptions() {
     for (int i = 1; i < argc; ++i) {
         const std::wstring key = argv[i];
         if (key == L"--benchmark") { options.benchmark = true; continue; }
+        if (key == L"--probe-overlay") { options.overlayProbe = true; continue; }
         if (i + 1 >= argc) throw std::invalid_argument("Missing option value");
         const std::wstring value = argv[++i];
         if (key == L"--fixture-pid") options.pid = std::stoul(value);
@@ -220,8 +227,10 @@ Options ParseOptions() {
         else if (key == L"--cycles") options.cycles = std::stoi(value);
         else throw std::invalid_argument("Unknown option");
     }
-    if (!options.pid || options.seconds < 5 || options.seconds > 3600)
-        throw std::invalid_argument("Required: --fixture-pid PID [--seconds 5..3600] [--report path]");
+    if (options.seconds < 5 || options.seconds > 3600 || ((!options.pid) && (options.benchmark || options.overlayProbe)))
+        throw std::invalid_argument("--fixture-pid PID is required for automated tests");
+    if (options.benchmark && options.overlayProbe) throw std::invalid_argument("Select one test mode");
+    options.fixtureMode = options.pid != 0;
     if (options.cycles < 0 || options.cycles > 1000 || (options.cycles && !options.benchmark))
         throw std::invalid_argument("--cycles 1..1000 requires --benchmark");
     return options;
@@ -230,21 +239,23 @@ Options ParseOptions() {
 struct Engine;
 Engine* activeEngine{};
 LRESULT CALLBACK ControlProc(HWND, UINT, WPARAM, LPARAM);
-LRESULT CALLBACK SurfaceProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
-    if (message == WM_MOUSEACTIVATE) return MA_NOACTIVATE;
-    if (message == WM_CLOSE) { ShowWindow(window, SW_HIDE); return 0; }
-    return DefWindowProcW(window, message, wparam, lparam);
-}
+LRESULT CALLBACK SurfaceProc(HWND, UINT, WPARAM, LPARAM);
 
 struct Engine {
     Options options;
-    HWND control{}, surface{}, source{}, status{};
+    HWND control{}, surface{}, source{}, status{}, targetList{}, targetPath{}, mainConfirmed{};
     UniqueHandle fixture;
     std::ofstream report;
     std::unique_ptr<Graphics> graphics;
     HWINEVENTHOOK hook{};
     bool overlay{}, locked{}, validFrame{}, overlayShown{}, redraw{};
     UINT mode{2};
+    ShaderSettings shader;
+    struct Candidate { HWND window; DWORD pid; FILETIME created; std::wstring path; };
+    std::vector<Candidate> candidates;
+    bool kakao{}, choosingMask{}, exclusionMask{}, dragging{}, probeArmed{};
+    POINT dragStart{};
+    DWORD targetDpi{};
     ULONGLONG start{GetTickCount64()}, frames{}, shownTicks{}, suspendedTicks{};
     ULONGLONG cycleStartFrames{}, finishAt{};
     int completedCycles{};
@@ -255,6 +266,7 @@ struct Engine {
         if (!options.report.parent_path().empty()) std::filesystem::create_directories(options.report.parent_path());
         report.open(options.report, std::ios::out | std::ios::trunc);
         if (!report) throw std::runtime_error("Cannot open diagnostics file");
+        if (!options.pid) { shader.apply = {}; shader.exclude = {0, 0, .3f, 1}; return; }
         fixture.value = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, options.pid);
         if (!fixture.value) winrt::throw_last_error();
         std::wstring path(32768, L'\0'); DWORD length = static_cast<DWORD>(path.size());
@@ -270,6 +282,67 @@ struct Engine {
             return TRUE;
         }, reinterpret_cast<LPARAM>(this));
         if (!source) throw std::invalid_argument("Fixture main window not found");
+    }
+
+    static std::wstring ProcessPath(HANDLE process) {
+        std::wstring path(32768, L'\0'); DWORD length = static_cast<DWORD>(path.size());
+        if (!QueryFullProcessImageNameW(process, 0, path.data(), &length)) winrt::throw_last_error();
+        path.resize(length); return path;
+    }
+
+    static bool KakaoMain(HWND window) {
+        if (!IsWindowVisible(window) || GetWindow(window, GW_OWNER) || (GetWindowLongPtrW(window, GWL_EXSTYLE) & WS_EX_TOOLWINDOW)) return false;
+        wchar_t title[80]{}; GetWindowTextW(window, title, 80);
+        return std::wstring(title) == L"카카오톡" || std::wstring(title) == L"KakaoTalk";
+    }
+
+    void RefreshTargets() {
+        Stop(); source = nullptr; options.pid = 0; kakao = false;
+        if (fixture.value) { CloseHandle(fixture.value); fixture.value = nullptr; }
+        candidates.clear(); SendMessageW(targetList, CB_RESETCONTENT, 0, 0);
+        SendMessageW(mainConfirmed, BM_SETCHECK, BST_UNCHECKED, 0);
+        SetWindowTextW(targetPath, L"선택한 실행 경로: 없음");
+        EnumWindows([](HWND window, LPARAM param) -> BOOL {
+            auto& self = *reinterpret_cast<Engine*>(param);
+            if (!KakaoMain(window)) return TRUE;
+            DWORD pid{}; GetWindowThreadProcessId(window, &pid);
+            UniqueHandle process{OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid)};
+            if (!process.value) return TRUE;
+            wchar_t path[32768]{}; DWORD length = 32768;
+            if (!QueryFullProcessImageNameW(process.value, 0, path, &length)) return TRUE;
+            const auto file = std::filesystem::path(path).filename().wstring();
+            if (_wcsicmp(file.c_str(), L"KakaoTalk.exe") != 0) return TRUE;
+            FILETIME created{}, exit{}, kernel{}, user{};
+            if (!GetProcessTimes(process.value, &created, &exit, &kernel, &user)) return TRUE;
+            self.candidates.push_back({window, pid, created, path});
+            const auto label = L"카카오톡 메인 후보 / PID " + std::to_wstring(pid);
+            SendMessageW(self.targetList, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(label.c_str()));
+            return TRUE;
+        }, reinterpret_cast<LPARAM>(this));
+        shader.apply = {}; shader.exclude = {0, 0, .3f, 1};
+        SetWindowTextW(status, candidates.empty() ? L"실행 중인 카카오톡 메인 창이 없습니다. 로그인 후 새로고침하세요." : L"대상을 선택하고 로그인된 친구·채팅 목록창인지 확인하세요. 자동 캡처하지 않습니다.");
+    }
+
+    bool SelectKakao() {
+        if (SendMessageW(mainConfirmed, BM_GETCHECK, 0, 0) != BST_CHECKED) {
+            SetWindowTextW(status, L"로그인된 메인 목록창인지 먼저 확인하세요."); return false;
+        }
+        const auto index = SendMessageW(targetList, CB_GETCURSEL, 0, 0);
+        if (index == CB_ERR) { SetWindowTextW(status, L"카카오톡 메인 후보를 선택하세요."); return false; }
+        const auto& selected = candidates.at(static_cast<size_t>(index));
+        UniqueHandle process{OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, selected.pid)};
+        DWORD pid{}; GetWindowThreadProcessId(selected.window, &pid);
+        FILETIME created{}, exit{}, kernel{}, user{};
+        if (!process.value || !GetProcessTimes(process.value, &created, &exit, &kernel, &user) ||
+            CompareFileTime(&created, &selected.created) || pid != selected.pid || !KakaoMain(selected.window) ||
+            _wcsicmp(ProcessPath(process.value).c_str(), selected.path.c_str())) {
+            RefreshTargets(); SetWindowTextW(status, L"선택한 창이 변경됐습니다. 다시 선택하세요."); return false;
+        }
+        if (fixture.value) CloseHandle(fixture.value);
+        fixture.value = process.value; process.value = nullptr;
+        source = selected.window; options.pid = selected.pid; kakao = true; targetDpi = GetDpiForWindow(source);
+        shader.apply = {}; shader.exclude = {0, 0, .3f, 1}; mode = 2;
+        return true;
     }
 
     ~Engine() {
@@ -312,30 +385,36 @@ struct Engine {
 
     void Stop() {
         Hide(); overlay = false; validFrame = false;
+        if (GetCapture() == surface) ReleaseCapture();
+        Event("stop_begin");
         graphics.reset(); state = "disabled";
-        SetWindowTextW(status, L"Disabled - capture/GPU released. Start with Preview.");
+        choosingMask = dragging = false;
+        SetWindowTextW(status, L"해제됨: 캡처·GPU 자원 반환. 미리보기로 다시 시작할 수 있습니다.");
         Event("stop"); Sample();
     }
 
     void StartPreview() {
         Stop();
         SetWindowLongPtrW(surface, GWL_EXSTYLE, WS_EX_APPWINDOW);
-        SetWindowPos(surface, HWND_NOTOPMOST, 760, 200, 640, 720, SWP_FRAMECHANGED | SWP_NOACTIVATE);
+        RECT bounds{};
+        if (!GetWindowRect(control, &bounds) || !SetWindowPos(surface, HWND_NOTOPMOST, bounds.left, bounds.bottom + 12, 640, 720, SWP_FRAMECHANGED | SWP_NOACTIVATE)) winrt::throw_last_error();
         graphics = std::make_unique<Graphics>();
         graphics->Initialize(source, surface, report);
         state = options.benchmark ? "benchmark" : "preview";
         cycleStartFrames = frames; Event("start_preview");
-        SetWindowTextW(status, L"Preview: mode 0 raw / 1 inverse / 2 masked. Select Overlay to test.");
+        SetWindowTextW(status, kakao ? L"미리보기에서 변환 영역을 드래그로 지정하세요. 보호 영역은 원래 색상을 유지합니다." : L"합성 창 미리보기: raw / inverse / masked 진단 모드 사용 가능");
     }
 
     void StartOverlay() {
-        if (!graphics) throw std::runtime_error("Start Preview before Overlay");
+        if (!graphics || !validFrame) { SetWindowTextW(status, L"미리보기의 첫 프레임을 먼저 확인하세요."); return; }
+        if (kakao && !shader.apply.Valid()) { SetWindowTextW(status, L"미리보기에서 변환 영역을 먼저 선택하세요."); return; }
         Hide(); overlay = true;
+        choosingMask = dragging = false;
         SetWindowLongPtrW(surface, GWL_EXSTYLE, OverlayStyles);
         if (!SetLayeredWindowAttributes(surface, 0, 255, LWA_ALPHA)) winrt::throw_last_error();
         SetWindowPos(surface, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_FRAMECHANGED | SWP_NOACTIVATE);
         state = "suspended"; Event("start_overlay");
-        SetWindowTextW(status, L"Overlay armed. Activate Fixture. Ctrl+Alt+Shift+D releases capture.");
+        SetWindowTextW(status, L"적용 중: 다른 창·팝업을 가리면 숨김. Ctrl+Alt+Shift+D로 즉시 해제");
         // 명시적 적용 동작에서만 선택한 시험 창 활성화 요청
         if (!SetForegroundWindow(source)) Event("activation_required");
     }
@@ -350,7 +429,7 @@ struct Engine {
             DWORD cloaked{};
             if (SUCCEEDED(DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof(cloaked))) && cloaked) continue;
             RECT other{}, intersection{};
-            if (GetWindowRect(window, &other) && IntersectRect(&intersection, &rect, &other)) return false;
+            if (!GetWindowRect(window, &other) || IntersectRect(&intersection, &rect, &other)) return false;
         }
         return true;
     }
@@ -358,31 +437,45 @@ struct Engine {
     void Tick() {
         const auto elapsed = GetTickCount64() - start;
         if (finishAt && elapsed >= finishAt) { Event("cycles_complete"); PostQuitMessage(0); return; }
-        if (elapsed >= static_cast<ULONGLONG>(options.seconds) * 1000) {
+        if (options.fixtureMode && elapsed >= static_cast<ULONGLONG>(options.seconds) * 1000) {
             Stop();
             if (options.cycles && completedCycles < options.cycles) { Event("cycles_timeout"); PostQuitMessage(2); }
             else PostQuitMessage(0);
             return;
         }
+        if (!source) return;
         DWORD pid{}; GetWindowThreadProcessId(source, &pid);
         if (WaitForSingleObject(fixture.value, 0) != WAIT_TIMEOUT || !IsWindow(source) || pid != options.pid) {
-            Stop(); Event("target_closed"); PostQuitMessage(0); return;
+            Stop(); Event("target_closed");
+            source = nullptr;
+            if (options.fixtureMode) PostQuitMessage(0);
+            else RefreshTargets();
+            return;
         }
         if (!graphics) {
             if (options.benchmark && options.cycles && !finishAt) StartPreview();
             return;
         }
         if (MonitorFromWindow(source, MONITOR_DEFAULTTONEAREST) != graphics->monitor) {
-            Stop(); Event("monitor_changed_requires_preview"); return;
+            Stop(); if (kakao) shader.apply = {};
+            SetWindowTextW(status, L"모니터 변경으로 해제됨. 미리보기에서 변환 영역을 다시 선택하세요.");
+            Event("monitor_changed_requires_preview"); return;
         }
         RECT rect{};
         check_hresult(DwmGetWindowAttribute(source, DWMWA_EXTENDED_FRAME_BOUNDS, &rect, sizeof(rect)));
         const bool changed = !EqualRect(&rect, &previousRect);
+        const bool resized = rect.right - rect.left != previousRect.right - previousRect.left || rect.bottom - rect.top != previousRect.bottom - previousRect.top;
         previousRect = rect;
-        if (changed) { Hide(); validFrame = false; }
+        if (changed) { Hide(); if (resized) validFrame = false; }
+        if (kakao && ((resized && shader.apply.Valid()) || GetDpiForWindow(source) != targetDpi)) {
+            Stop(); shader.apply = {};
+            SetWindowTextW(status, L"크기·배율 변경으로 해제됨. 미리보기에서 영역을 다시 선택하세요.");
+            Event("mask_invalidated_by_geometry"); return;
+        }
         bool canShow = !overlay || (!changed && CanShow(rect));
         if (!canShow) { Hide(); state = "suspended"; ++suspendedTicks; return; }
-        const auto rendered = graphics->Render(mode, redraw);
+        shader.mode = mode; shader.showBounds = !overlay && kakao;
+        const auto rendered = graphics->Render(shader, redraw);
         if (graphics->sizeChanged) {
             // 축소 후 드라이버에 남는 대형 버퍼를 줄이기 위한 장치 단위 재생성
             Hide(); validFrame = false;
@@ -394,6 +487,7 @@ struct Engine {
         }
         if (rendered) redraw = false;
         if (rendered) { ++frames; validFrame = true; }
+        if (options.overlayProbe && !probeArmed && validFrame) { probeArmed = true; StartOverlay(); return; }
         if (options.benchmark) {
             state = "benchmark";
             if (options.cycles && frames > cycleStartFrames) {
@@ -413,7 +507,8 @@ struct Engine {
                 state = "overlay"; overlayShown = true; ++shownTicks;
             }
         } else if (validFrame && !locked) {
-            SetWindowPos(surface, nullptr, 760, 200, graphics->width, graphics->height, SWP_NOACTIVATE | SWP_NOZORDER | SWP_SHOWWINDOW);
+            RECT bounds{};
+            if (!GetWindowRect(control, &bounds) || !SetWindowPos(surface, nullptr, bounds.left, bounds.bottom + 12, graphics->width, graphics->height, SWP_NOACTIVATE | SWP_NOZORDER | SWP_SHOWWINDOW)) winrt::throw_last_error();
             state = "preview";
         }
     }
@@ -431,17 +526,35 @@ struct Engine {
         if (!RegisterClassW(&wc)) winrt::throw_last_error();
         wc.lpfnWndProc = SurfaceProc; wc.lpszClassName = L"WindowShadeSurface"; wc.hbrBackground = nullptr;
         if (!RegisterClassW(&wc)) winrt::throw_last_error();
-        control = CreateWindowW(L"WindowShadeControl", L"WindowShade PoC - fixture only", WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
-            760, 20, 710, 165, nullptr, nullptr, instance, nullptr);
+        control = CreateWindowW(L"WindowShadeControl", options.fixtureMode ? L"WindowShade - Fixture test" : L"WindowShade - 카카오톡 다크 표시",
+            WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
+            760, 20, 780, 335, nullptr, nullptr, instance, nullptr);
         surface = CreateWindowExW(WS_EX_TOOLWINDOW, L"WindowShadeSurface", L"WindowShade GPU surface", WS_POPUP,
             760, 200, 640, 720, nullptr, nullptr, instance, nullptr);
         if (!control || !surface) winrt::throw_last_error();
         report << "{\"event\":\"surface_window\",\"id\":\"w-" << reinterpret_cast<UINT_PTR>(surface) << "\"}\n";
-        const wchar_t* labels[]{L"1 Preview", L"2 Overlay", L"3 Stop", L"Mode: masked"};
+        const wchar_t* labels[]{L"미리보기", L"적용", L"해제", L"Mode: masked"};
         for (int i = 0; i < 4; ++i) CreateWindowW(L"BUTTON", labels[i], WS_CHILD | WS_VISIBLE | WS_TABSTOP,
             12 + i * 160, 12, 150, 35, control, reinterpret_cast<HMENU>(INT_PTR(100 + i)), instance, nullptr);
-        status = CreateWindowW(L"STATIC", L"Disabled. Click Preview to begin synthetic capture.", WS_CHILD | WS_VISIBLE,
-            12, 62, 670, 50, control, nullptr, instance, nullptr);
+        status = CreateWindowW(L"STATIC", L"해제 상태로 시작됨. 대상을 선택해 주세요.", WS_CHILD | WS_VISIBLE,
+            12, 245, 740, 45, control, nullptr, instance, nullptr);
+        targetList = CreateWindowW(L"COMBOBOX", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBS_DROPDOWNLIST,
+            12, 60, 480, 200, control, reinterpret_cast<HMENU>(110), instance, nullptr);
+        CreateWindowW(L"BUTTON", L"새로고침", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 505, 60, 120, 28, control, reinterpret_cast<HMENU>(111), instance, nullptr);
+        mainConfirmed = CreateWindowW(L"BUTTON", L"로그인된 친구·채팅 목록 메인 창임을 확인", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX,
+            12, 95, 600, 30, control, reinterpret_cast<HMENU>(112), instance, nullptr);
+        targetPath = CreateWindowW(L"EDIT", L"선택한 실행 경로: 없음", WS_CHILD | WS_VISIBLE | ES_READONLY | ES_AUTOHSCROLL,
+            12, 132, 730, 28, control, nullptr, instance, nullptr);
+        CreateWindowW(L"BUTTON", L"변환 영역 선택", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 12, 174, 180, 32, control, reinterpret_cast<HMENU>(113), instance, nullptr);
+        CreateWindowW(L"BUTTON", L"보호 영역 선택", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 205, 174, 180, 32, control, reinterpret_cast<HMENU>(114), instance, nullptr);
+        CreateWindowW(L"STATIC", L"미리보기 드래그: 초록=변환, 주황=원본 보존. 초기 왼쪽 30% 보호.", WS_CHILD | WS_VISIBLE,
+            12, 213, 735, 26, control, nullptr, instance, nullptr);
+        if (options.fixtureMode) {
+            EnableWindow(targetList, FALSE); EnableWindow(mainConfirmed, FALSE);
+            EnableWindow(GetDlgItem(control, 111), FALSE); EnableWindow(GetDlgItem(control, 113), FALSE); EnableWindow(GetDlgItem(control, 114), FALSE);
+        } else {
+            EnableWindow(GetDlgItem(control, 103), FALSE); RefreshTargets();
+        }
         if (!RegisterHotKey(control, 1, MOD_CONTROL | MOD_ALT | MOD_SHIFT | MOD_NOREPEAT, 'D')) winrt::throw_last_error();
         if (!WTSRegisterSessionNotification(control, NOTIFY_FOR_THIS_SESSION)) winrt::throw_last_error();
         hook = SetWinEventHook(EVENT_MIN, EVENT_MAX, nullptr,
@@ -451,28 +564,96 @@ struct Engine {
                     PostMessageW(activeEngine->control, WindowEvent, 0, 0);
             }, 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
         if (!hook) winrt::throw_last_error();
-        SetTimer(control, TickTimer, 34, nullptr); SetTimer(control, SampleTimer, 1000, nullptr);
-        if (!options.benchmark) ShowWindow(control, SW_SHOWNORMAL);
+        if (!SetTimer(control, TickTimer, 34, nullptr) || !SetTimer(control, SampleTimer, 1000, nullptr)) winrt::throw_last_error();
+        if (!options.benchmark && !options.overlayProbe) ShowWindow(control, SW_SHOWNORMAL);
         Event("ready"); Sample();
-        if (options.benchmark) StartPreview();
+        if (options.benchmark || options.overlayProbe) StartPreview();
     }
 };
+
+LRESULT CALLBACK SurfaceProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
+    if (!activeEngine) return DefWindowProcW(window, message, wparam, lparam);
+    auto& engine = *activeEngine;
+    if (message == WM_MOUSEACTIVATE && engine.overlay) return MA_NOACTIVATE;
+    if (message == WM_CLOSE) { engine.Stop(); return 0; }
+    if (engine.kakao && !engine.overlay && engine.graphics && engine.choosingMask) {
+        if (message == WM_LBUTTONDOWN) {
+            engine.dragStart = {GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam)};
+            engine.dragging = true; SetCapture(window); return 0;
+        }
+        if ((message == WM_MOUSEMOVE || message == WM_LBUTTONUP) && engine.dragging) {
+            const auto selected = SelectionRect(engine.dragStart.x, engine.dragStart.y, GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam), engine.graphics->width, engine.graphics->height);
+            if (engine.exclusionMask) engine.shader.exclude = selected; else engine.shader.apply = selected;
+            engine.redraw = true;
+            if (message == WM_LBUTTONUP) {
+                engine.dragging = false; engine.choosingMask = false; ReleaseCapture();
+                SetWindowTextW(engine.status, L"선택 완료. 사진·아이콘의 원본 보존을 확인한 뒤 적용하세요.");
+            }
+            return 0;
+        }
+        if (message == WM_CAPTURECHANGED) { engine.dragging = false; return 0; }
+    }
+    return DefWindowProcW(window, message, wparam, lparam);
+}
 
 LRESULT CALLBACK ControlProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
     if (!activeEngine) return DefWindowProcW(window, message, wparam, lparam);
     auto& engine = *activeEngine;
     try {
         switch (message) {
+        case EngineProbeMessage:
+            if (!engine.options.overlayProbe) return 0;
+            if (wparam == 1) {
+                // 외부 동기 호출을 반환한 뒤 자체 메시지 루프에서 자원 해제
+                engine.Hide(); PostMessageW(window, WM_COMMAND, 102, 0); return 1;
+            }
+            if (wparam == 2) {
+                if (!lparam) { engine.Hide(); PostMessageW(window, EngineProbeMessage, 2, 1); return 1; }
+                engine.Stop(); engine.kakao = true; engine.targetDpi = GetDpiForWindow(engine.source);
+                engine.shader.apply = {}; engine.shader.exclude = {0, 0, .3f, 1};
+                engine.probeArmed = true; engine.StartPreview(); return 1;
+            }
+            if (wparam == 3) { engine.StartOverlay(); return engine.overlay; }
+            if (wparam == 4) { engine.choosingMask = true; engine.exclusionMask = false; return reinterpret_cast<LRESULT>(engine.surface); }
+            if (wparam == 5) return engine.shader.apply.Valid();
+            return (engine.validFrame ? EngineHasFrame : 0) |
+                (engine.overlayShown && IsWindowVisible(engine.surface) ? EngineOverlayVisible : 0) |
+                (std::string(engine.state) == "suspended" ? EngineIsSuspended : 0);
         case WM_COMMAND:
             switch (LOWORD(wparam)) {
-            case 100: engine.StartPreview(); break;
+            case 100:
+                if (engine.options.fixtureMode || engine.SelectKakao()) engine.StartPreview();
+                break;
             case 101: engine.StartOverlay(); break;
             case 102: engine.Stop(); break;
             case 103:
+                if (!engine.options.fixtureMode) break;
                 engine.mode = (engine.mode + 1) % 3;
                 engine.redraw = true;
                 SetWindowTextW(reinterpret_cast<HWND>(lparam), engine.mode == 0 ? L"Mode: raw" : engine.mode == 1 ? L"Mode: inverse" : L"Mode: masked");
                 engine.Event("change_mode"); break;
+            case 110:
+                if (HIWORD(wparam) == CBN_SELCHANGE) {
+                    engine.Stop(); engine.source = nullptr; engine.options.pid = 0; engine.kakao = false;
+                    if (engine.fixture.value) { CloseHandle(engine.fixture.value); engine.fixture.value = nullptr; }
+                    SendMessageW(engine.mainConfirmed, BM_SETCHECK, BST_UNCHECKED, 0);
+                    const auto index = SendMessageW(engine.targetList, CB_GETCURSEL, 0, 0);
+                    if (index != CB_ERR) SetWindowTextW(engine.targetPath, engine.candidates.at(static_cast<size_t>(index)).path.c_str());
+                }
+                break;
+            case 111:
+                if (!engine.options.fixtureMode) engine.RefreshTargets();
+                break;
+            case 112:
+                if (!engine.options.fixtureMode && SendMessageW(engine.mainConfirmed, BM_GETCHECK, 0, 0) != BST_CHECKED) engine.Stop();
+                break;
+            case 113: case 114:
+                if (!engine.kakao || !engine.graphics || engine.overlay) {
+                    SetWindowTextW(engine.status, L"카카오톡 미리보기를 먼저 시작하세요."); break;
+                }
+                engine.exclusionMask = LOWORD(wparam) == 114; engine.choosingMask = true;
+                SetWindowTextW(engine.status, engine.exclusionMask ? L"미리보기 이미지에서 보호할 사진 영역을 드래그하세요." : L"미리보기 이미지에서 어둡게 표시할 영역을 드래그하세요.");
+                break;
             }
             return 0;
         case WM_TIMER:
@@ -490,6 +671,9 @@ LRESULT CALLBACK ControlProc(HWND window, UINT message, WPARAM wparam, LPARAM lp
         case WM_POWERBROADCAST:
             if (wparam == PBT_APMSUSPEND) { engine.Stop(); engine.Event("power_stopped"); }
             return TRUE;
+        case WM_DISPLAYCHANGE:
+            engine.Stop(); if (engine.kakao) engine.shader.apply = {};
+            SetWindowTextW(engine.status, L"디스플레이 변경으로 해제됨. 미리보기에서 다시 확인하세요."); return 0;
         case WM_CLOSE: engine.Stop(); PostQuitMessage(0); return 0;
         }
     } catch (const winrt::hresult_error& error) { engine.Fault(error.code()); return 0; }
@@ -504,7 +688,9 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
         Engine engine(ParseOptions()); activeEngine = &engine;
         engine.Create(instance);
         MSG message{}; BOOL result{};
-        while ((result = GetMessageW(&message, nullptr, 0, 0)) > 0) { TranslateMessage(&message); DispatchMessageW(&message); }
+        while ((result = GetMessageW(&message, nullptr, 0, 0)) > 0) {
+            if (!IsDialogMessageW(engine.control, &message)) { TranslateMessage(&message); DispatchMessageW(&message); }
+        }
         activeEngine = nullptr;
         return result == -1 ? 2 : static_cast<int>(message.wParam);
     } catch (const winrt::hresult_error&) { activeEngine = nullptr; return 2; }

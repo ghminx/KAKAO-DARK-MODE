@@ -2,7 +2,7 @@ param([ValidateSet('Sizes', 'Cycles')][string]$Scenario = 'Sizes')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $fixtureExe = Join-Path $projectRoot 'build\Release\WindowShade.Fixture.exe'
-$pocExe = Join-Path $projectRoot 'build\Release\WindowShade.Poc.exe'
+$pocExe = Join-Path $projectRoot 'build\Release\WindowShade.exe'
 $reportDir = Join-Path $projectRoot 'measurements'
 New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
 $fixtureArgs = @('--automated')

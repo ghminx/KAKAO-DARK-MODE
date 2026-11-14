@@ -1,23 +1,146 @@
 #include <windows.h>
 #include <commctrl.h>
 #include <shellapi.h>
+#include <imm.h>
 #include <string>
 #include <algorithm>
+#include <vector>
+#include "probe_protocol.h"
 
 namespace {
 HWND editor{}, list{}, countLabel{}, pulseLabel{};
 int clicks{}, pulse{};
 bool animate{};
 bool automated{}, sizes{};
+bool probe{};
+HWND popup{};
+int imeStarts{}, imeUpdates{}, imeResults{}, imeEnds{}, candidates{};
+HKL previousLayout{};
+DWORD previousConversion{}, previousSentence{};
+BOOL previousOpen{};
+bool inputSaved{};
 ULONGLONG started{GetTickCount64()};
 int lastPhase{-1};
+LRESULT CALLBACK EditProbeProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam, UINT_PTR, DWORD_PTR) {
+    if (message == WM_IME_STARTCOMPOSITION) ++imeStarts;
+    if (message == WM_IME_COMPOSITION) {
+        if (lparam & GCS_COMPSTR) ++imeUpdates;
+        if (lparam & GCS_RESULTSTR) ++imeResults;
+    }
+    if (message == WM_IME_ENDCOMPOSITION) ++imeEnds;
+    if (message == WM_IME_NOTIFY && (wparam == IMN_OPENCANDIDATE || wparam == IMN_CHANGECANDIDATE)) ++candidates;
+    return DefSubclassProc(window, message, wparam, lparam);
+}
+
+void RestoreInput() {
+    if (!inputSaved) return;
+    const auto context = ImmGetContext(editor);
+    if (context) {
+        ImmNotifyIME(context, NI_COMPOSITIONSTR, CPS_CANCEL, 0);
+        ImmSetConversionStatus(context, previousConversion, previousSentence);
+        ImmSetOpenStatus(context, previousOpen);
+        ImmReleaseContext(editor, context);
+    }
+    ActivateKeyboardLayout(previousLayout, 0);
+    inputSaved = false;
+}
+
+LRESULT ProbeCommand(HWND window, FixtureProbe command, LPARAM argument) {
+    switch (command) {
+    case FixtureProbe::Focus:
+        SetForegroundWindow(window); SetFocus(editor);
+        return GetForegroundWindow() == window && GetFocus() == editor;
+    case FixtureProbe::FocusMatches: return GetForegroundWindow() == window && GetFocus() == editor;
+    case FixtureProbe::Clear:
+        SetWindowTextW(editor, L""); imeStarts = imeUpdates = imeResults = imeEnds = candidates = 0; return 1;
+    case FixtureProbe::PrepareKorean: {
+        previousLayout = GetKeyboardLayout(0);
+        const int count = GetKeyboardLayoutList(0, nullptr);
+        std::vector<HKL> layouts(count); GetKeyboardLayoutList(count, layouts.data());
+        const auto korean = std::find_if(layouts.begin(), layouts.end(), [](HKL layout) { return LOWORD(reinterpret_cast<UINT_PTR>(layout)) == 0x0412; });
+        if (korean == layouts.end()) return 0;
+        if (!ActivateKeyboardLayout(*korean, 0)) return 0;
+        SetFocus(editor);
+        const auto context = ImmGetContext(editor);
+        if (!context) { ActivateKeyboardLayout(previousLayout, 0); return 0; }
+        previousOpen = ImmGetOpenStatus(context);
+        if (!ImmGetConversionStatus(context, &previousConversion, &previousSentence)) {
+            ImmReleaseContext(editor, context); ActivateKeyboardLayout(previousLayout, 0); return 0;
+        }
+        inputSaved = true;
+        ImmSetOpenStatus(context, TRUE);
+        const bool changed = ImmSetConversionStatus(context, IME_CMODE_NATIVE, 0) != FALSE;
+        ImmReleaseContext(editor, context);
+        return changed;
+    }
+    case FixtureProbe::SetComposition: {
+        const auto context = ImmGetContext(editor);
+        if (!context) return 0;
+        const auto text = argument ? L"한" : ProbeText;
+        const bool changed = ImmSetCompositionStringW(context, SCS_SETSTR, const_cast<wchar_t*>(text), static_cast<DWORD>(wcslen(text) * sizeof(wchar_t)), nullptr, 0) != FALSE;
+        ImmReleaseContext(editor, context); return changed;
+    }
+    case FixtureProbe::CompositionLength: {
+        const auto context = ImmGetContext(editor);
+        if (!context) return -1;
+        const auto bytes = ImmGetCompositionStringW(context, GCS_COMPSTR, nullptr, 0);
+        ImmReleaseContext(editor, context); return bytes;
+    }
+    case FixtureProbe::CompleteComposition: {
+        const auto context = ImmGetContext(editor);
+        if (!context) return 0;
+        const bool changed = ImmNotifyIME(context, NI_COMPOSITIONSTR, CPS_COMPLETE, 0) != FALSE;
+        ImmReleaseContext(editor, context); return changed;
+    }
+    case FixtureProbe::ImeStarts: return imeStarts;
+    case FixtureProbe::ImeUpdates: return imeUpdates;
+    case FixtureProbe::ImeResults: return imeResults;
+    case FixtureProbe::ImeEnds: return imeEnds;
+    case FixtureProbe::CandidateShown: return candidates;
+    case FixtureProbe::OpenCandidates: return ImmSimulateHotKey(editor, IME_KHOTKEY_HANJACONVERT);
+    case FixtureProbe::CloseCandidates: {
+        const auto context = ImmGetContext(editor);
+        if (!context) return 0;
+        const auto closed = ImmNotifyIME(context, NI_CLOSECANDIDATE, 0, 0);
+        ImmNotifyIME(context, NI_COMPOSITIONSTR, CPS_CANCEL, 0);
+        ImmReleaseContext(editor, context); return closed;
+    }
+    case FixtureProbe::Editor: return reinterpret_cast<LRESULT>(editor);
+    case FixtureProbe::TextMatches: {
+        wchar_t text[256]{}; GetWindowTextW(editor, text, 256);
+        return std::wstring(text) == (argument ? L"한글 입력 테스트 " : ProbeText);
+    }
+    case FixtureProbe::OpenPopup:
+        if (!popup) {
+            popup = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"STATIC", L"Synthetic popup / 팝업 가림 시험",
+                WS_POPUP | WS_BORDER | SS_CENTER, argument ? 900 : 150, 180, 360, 100, window, nullptr, nullptr, nullptr);
+            SetWindowPos(popup, HWND_TOPMOST, argument ? 900 : 150, 180, 360, 100, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        }
+        return popup != nullptr;
+    case FixtureProbe::ClosePopup:
+        if (popup) { DestroyWindow(popup); popup = nullptr; } return 1;
+    case FixtureProbe::OpenMenu: PostMessageW(window, WM_APP + 44, 0, 0); return 1;
+    case FixtureProbe::CloseMenu: EndMenu(); return 1;
+    case FixtureProbe::RestoreInput: RestoreInput(); return 1;
+    default: return 0;
+    }
+}
+
 LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
+    if (message == FixtureProbeMessage && probe) return ProbeCommand(window, static_cast<FixtureProbe>(wparam), lparam);
+    if (message == WM_APP + 44 && probe) {
+        const auto menu = CreatePopupMenu();
+        AppendMenuW(menu, MF_STRING, 1, L"Synthetic menu / 메뉴 가림 시험");
+        TrackPopupMenuEx(menu, TPM_RETURNCMD | TPM_NONOTIFY, 200, 250, window, nullptr);
+        DestroyMenu(menu); return 0;
+    }
     switch (message) {
     case WM_CREATE:
         CreateWindowW(L"STATIC", L"Synthetic data only / 한글 입력 시험", WS_CHILD | WS_VISIBLE,
             100, 10, 460, 24, window, nullptr, nullptr, nullptr);
         editor = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL,
             100, 45, 480, 110, window, reinterpret_cast<HMENU>(101), nullptr, nullptr);
+        if (probe) SetWindowSubclass(editor, EditProbeProc, 1, 0);
         CreateWindowW(L"BUTTON", L"Click counter", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 100, 170, 135, 32, window, reinterpret_cast<HMENU>(102), nullptr, nullptr);
         countLabel = CreateWindowW(L"STATIC", L"Clicks: 0", WS_CHILD | WS_VISIBLE, 250, 177, 180, 25, window, nullptr, nullptr, nullptr);
         CreateWindowW(L"BUTTON", L"Open popup", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 100, 215, 135, 32, window, reinterpret_cast<HMENU>(103), nullptr, nullptr);
@@ -82,7 +205,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wparam, LPARAM lpa
         SetWindowPos(window, nullptr, rect->left, rect->top, rect->right - rect->left, rect->bottom - rect->top, SWP_NOZORDER | SWP_NOACTIVATE);
         return 0;
     }
-    case WM_DESTROY: PostQuitMessage(0); return 0;
+    case WM_DESTROY: if (probe) RestoreInput(); PostQuitMessage(0); return 0;
     }
     return DefWindowProcW(window, message, wparam, lparam);
 }
@@ -93,6 +216,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
     if (!argv) return 1;
     for (int i = 1; i < argc; ++i) {
         if (std::wstring(argv[i]) == L"--automated") automated = true;
+        else if (std::wstring(argv[i]) == L"--probe") probe = true;
         else if (std::wstring(argv[i]) == L"--sizes") sizes = true;
         else { LocalFree(argv); return 1; }
     }

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-14",
+  "version": "0.2.0",
+  "configuration": "Release x64",
+  "captureBuffers": 1,
+  "outputBuffers": 2,
+  "binaries": [
+    {
+      "name": "WindowShade.exe",
+      "bytes": 116736,
+      "sha256": "B47A78489FB83CAF23C13AE08B88D0345EF41CA90BFFD5EBE968BE56BB71D754"
+    },
+    {
+      "name": "WindowShade.Fixture.exe",
+      "bytes": 27136,
+      "sha256": "8DB66E9E56075D700C568A27B1E1CAB3ECDCDB084582D0CAB4738ECF00529C3C"
+    },
+    {
+      "name": "WindowShade.InputCheck.exe",
+      "bytes": 57856,
+      "sha256": "CFC20593BB3AFB04C1FD93949A416010B62DF6351439EA2EAE695C084BA9C8D1"
+    }
+  ]
+}

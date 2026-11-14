@@ -1,0 +1,5 @@
+{"probe":"background_imm","prepared":1,"set":1,"composing":1,"commit":1,"matches":1,"starts":1,"updates":1,"results":1,"ends":1}
+{"test":"background_ime_api","result":"PASS"}
+{"event":"awaiting_fixture_input_click"}
+{"test":"foreground_overlay","result":"NOT_RUN"}
+{"reason":"foreground_or_overlay_unavailable","engine_state":5}

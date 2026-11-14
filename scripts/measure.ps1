@@ -39,7 +39,7 @@ $summary = @($samples | Group-Object state, width, height, mode | ForEach-Object
 $result = [ordered]@{
     schemaVersion = 1
     unit = 'MiB = 1048576 bytes'
-    scope = 'WindowShade.Poc process only; GPU metrics are separate and must not be added to RAM'
+    scope = 'WindowShade process only; GPU metrics are separate and must not be added to RAM'
     groups = $summary
     errors = @($records | Where-Object event -eq 'error')
 }
