@@ -11,7 +11,7 @@ namespace {
 HWND editor{}, list{}, countLabel{}, pulseLabel{};
 int clicks{}, pulse{};
 bool animate{};
-bool automated{}, sizes{};
+bool automated{}, sizes{}, alternate{};
 bool probe{};
 HWND popup{};
 int imeStarts{}, imeUpdates{}, imeResults{}, imeEnds{}, candidates{};
@@ -218,13 +218,14 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
         if (std::wstring(argv[i]) == L"--automated") automated = true;
         else if (std::wstring(argv[i]) == L"--probe") probe = true;
         else if (std::wstring(argv[i]) == L"--sizes") sizes = true;
+        else if (std::wstring(argv[i]) == L"--alternate") alternate = true;
         else { LocalFree(argv); return 1; }
     }
     LocalFree(argv);
     if (sizes && !automated) return 1;
     animate = automated && !sizes;
     WNDCLASSW wc{};
-    wc.hInstance = instance; wc.lpfnWndProc = WindowProc; wc.lpszClassName = L"WindowShadeFixture";
+    wc.hInstance = instance; wc.lpfnWndProc = WindowProc; wc.lpszClassName = alternate ? L"WindowShadeFixtureOther" : L"WindowShadeFixture";
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW); wc.hbrBackground = reinterpret_cast<HBRUSH>(COLOR_WINDOW + 1);
     if (!RegisterClassW(&wc)) return 1;
     const auto window = CreateWindowExW(automated ? WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW : 0,

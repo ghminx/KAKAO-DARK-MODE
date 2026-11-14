@@ -1,0 +1,9 @@
+{"event":"surface_window","id":"w-4197132"}
+{"event":"stop_begin","elapsed_ms":31}
+{"event":"stop","elapsed_ms":31}
+{"event":"sample","elapsed_ms":31,"state":"disabled","working_set_bytes":14622720,"private_commit_bytes":2506752,"peak_working_set_bytes":14622720,"handles":160,"frames_submitted":0,"overlay_visible":false,"shown_ticks":0,"suspended_ticks":0,"mode":2,"width":0,"height":0,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null,"gpu_nonlocal_bytes":null}
+{"event":"ready","elapsed_ms":47}
+{"event":"sample","elapsed_ms":47,"state":"disabled","working_set_bytes":16318464,"private_commit_bytes":2650112,"peak_working_set_bytes":16318464,"handles":164,"frames_submitted":0,"overlay_visible":false,"shown_ticks":0,"suspended_ticks":0,"mode":2,"width":0,"height":0,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null,"gpu_nonlocal_bytes":null}
+{"event":"stop_begin","elapsed_ms":734}
+{"event":"stop","elapsed_ms":734}
+{"event":"sample","elapsed_ms":734,"state":"disabled","working_set_bytes":16330752,"private_commit_bytes":2650112,"peak_working_set_bytes":16330752,"handles":164,"frames_submitted":0,"overlay_visible":false,"shown_ticks":0,"suspended_ticks":0,"mode":2,"width":0,"height":0,"surface_payload_bytes_estimate":0,"gpu_local_bytes":null,"gpu_nonlocal_bytes":null}

@@ -7,6 +7,7 @@
 #include <iomanip>
 #include "probe_protocol.h"
 #include "../src/mask.h"
+#include "../src/profile.h"
 
 namespace {
 struct ChildProcess {
@@ -104,7 +105,9 @@ int wmain(int argc, wchar_t** argv) {
         const bool empty = !SelectionRect(10, 10, 10, 10, 100, 100).Valid();
         Result("normalized_mask_contract", rectangle && empty ? "PASS" : "FAIL");
         ChildProcess application;
-        if (!application.Start(directory / L"WindowShade.exe", L"--report measurements/selector-engine.jsonl")) return 2;
+        const auto settingsFile = std::filesystem::absolute(L"measurements/selector-empty.settings");
+        SaveSettings(settingsFile, {});
+        if (!application.Start(directory / L"WindowShade.exe", L"--settings \"" + settingsFile.wstring() + L"\" --report measurements/selector-engine.jsonl")) return 2;
         if (WaitForInputIdle(application.info.hProcess, 10000) != 0) return 2;
         const auto control = FindWindowForProcess(application.info.dwProcessId, L"WindowShadeControl");
         if (!control) return 2;

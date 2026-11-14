@@ -16,6 +16,7 @@
 - 추가 모니터: 3840×2160 / 175%, 1600×2560 / 200%가 열거됨
 - 추가 모니터에서의 캡처·혼합 DPI 이동·음수 좌표 정렬은 아직 검증하지 않음
 - 초기 PoC·Fixture의 크기와 SHA-256은 `results/binaries.json`, 후속 실행 파일은 `results/stage2-binaries.json`에 기록함
+- 자동 연결·새 설정 화면의 실행 파일 크기와 SHA-256은 `results/stage3-binaries.json`에 기록함. 최신 시험 결과는 `STAGE3_RESULTS.md`에 정리함
 - 실제 카카오톡 캡처·입력·메모리 측정은 수행하지 않음
 
 ## 확인 방법

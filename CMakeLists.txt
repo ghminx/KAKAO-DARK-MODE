@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(WindowShade VERSION 0.2.0 LANGUAGES CXX)
+project(WindowShade VERSION 0.3.0 LANGUAGES CXX)
 if(NOT WIN32)
   message(FATAL_ERROR "Windows SDK and MSVC are required")
 endif()
@@ -17,11 +17,14 @@ foreach(STAGE IN ITEMS vs ps)
       /Fh "${CMAKE_CURRENT_BINARY_DIR}/generated/${STAGE}.h" "${CMAKE_CURRENT_SOURCE_DIR}/src/transform.hlsl"
     DEPENDS src/transform.hlsl VERBATIM)
 endforeach()
-add_executable(WindowShade.Poc WIN32 src/poc.cpp src/app.manifest
+add_executable(WindowShade.Poc WIN32 src/poc.cpp src/profile.cpp src/app.manifest
   "${CMAKE_CURRENT_BINARY_DIR}/generated/vs.h" "${CMAKE_CURRENT_BINARY_DIR}/generated/ps.h")
 target_include_directories(WindowShade.Poc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 set_target_properties(WindowShade.Poc PROPERTIES OUTPUT_NAME WindowShade)
 target_link_libraries(WindowShade.Poc PRIVATE d3d11 dxgi dcomp dwmapi windowsapp psapi shell32 wtsapi32)
 add_executable(WindowShade.Fixture WIN32 tools/fixture.cpp src/app.manifest)
 target_link_libraries(WindowShade.Fixture PRIVATE comctl32 shell32 imm32)
-add_executable(WindowShade.InputCheck tools/input_check.cpp src/app.manifest)
+add_executable(WindowShade.InputCheck tools/input_check.cpp src/profile.cpp src/app.manifest)
+target_link_libraries(WindowShade.InputCheck PRIVATE shell32 windowsapp)
+add_executable(WindowShade.AutoCheck tools/auto_check.cpp src/profile.cpp src/app.manifest)
+target_link_libraries(WindowShade.AutoCheck PRIVATE shell32 windowsapp dwmapi gdiplus)

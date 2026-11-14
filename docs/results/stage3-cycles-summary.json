@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "unit": "MiB = 1048576 bytes",
+  "scope": "WindowShade process only; GPU metrics are separate and must not be added to RAM",
+  "groups": [
+    {
+      "state": "benchmark",
+      "width": 640,
+      "height": 720,
+      "mode": 2,
+      "samples": 115,
+      "firstElapsedMs": 234,
+      "lastElapsedMs": 19031,
+      "workingSetMiB": {
+        "min": 54.34,
+        "mean": 58.87,
+        "max": 61.07
+      },
+      "privateCommitMiB": {
+        "min": 60.04,
+        "mean": 63.5,
+        "max": 66.49
+      },
+      "gpuLocalMiBMean": 13.39,
+      "gpuNonlocalMiBMean": 0.89,
+      "overlayVisibleSamples": 0,
+      "maxHandles": 677.0
+    },
+    {
+      "state": "disabled",
+      "width": 0,
+      "height": 0,
+      "mode": 2,
+      "samples": 209,
+      "firstElapsedMs": 46,
+      "lastElapsedMs": 23046,
+      "workingSetMiB": {
+        "min": 15.2,
+        "mean": 39.84,
+        "max": 44.69
+      },
+      "privateCommitMiB": {
+        "min": 2.42,
+        "mean": 25.32,
+        "max": 31.05
+      },
+      "gpuLocalMiBMean": null,
+      "gpuNonlocalMiBMean": null,
+      "overlayVisibleSamples": 0,
+      "maxHandles": 285.0
+    }
+  ],
+  "errors": []
+}

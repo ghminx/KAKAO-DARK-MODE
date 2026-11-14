@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "unit": "MiB = 1048576 bytes",
+  "scope": "WindowShade process only; GPU metrics are separate and must not be added to RAM",
+  "groups": [
+    {
+      "state": "benchmark",
+      "width": 640,
+      "height": 720,
+      "mode": 2,
+      "samples": 50,
+      "firstElapsedMs": 1031,
+      "lastElapsedMs": 80031,
+      "workingSetMiB": {
+        "min": 54.39,
+        "mean": 55.56,
+        "max": 57.07
+      },
+      "privateCommitMiB": {
+        "min": 59.24,
+        "mean": 60.47,
+        "max": 63.0
+      },
+      "gpuLocalMiBMean": 14.61,
+      "gpuNonlocalMiBMean": 0.89,
+      "overlayVisibleSamples": 0,
+      "maxHandles": 684.0
+    },
+    {
+      "state": "benchmark",
+      "width": 1600,
+      "height": 1200,
+      "mode": 2,
+      "samples": 15,
+      "firstElapsedMs": 30094,
+      "lastElapsedMs": 44031,
+      "workingSetMiB": {
+        "min": 53.4,
+        "mean": 56.19,
+        "max": 56.56
+      },
+      "privateCommitMiB": {
+        "min": 66.58,
+        "mean": 67.81,
+        "max": 69.36
+      },
+      "gpuLocalMiBMean": 37.28,
+      "gpuNonlocalMiBMean": 0.84,
+      "overlayVisibleSamples": 0,
+      "maxHandles": 681.0
+    },
+    {
+      "state": "benchmark",
+      "width": 3840,
+      "height": 2160,
+      "mode": 2,
+      "samples": 15,
+      "firstElapsedMs": 45109,
+      "lastElapsedMs": 59031,
+      "workingSetMiB": {
+        "min": 54.32,
+        "mean": 56.93,
+        "max": 57.29
+      },
+      "privateCommitMiB": {
+        "min": 89.55,
+        "mean": 91.19,
+        "max": 92.15
+      },
+      "gpuLocalMiBMean": 186.96,
+      "gpuNonlocalMiBMean": 0.81,
+      "overlayVisibleSamples": 0,
+      "maxHandles": 681.0
+    },
+    {
+      "state": "disabled",
+      "width": 0,
+      "height": 0,
+      "mode": 2,
+      "samples": 3,
+      "firstElapsedMs": 31,
+      "lastElapsedMs": 80062,
+      "workingSetMiB": {
+        "min": 15.2,
+        "mean": 22.23,
+        "max": 36.25
+      },
+      "privateCommitMiB": {
+        "min": 2.43,
+        "mean": 9.15,
+        "max": 22.59
+      },
+      "gpuLocalMiBMean": null,
+      "gpuNonlocalMiBMean": null,
+      "overlayVisibleSamples": 0,
+      "maxHandles": 282.0
+    }
+  ],
+  "errors": []
+}

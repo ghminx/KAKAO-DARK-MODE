@@ -1,0 +1,3 @@
+{"test":"normalized_mask_contract","result":"PASS"}
+{"test":"selector_starts_without_capture","result":"PASS"}
+{"probe":"selector","candidate_count":0,"automatic_selection":false,"overlay_visible":0}
