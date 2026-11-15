@@ -1,0 +1,22 @@
+{
+  "cards_detected": 3,
+  "card_background_rgb": [
+    [
+      40,
+      40,
+      40
+    ],
+    [
+      40,
+      40,
+      40
+    ],
+    [
+      40,
+      40,
+      40
+    ]
+  ],
+  "thumbnail_interior_pixels": 10080,
+  "thumbnail_interior_unchanged": 10080
+}

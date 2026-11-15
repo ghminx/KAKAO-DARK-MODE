@@ -87,7 +87,52 @@ struct MediaMask {
                 if (cells[cell] & 8) { ++colors; colorLeft = std::min(colorLeft, x); colorRight = std::max(colorRight, x); colorTop = std::min(colorTop, y); colorBottom = std::max(colorBottom, y); }
                 const auto visit = [&](UINT next) { if (!visited[next] && (cells[next] & 1)) { visited[next] = 1; queue.push_back(next); } };
                 if (x) visit(cell - 1); if (x + 1 < width) visit(cell + 1);
-                if (y) visit(cell - width); if (y + 1 < height) visit(cell + width);
+                if (y && !(cells[cell-width]&2048)) visit(cell-width);
+                if (y+1<height && !(cells[cell]&2048)) visit(cell+width);
+            }
+            // 카드·사진에 닿은 우측 이동 버튼의 연결부를 분리하고 나머지 영역 재검사
+            if(chat){
+                const auto recount=[&]{
+                    right=left;whites=colors=tints=0;colorLeft=width;colorRight=0;colorTop=height;colorBottom=0;
+                    for(const auto cell:queue){
+                        const UINT x=cell%width,y=cell/width;right=std::max(right,x);
+                        whites+=(cells[cell]&2)!=0;tints+=(cells[cell]&256)!=0;
+                        if(cells[cell]&8){++colors;colorLeft=std::min(colorLeft,x);colorRight=std::max(colorRight,x);colorTop=std::min(colorTop,y);colorBottom=std::max(colorBottom,y);}
+                    }
+                };
+                UINT bodyTop=top;const UINT originalWidth=right-left+1;
+                while(bodyTop<bottom && rowLeft[bodyTop]>left+originalWidth*.4f &&
+                    rowRight[bodyTop]-rowLeft[bodyTop]+1<originalWidth*.6f)++bodyTop;
+                UINT prefix{},bodyCount{},bodyWhite{};
+                for(const auto cell:queue){if(cell/width<bodyTop)++prefix;else{++bodyCount;bodyWhite+=(cells[cell]&2)!=0;}}
+                if(prefix && bodyWhite>bodyCount*.6f){
+                    for(const auto cell:queue)if(cell/width<bodyTop){visited[cell]=0;if(cells[cell]&2)cells[cell]&=~1u;}
+                    queue.erase(std::remove_if(queue.begin(),queue.end(),[&](UINT cell){return cell/width<bodyTop;}),queue.end());
+                    top=bodyTop;recount();
+                }
+                if(whites>queue.size()*.6f){
+                UINT bodyBottom=bottom;const UINT fullWidth=right-left+1;
+                UINT wideRows{};
+                for(UINT y=top;y<=bottom;++y){
+                    const UINT rowWidth=rowLeft[y]<width?rowRight[y]-rowLeft[y]+1:0;
+                    if(rowLeft[y]<=left+fullWidth*.2f && rowWidth>fullWidth*.75f){++wideRows;continue;}
+                    if(rowLeft[y]>left+fullWidth*.6f && rowWidth<fullWidth*.4f && wideRows*sy>=dpi*32.f/96){bodyBottom=y-1;break;}
+                    wideRows=0;
+                }
+                while(bodyBottom>top && rowLeft[bodyBottom]>left+fullWidth*.6f &&
+                    rowRight[bodyBottom]-rowLeft[bodyBottom]+1<fullWidth*.4f)--bodyBottom;
+                if(bodyBottom<bottom && (bodyBottom-top+1)*sy>=dpi*32.f/96){
+                    UINT bridgeEnd=bodyBottom+1;
+                    while(bridgeEnd<=bottom && rowLeft[bridgeEnd]>left+fullWidth*.6f &&
+                        rowRight[bridgeEnd]-rowLeft[bridgeEnd]+1<fullWidth*.4f)++bridgeEnd;
+                    for(const auto cell:queue)if(cell/width>bodyBottom){
+                        visited[cell]=0;
+                        if(cell/width<bridgeEnd)cells[cell]&=~1u;
+                    }
+                    queue.erase(std::remove_if(queue.begin(),queue.end(),[&](UINT cell){return cell/width>bodyBottom;}),queue.end());
+                    bottom=bodyBottom;recount();
+                }
+                }
             }
             const UINT bw = right - left + 1, bh = bottom - top + 1;
             const float pixelWidth = bw * sx, pixelHeight = bh * sy;
@@ -122,16 +167,77 @@ struct MediaMask {
             uint8_t kind = date ? 4 : 1;
             const float whiteRatio = static_cast<float>(whites) / queue.size();
             UINT links{}, upperLinks{}, linkRight{}, rightMark{};
+            UINT footerTop=bottom,footerBottom=top,footerRight{};
+            UINT markLeft=right,markRight=left,markTop=bottom,markBottom=top;
             for (const auto cell : queue) {
                 const auto x=cell%width,y=cell/width;
-                if(cells[cell]&32){if(y>top+bh*.6f){++links;linkRight=std::max(linkRight,x);}else ++upperLinks;}
-                if((cells[cell]&(64|8)) && x>left+bw*.7f && y>top+bh*.1f && y<top+bh*.65f) ++rightMark;
+                if(cells[cell]&32){
+                    footerTop=std::min(footerTop,y);footerBottom=std::max(footerBottom,y);footerRight=std::max(footerRight,x);
+                    if(y>top+bh*.6f){++links;linkRight=std::max(linkRight,x);}else ++upperLinks;
+                }
+                if((cells[cell]&(64|8)) && x>left+bw*.7f && y>top+bh*.1f && y<top+bh*(clipped?.45f:.65f)){
+                    ++rightMark;markLeft=std::min(markLeft,x);markRight=std::max(markRight,x);
+                    markTop=std::min(markTop,y);markBottom=std::max(markBottom,y);
+                }
             }
             const bool linkCard = links>=3 && upperLinks<=links && linkRight<left+bw*.65f && rightMark>=2;
-            const bool colorIcon = pixelWidth > pixelHeight * 2.2f && colors >= 3 &&
+            const bool clippedFooter=clipped && content.Valid() && top<=content.top*height+1.5f &&
+                links+upperLinks>=3 && footerTop>=top+bh*.25f && footerBottom>=top+bh*.5f &&
+                (footerBottom-footerTop+1)*sy<=dpi*28.f/96 && footerRight<left+bw*.65f;
+            bool iconFrame=false;
+            if(rightMark>=2){
+                UINT topEdge{},bottomEdge{},leftEdge{},rightEdge{};
+                for(UINT x=markLeft;x<=markRight;++x){topEdge+=(cells[size_t(markTop)*width+x]&64)!=0;bottomEdge+=(cells[size_t(markBottom)*width+x]&64)!=0;}
+                for(UINT y=markTop;y<=markBottom;++y){leftEdge+=(cells[size_t(y)*width+markLeft]&64)!=0;rightEdge+=(cells[size_t(y)*width+markRight]&64)!=0;}
+                iconFrame=topEdge>(markRight-markLeft+1)*.5f &&
+                    (bottomEdge>(markRight-markLeft+1)*.5f || clipped) &&
+                    leftEdge>(markBottom-markTop+1)*.5f && rightEdge>(markBottom-markTop+1)*.5f;
+            }
+            const bool clippedIcon=clipped && content.Valid() && bottom+1>=content.bottom*height-1.5f && iconFrame &&
+                (markRight-markLeft+1)*sx>=dpi*16.f/96 && (markBottom-markTop+1)*sy>=dpi*16.f/96 &&
+                (markRight-markLeft+1)*sx<=dpi*80.f/96 && (markBottom-markTop+1)*sy<=dpi*60.f/96;
+            bool colorIcon = pixelWidth > pixelHeight * 2.2f && colors >= 3 &&
                 (colorLeft >= left + bw * .65f || colorRight <= left + bw * .35f) && colorRight - colorLeft + 1 <= bw * .3f &&
+                (colorRight-colorLeft+1)*sx>=dpi*12.f/96 && (colorBottom-colorTop+1)*sy>=dpi*12.f/96 &&
                 colorTop > top && colorBottom < bottom;
-            if (!date && chat && pixelWidth > pixelHeight*1.6f && pixelHeight <= dpi*200.f/96 && whiteRatio>.72f && (colorIcon||linkCard)) kind=2;
+            if(colorIcon){
+                UINT coloredRows{};
+                for(UINT y=colorTop;y<=colorBottom;++y){
+                    bool colored=false;for(UINT x=colorLeft;x<=colorRight;++x)colored=colored||(cells[size_t(y)*width+x]&8)!=0;
+                    coloredRows+=colored;
+                }
+                colorIcon=coloredRows>=(colorBottom-colorTop+1)*.5f;
+            }
+            if(clipped && content.Valid() && bottom+1>=content.bottom*height-1.5f){
+                UINT iconLeft=width,iconRight{},iconTop=height,iconBottom{},iconColors{};
+                for(const auto cell:queue)if((cells[cell]&8) && cell%width>left+bw*.65f){
+                    const UINT x=cell%width,y=cell/width;++iconColors;
+                    iconLeft=std::min(iconLeft,x);iconRight=std::max(iconRight,x);iconTop=std::min(iconTop,y);iconBottom=std::max(iconBottom,y);
+                }
+                if(iconColors>=3 && (iconRight-iconLeft+1)*sx>=dpi*12.f/96 &&
+                    (iconBottom-iconTop+1)*sy>=dpi*4.f/96 && (iconBottom-iconTop+1)*sy<=dpi*80.f/96){
+                    UINT coloredRows{};
+                    for(UINT y=iconTop;y<=iconBottom;++y){
+                        bool colored=false;for(UINT x=iconLeft;x<=iconRight;++x)colored=colored||(cells[size_t(y)*width+x]&8)!=0;
+                        coloredRows+=colored;
+                    }
+                    colorIcon=colorIcon || coloredRows>=(iconBottom-iconTop+1)*.5f;
+                }
+            }
+            // 넓은 노란 머리띠와 흰 본문을 가진 세로 알림 카드 구분
+            bool notification=false;
+            UINT headerTop=bottom,headerBottom=top;
+            if(chat && whiteRatio>.65f && pixelWidth>dpi*160.f/96 && pixelHeight>dpi*120.f/96){
+                UINT consecutive{};
+                for(UINT y=top;y<=top+bh/3;++y){
+                    UINT yellow{};for(UINT x=left;x<=right;++x)yellow+=(cells[size_t(y)*width+x]&1024)!=0;
+                    consecutive=yellow>bw*.8f?consecutive+1:0;
+                    if(yellow>bw*.8f){headerTop=std::min(headerTop,y);headerBottom=y;}
+                    if(consecutive>=2)notification=true;
+                }
+            }
+            if (!date && chat && pixelWidth > pixelHeight*1.6f && pixelHeight <= dpi*200.f/96 && whiteRatio>.72f && (colorIcon||linkCard||clippedFooter||clippedIcon)) kind=2;
+            if(!date && notification)kind=2;
             if (kind==2) {
                 const auto span=std::pair{left,right};
                 if (std::find(cardSpans.begin(),cardSpans.end(),span)==cardSpans.end()) cardSpans.push_back(span);
@@ -143,10 +249,19 @@ struct MediaMask {
             for (UINT y = top; y <= bottom; ++y) {
                 if (rowLeft[y] < width) std::fill(pixels.begin() + size_t(y) * width + rowLeft[y], pixels.begin() + size_t(y) * width + rowRight[y] + 1, kind);
             }
-            if(kind==2) ProtectThumbnail(left,top,right,bottom,sx,sy,dpi,clipped,content);
+            if(notification)for(UINT y=headerTop;y<=headerBottom;++y)
+                if(rowLeft[y]<width)std::fill(pixels.begin()+size_t(y)*width+rowLeft[y],pixels.begin()+size_t(y)*width+rowRight[y]+1,uint8_t{7});
+            if(kind==2 && !notification) ProtectThumbnail(left,top,right,bottom,sx,sy,dpi,clipped,content);
         }
         for (const auto& candidate : clippedCards) {
-            const bool card=std::any_of(cardSpans.begin(),cardSpans.end(),[&](const auto& span) {
+            UINT titleLeft=width,titleRight{},titleTop=height,titleBottom{};
+            for(UINT y=candidate[1];y<=candidate[3];++y)for(UINT x=candidate[0];x<candidate[0]+(candidate[2]-candidate[0]+1)*.65f;++x){
+                if(!(cells[size_t(y)*width+x]&(4|64)))continue;
+                titleLeft=std::min(titleLeft,x);titleRight=std::max(titleRight,x);titleTop=std::min(titleTop,y);titleBottom=std::max(titleBottom,y);
+            }
+            const bool smallHeader=(candidate[3]-candidate[1]+1)*sy<=dpi*32.f/96 && titleLeft<width &&
+                (titleRight-titleLeft+1)*sx>=dpi*24.f/96 && (titleBottom-titleTop+1)*sy>=dpi*8.f/96;
+            const bool card=(candidate[1]<=content.top*height+1.5f || smallHeader) && std::any_of(cardSpans.begin(),cardSpans.end(),[&](const auto& span) {
                 return std::abs(int(span.first)-int(candidate[0]))<=1 && std::abs(int(span.second)-int(candidate[2]))<=1;
             });
             const uint8_t kind=card?2:1;

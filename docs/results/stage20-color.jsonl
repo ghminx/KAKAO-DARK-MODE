@@ -1,0 +1,10 @@
+{"test":"white_background_matches_mobile","result":"PASS","actual_rgb":526344,"expected_rgb":526344}
+{"test":"black_text_matches_mobile","result":"PASS","actual_rgb":15921906,"expected_rgb":15921906}
+{"test":"light_card_matches_mobile","result":"PASS","actual_rgb":2631720,"expected_rgb":2631720}
+{"test":"yellow_preserved","result":"PASS","actual_rgb":16639232,"expected_rgb":16639232}
+{"test":"saturated_color_preserved","result":"PASS","actual_rgb":16711680,"expected_rgb":16711680}
+{"test":"detected_chat_background_matches_mobile","result":"PASS","actual_rgb":526344,"expected_rgb":526344}
+{"test":"input_background_matches_mobile","result":"PASS","actual_rgb":1842204,"expected_rgb":1842204}
+{"test":"transparent_corner_stays_transparent","result":"PASS","actual_rgb":0,"expected_rgb":0}
+{"test":"black_photo_pixel_stays_black","result":"PASS","actual_rgb":0,"expected_rgb":0}
+{"test":"green_icon_preserved","result":"PASS","actual_rgb":65280,"expected_rgb":65280}

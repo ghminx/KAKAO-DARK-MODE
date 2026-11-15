@@ -328,10 +328,14 @@ struct AutomaticApp {
         const auto visibility = GetRgnBox(region, &visible); DeleteObject(region);
         if (visibility == NULLREGION) { target.Release(); return; }
         const bool monitorChanged = target.graphics && target.graphics->monitor != MonitorFromWindow(target.source, MONITOR_DEFAULTTONEAREST);
+        std::vector<std::pair<UINT,UINT>> movedCardSpans;
         if (monitorChanged) {
+            // 같은 대화창의 기존 카드 열 이력을 복사 없이 새 배율의 분류기로 이전
+            movedCardSpans=std::move(target.graphics->media.cardSpans);
             if (target.graphics) report << "{\"event\":\"geometry_recreate\",\"source\":" << reinterpret_cast<UINT_PTR>(target.source)
                 << ",\"old_width\":" << target.graphics->width << ",\"old_height\":" << target.graphics->height
-                << ",\"width\":" << bounds.right-bounds.left << ",\"height\":" << bounds.bottom-bounds.top << "}\n";
+                << ",\"width\":" << bounds.right-bounds.left << ",\"height\":" << bounds.bottom-bounds.top
+                << ",\"known_card_columns\":" << movedCardSpans.size() << "}\n";
             target.Release(); target.failed = false;
         }
         target.bounds = bounds;
@@ -379,6 +383,7 @@ struct AutomaticApp {
                 return;
             }
         }
+        if(!movedCardSpans.empty())target.graphics->media.cardSpans=std::move(movedCardSpans);
         if (!target.ready) return;
         PrepareMovingSurface(target);
         PositionSurface(target, bounds);
@@ -592,7 +597,9 @@ struct AutomaticApp {
                 app->AlignPositions(true, reinterpret_cast<HWND>(lparam)); app->nextPolicy = 0;
                 if (wparam == 1) app->Tick();
                 return 0;
-            case WM_DISPLAYCHANGE: app->ReleaseAll(); for (auto& target : app->targets) target->failed = false; app->nextPolicy = 0; app->UpdateTray(); return 0;
+            case WM_DISPLAYCHANGE:
+                app->ReleaseAll();
+                for (auto& target : app->targets) target->failed = false; app->nextPolicy = 0; app->UpdateTray(); return 0;
             case WM_WTSSESSION_CHANGE:
                 if (wparam == WTS_SESSION_LOCK || wparam == WTS_CONSOLE_DISCONNECT || wparam == WTS_REMOTE_DISCONNECT) { app->locked = true; app->ReleaseAll(); }
                 else if (wparam == WTS_SESSION_UNLOCK || wparam == WTS_CONSOLE_CONNECT || wparam == WTS_REMOTE_CONNECT) { app->locked = false; app->nextScan = app->nextPolicy = 0; }

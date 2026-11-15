@@ -1,0 +1,64 @@
+{
+  "process": "KakaoTalk.exe",
+  "synthetic_windows_selected": 0,
+  "scales": [
+    {
+      "scale_percent": 175,
+      "frames": 9,
+      "source_dpi": 168,
+      "overlay_dpi": 168,
+      "width": 760,
+      "height": 1521,
+      "all_sizes_matched": true
+    },
+    {
+      "scale_percent": 200,
+      "frames": 17,
+      "source_dpi": 168,
+      "overlay_dpi": 192,
+      "width": 869,
+      "height": 1738,
+      "all_sizes_matched": true
+    }
+  ],
+  "card_samples": [
+    {
+      "case": "top_clipped_footer",
+      "output_rgb": [
+        40,
+        40,
+        40
+      ],
+      "passed": true
+    },
+    {
+      "case": "full_card",
+      "output_rgb": [
+        40,
+        40,
+        40
+      ],
+      "passed": true
+    },
+    {
+      "case": "bottom_clipped_header_after_scale_change",
+      "output_rgb": [
+        40,
+        40,
+        40
+      ],
+      "passed": true
+    },
+    {
+      "case": "last_visible_card_row",
+      "output_rgb": [
+        40,
+        40,
+        40
+      ],
+      "passed": true
+    }
+  ],
+  "photo_interior_pixels": 47500,
+  "photo_interior_unchanged": 47500
+}

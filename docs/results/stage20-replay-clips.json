@@ -1,0 +1,50 @@
+[
+  {
+    "shift_px": -300,
+    "card_background_samples": 1750,
+    "before_mismatches": 13,
+    "after_mismatches": 0
+  },
+  {
+    "shift_px": -200,
+    "card_background_samples": 2075,
+    "before_mismatches": 13,
+    "after_mismatches": 0
+  },
+  {
+    "shift_px": 350,
+    "card_background_samples": 2140,
+    "before_mismatches": 0,
+    "after_mismatches": 0
+  },
+  {
+    "shift_px": 500,
+    "card_background_samples": 1665,
+    "before_mismatches": 0,
+    "after_mismatches": 0
+  },
+  {
+    "shift_px": 650,
+    "card_background_samples": 1288,
+    "before_mismatches": 0,
+    "after_mismatches": 0
+  },
+  {
+    "shift_px": 700,
+    "card_background_samples": 1132,
+    "before_mismatches": 0,
+    "after_mismatches": 0
+  },
+  {
+    "shift_px": 850,
+    "card_background_samples": 729,
+    "before_mismatches": 0,
+    "after_mismatches": 0
+  },
+  {
+    "shift_px": 1000,
+    "card_background_samples": 299,
+    "before_mismatches": 299,
+    "after_mismatches": 0
+  }
+]

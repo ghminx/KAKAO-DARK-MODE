@@ -1,0 +1,19 @@
+{
+  "heading": {
+    "chromatic_pixels_in_text_roi": 186
+  },
+  "selected_chip": {
+    "chromatic_pixels_in_text_roi": 317
+  },
+  "list_text": {
+    "chromatic_pixels_in_text_roi": 33
+  },
+  "photo_interior": {
+    "pixels": 250000,
+    "unchanged_pixels": 250000
+  },
+  "notification_card": {
+    "pixels": 259350,
+    "near_white_pixels": 218026
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "alive": true,
+  "ram_mib": 62.31,
+  "captures": 4,
+  "render_errors": 0,
+  "dark": true,
+  "startup": true,
+  "extra_frame_buffers": 0,
+  "extra_application_threads": 0
+}

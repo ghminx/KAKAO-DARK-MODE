@@ -19,7 +19,7 @@ struct Graphics {
 #include "frame_dump.h"
 
 int wmain(int argc, wchar_t** argv) {
-    if (argc != 7 && argc != 9) return 2;
+    if (argc != 7 && argc != 9 && argc != 11) return 2;
     try {
         Graphics graphics;
         std::ifstream input(argv[1], std::ios::binary);
@@ -42,7 +42,12 @@ int wmain(int argc, wchar_t** argv) {
         check_hresult(device->CreateShaderResourceView(source.get(), nullptr, graphics.inputView.put()));
         MediaMask media; media.Initialize(device, desc.Width, desc.Height, nullptr);
         ShaderSettings settings; settings.mode = 3; settings.exclude = top > 0 ? NormalizedRect{0, top, 1, 1} : NormalizedRect{};
-        if (argc == 9) settings.apply = {0, std::stof(argv[7]), 1, std::stof(argv[8])};
+        if (argc >= 9) settings.apply = {0, std::stof(argv[7]), 1, std::stof(argv[8])};
+        if(argc==11){
+            const UINT left=std::stoul(argv[9]),right=std::stoul(argv[10]);
+            if(left>right || right>=media.width)return 2;
+            media.cardSpans.emplace_back(left,right);
+        }
         settings.backgroundR = ((bg >> 16) & 255) / 255.f; settings.backgroundG = ((bg >> 8) & 255) / 255.f; settings.backgroundB = (bg & 255) / 255.f;
         settings.backgroundKnown = std::stof(argv[6]);
         const float background[]{settings.backgroundR, settings.backgroundG, settings.backgroundB, settings.backgroundKnown};
