@@ -391,7 +391,6 @@ Options ParseOptions() {
     if (options.multiProbe && options.liveCheck) throw std::invalid_argument("Select one automatic test mode");
     if (options.autoProbe && (options.pid || options.settingsPath.empty() || options.benchmark || options.overlayProbe))
         throw std::invalid_argument("--auto-probe requires isolated --settings and no capture PID");
-    if (options.settingsPath.empty() && !options.fixtureMode) options.settingsPath = DefaultSettingsPath();
     if (options.cycles < 0 || options.cycles > 1000 || (options.cycles && !options.benchmark))
         throw std::invalid_argument("--cycles 1..1000 requires --benchmark");
     return options;

@@ -395,7 +395,7 @@ WindowShade/
 
 ## 11. 로컬 설정 및 자동 실행
 
-일반 실행의 설정은 `%LOCALAPPDATA%\WindowShade\automatic.txt`임. 형식은 다음과 같음.
+일반 실행의 설정은 EXE 옆의 `automatic.txt`임. 형식은 다음과 같음.
 
 ```text
 KakaoDark 1
@@ -407,7 +407,7 @@ startup 1
 
 현재 사용자 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`의 `KakaoDark` 값에 실행 파일의 절대 경로와 `--background`를 등록함. 서비스·예약 작업·관리자 권한을 요구하지 않음. 시작 체크 해제는 이 값만 삭제함. Windows 로그인 시 실행 순서·지연은 OS 정책을 따름. 실제 재부팅 시험과 등록/실행 검증은 구분함.
 
-정상 실행의 진단 파일도 같은 AppData 폴더의 `diagnostics.jsonl`에 저장하여 시작 작업 폴더에 의존하지 않음. 제목·대화·화면 이미지가 아닌 자원 수치·상태만 기록함. 시험 모드는 별도 설정/보고서 경로를 필수로 사용하며 실제 시작 프로그램 등록을 변경하지 않음.
+정상 실행의 진단 파일도 EXE 옆의 `diagnostics.jsonl`에 저장하여 시작 작업 폴더에 의존하지 않음. 제목·대화·화면 이미지가 아닌 자원 수치·상태만 기록함. 시험 모드는 별도 설정/보고서 경로를 필수로 사용하며 실제 시작 프로그램 등록을 변경하지 않음.
 
 과거 `settings.txt` 프로필은 legacy 합성 시험 전용이며 현재 일반 실행은 읽지 않음.
 

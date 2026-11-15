@@ -95,7 +95,7 @@ struct AutomaticApp {
     bool Test() const { return options.multiProbe || options.liveCheck; }
     explicit AutomaticApp(Options value) : options(std::move(value)) {
         if (!Test()) {
-            options.settingsPath = DefaultSettingsPath().parent_path() / L"automatic.txt";
+            options.settingsPath = std::filesystem::path(AutomaticExecutable()).parent_path() / L"automatic.txt";
             options.report = options.settingsPath.parent_path() / L"diagnostics.jsonl";
         }
         try { preferences = ReadAutomaticPreferences(options.settingsPath); }
