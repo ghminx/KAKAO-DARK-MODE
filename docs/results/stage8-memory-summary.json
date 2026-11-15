@@ -1,0 +1,23 @@
+[
+  {
+    "condition": "two_windows",
+    "samples": 6,
+    "ram_mean_MiB": 57.23,
+    "ram_max_MiB": 57.45,
+    "gpu_local_mean_MiB": 20.03
+  },
+  {
+    "condition": "cycles_dark",
+    "samples": 116,
+    "ram_mean_MiB": 63.71,
+    "ram_max_MiB": 68.23,
+    "gpu_local_mean_MiB": 17.24
+  },
+  {
+    "condition": "cycles_basic",
+    "samples": 111,
+    "ram_mean_MiB": 42.77,
+    "ram_max_MiB": 50.41,
+    "gpu_local_mean_MiB": null
+  }
+]

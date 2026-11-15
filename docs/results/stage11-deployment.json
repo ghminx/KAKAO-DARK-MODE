@@ -1,0 +1,13 @@
+{
+  "pid": 38664,
+  "sha256": "A0031F59116C9792529D543D6A9CE353130C258C006FBD34D726F2513413316D",
+  "build_sha256": "A0031F59116C9792529D543D6A9CE353130C258C006FBD34D726F2513413316D",
+  "bytes": 283648,
+  "running": true,
+  "settings": [
+    "KakaoDark 1",
+    "dark 1",
+    "startup 1"
+  ],
+  "startup_command": "\"C:\\WIP\\kakao_dark\\dist\\KakaoDark\\KakaoDark.exe\" --background"
+}

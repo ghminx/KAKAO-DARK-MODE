@@ -1,0 +1,9 @@
+{
+  "bytes": 290304,
+  "build_sha256": "C18181B5D7292DFCAC5A87DCB866584A789A14DBBA73DB93DA1B59CCC2DB7EA1",
+  "deployed_sha256": "C18181B5D7292DFCAC5A87DCB866584A789A14DBBA73DB93DA1B59CCC2DB7EA1",
+  "startup_registered": true,
+  "dark": true,
+  "extra_frame_buffers": 0,
+  "extra_resident_threads": 0
+}

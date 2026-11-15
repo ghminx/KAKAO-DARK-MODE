@@ -1,0 +1,9 @@
+{
+  "duration_ms": 7998,
+  "samples": 477,
+  "hidden_samples": 0,
+  "moving_samples": 0,
+  "source_positions": 1,
+  "source_sizes": 1,
+  "scope": "native metadata; excludes physical display timing and visual correctness"
+}

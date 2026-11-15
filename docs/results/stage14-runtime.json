@@ -1,0 +1,21 @@
+{
+  "process_observation": {
+    "alive": true,
+    "samples": 9,
+    "average_ram_mib": 64.44,
+    "maximum_ram_mib": 64.46,
+    "average_private_mib": 65.43,
+    "cpu_one_core_percent": 1.325
+  },
+  "stable_engine_samples": 13,
+  "stable_capture_count": 5,
+  "stable_gpu_local_average_mib": 31.42,
+  "last_elapsed_ms": 300750,
+  "last_capture_count": 5,
+  "render_errors": 0,
+  "application_error_events_since_start": 0,
+  "capture_buffers_per_window": 1,
+  "output_buffers_per_window": 2,
+  "extra_resident_threads": 0,
+  "extra_frame_buffers": 0
+}

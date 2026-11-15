@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+  <title>KAKAO DARK 달빛 말풍선 메인 심볼</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="달빛_말풍선" data-name="달빛 말풍선" d="M17.499 7.215 C10.575 9.9 6 16.5 6 24 C6 27.75 7.17 31.245 9.15 34.17 L6.3 43.65 L15.78 40.02 C25.035 44.775 37.08 39.99 40.785 30.501 C33.075 35.61 22.77 33.825 17.7 26.13 C13.8 20.22 13.71 13.05 17.499 7.215 Z" fill="#fde500"/>
+    <path id="별빛" d="M36.75 4.5 L38.475 9.525 L43.5 11.25 L38.475 12.975 L36.75 18 L35.025 12.975 L30 11.25 L35.025 9.525 Z" fill="#f2f2f2"/>
+  </g>
+</svg>

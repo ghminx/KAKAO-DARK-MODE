@@ -1,0 +1,7 @@
+#include "resource.h"
+IDI_KAKAO_APP ICON "app.ico"
+IDI_KAKAO_HEADER ICON "header.ico"
+IDI_KAKAO_TRAY_DARK_ON ICON "tray-dark-on.ico"
+IDI_KAKAO_TRAY_DARK_OFF ICON "tray-dark-off.ico"
+IDI_KAKAO_TRAY_LIGHT_ON ICON "tray-light-on.ico"
+IDI_KAKAO_TRAY_LIGHT_OFF ICON "tray-light-off.ico"

@@ -1,0 +1,4 @@
+{"test":"capture_close_failure_does_not_terminate","result":"PASS"}
+{"test":"following_capture_is_closed_after_failure","result":"PASS"}
+{"test":"capture_close_hresult_is_recorded","result":"PASS"}
+{"test":"failed_and_following_capture_references_are_released","result":"PASS"}

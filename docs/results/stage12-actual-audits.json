@@ -1,0 +1,50 @@
+{
+  "fast_drag_before": {
+    "samples": 509,
+    "capture_failures": 0,
+    "blue_samples": 5,
+    "stable_blue_samples": 0,
+    "distinct_sizes": 1
+  },
+  "fast_drag_priority_intermediate": {
+    "samples": 474,
+    "capture_failures": 0,
+    "blue_samples": 0,
+    "stable_blue_samples": 0,
+    "distinct_sizes": 1
+  },
+  "fast_drag_final": {
+    "samples": 506,
+    "capture_failures": 0,
+    "blue_samples": 3,
+    "stable_blue_samples": 0,
+    "distinct_sizes": 1
+  },
+  "resize_final": {
+    "samples": 843,
+    "capture_failures": 0,
+    "blue_samples": 0,
+    "stable_blue_samples": 0,
+    "distinct_sizes": 85
+  },
+  "resize_second": {
+    "samples": 480,
+    "capture_failures": 0,
+    "blue_samples": 0,
+    "stable_blue_samples": 0,
+    "distinct_sizes": 81
+  },
+  "foreground_switch": {
+    "samples": 320,
+    "hidden": 0,
+    "reversed": 0,
+    "top_region_missing": 2,
+    "verified_focus_actions": 6,
+    "verified_distinct_main_chat_windows": 4
+  },
+  "third_chat_resize": {
+    "result": "NOT_RUN",
+    "reason": "physical_drag_did_not_change_target_geometry",
+    "not_counted_as_pass": true
+  }
+}

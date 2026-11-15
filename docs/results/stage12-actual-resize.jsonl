@@ -1,0 +1,6 @@
+{"test":"actual_interactive_resize_returns_to_unscaled_frame","step":1,"result":"PASS","width":1109.0,"height":1489.0,"expected_width":1109.0,"expected_height":1490.0}
+{"test":"actual_interactive_resize_returns_to_unscaled_frame","step":2,"result":"PASS","width":989.0,"height":1390.0,"expected_width":989.0,"expected_height":1390.0}
+{"test":"actual_interactive_resize_returns_to_unscaled_frame","step":3,"result":"PASS","width":1109.0,"height":1489.0,"expected_width":1109.0,"expected_height":1490.0}
+{"test":"actual_interactive_resize_returns_to_unscaled_frame","step":4,"result":"PASS","width":989.0,"height":1390.0,"expected_width":989.0,"expected_height":1390.0}
+{"test":"actual_interactive_resize_returns_to_unscaled_frame","step":5,"result":"PASS","width":1109.0,"height":1489.0,"expected_width":1109.0,"expected_height":1490.0}
+{"test":"actual_interactive_resize_returns_to_unscaled_frame","step":6,"result":"PASS","width":989.0,"height":1390.0,"expected_width":989.0,"expected_height":1390.0}

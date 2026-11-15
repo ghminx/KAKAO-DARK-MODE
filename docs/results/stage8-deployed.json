@@ -1,0 +1,23 @@
+{
+  "event": "automatic_sample",
+  "elapsed_ms": 70015,
+  "dark": 1,
+  "targets": 3,
+  "captures": 3,
+  "overlays": 3,
+  "devices": 1,
+  "frames": 6,
+  "errors": 0,
+  "photo_regions": 7,
+  "file_card_regions": 3,
+  "native_date_indicators": 0,
+  "borderless_access": 4,
+  "borderless_access_hresult": 0,
+  "borderless_sessions": 3,
+  "border_errors": 0,
+  "working_set_bytes": 63307776,
+  "private_commit_bytes": 64278528,
+  "handles": 728,
+  "surface_payload_bytes_estimate": 24827808,
+  "gpu_local_bytes": 31137792
+}

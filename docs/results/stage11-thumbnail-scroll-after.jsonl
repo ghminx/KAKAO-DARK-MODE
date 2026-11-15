@@ -1,0 +1,10 @@
+{"shift": -350, "result": "PASS", "changed_pixels": 0, "pixels": 6664}
+{"shift": -300, "result": "PASS", "changed_pixels": 0, "pixels": 9604}
+{"shift": -250, "result": "PASS", "changed_pixels": 0, "pixels": 9604}
+{"shift": -12, "result": "PASS", "changed_pixels": 0, "pixels": 9604}
+{"shift": -6, "result": "PASS", "changed_pixels": 0, "pixels": 9604}
+{"shift": 0, "result": "PASS", "changed_pixels": 0, "pixels": 9604}
+{"shift": 6, "result": "PASS", "changed_pixels": 0, "pixels": 9604}
+{"shift": 12, "result": "PASS", "changed_pixels": 0, "pixels": 9604}
+{"shift": 350, "result": "PASS", "changed_pixels": 0, "pixels": 9604}
+{"shift": 400, "result": "PASS", "changed_pixels": 0, "pixels": 9604}

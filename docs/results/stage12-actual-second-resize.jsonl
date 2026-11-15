@@ -1,0 +1,2 @@
+{"test":"actual_interactive_resize_returns_to_unscaled_frame","step":1,"result":"PASS","width":987.0,"height":1562.0,"expected_width":989.0,"expected_height":1563.0}
+{"test":"actual_interactive_resize_returns_to_unscaled_frame","step":2,"result":"PASS","width":869.0,"height":1463.0,"expected_width":869.0,"expected_height":1463.0}

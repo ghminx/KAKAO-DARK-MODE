@@ -1,0 +1,17 @@
+[
+  {
+    "check": "multi",
+    "pass": 58,
+    "fail": 0
+  },
+  {
+    "check": "motion",
+    "pass": 42,
+    "fail": 0
+  },
+  {
+    "check": "lifecycle",
+    "pass": 2,
+    "fail": 0
+  }
+]

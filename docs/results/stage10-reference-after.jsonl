@@ -1,0 +1,8 @@
+{"test": "actual_blue_background_glyph_color_fringe", "result": "PASS", "colored_pixels": 0, "total": 2147}
+{"test": "actual_photo_outer_padding_is_dark", "result": "PASS", "rgb": [8, 8, 8]}
+{"test": "actual_photo_interior_preserved", "result": "PASS", "changed_pixels": 0}
+{"test": "actual_white_photo_interior_preserved", "result": "PASS", "changed_pixels": 0}
+{"test": "actual_header_profile_interior_preserved", "result": "PASS", "changed_pixels": 0}
+{"test": "actual_selected_label_has_no_original_white_rectangle", "result": "PASS", "light_background_pixels": 0}
+{"test": "actual_avatar_outer_padding_is_dark", "result": "PASS", "rgb": [8, 8, 8]}
+{"test": "actual_gray_list_text_color_fringe", "result": "PASS", "colored_pixels": 0, "total": 1134}

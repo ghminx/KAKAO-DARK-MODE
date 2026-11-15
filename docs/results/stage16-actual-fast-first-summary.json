@@ -1,0 +1,38 @@
+[
+  {
+    "window": "chat_a",
+    "samples": 691,
+    "stable_mismatch_samples": 0,
+    "attached_samples": 347,
+    "hidden_samples": 0,
+    "requested_distance_px": 500,
+    "requested_duration_ms": 120,
+    "round_trips": 1,
+    "includes_release_tail_ms": 100,
+    "mismatch_tolerance_px": 2
+  },
+  {
+    "window": "chat_b",
+    "samples": 687,
+    "stable_mismatch_samples": 0,
+    "attached_samples": 351,
+    "hidden_samples": 0,
+    "requested_distance_px": 500,
+    "requested_duration_ms": 120,
+    "round_trips": 1,
+    "includes_release_tail_ms": 100,
+    "mismatch_tolerance_px": 2
+  },
+  {
+    "window": "main",
+    "samples": 679,
+    "stable_mismatch_samples": 0,
+    "attached_samples": 364,
+    "hidden_samples": 0,
+    "requested_distance_px": 500,
+    "requested_duration_ms": 120,
+    "round_trips": 1,
+    "includes_release_tail_ms": 100,
+    "mismatch_tolerance_px": 2
+  }
+]

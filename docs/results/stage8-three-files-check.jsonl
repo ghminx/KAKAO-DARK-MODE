@@ -1,0 +1,3 @@
+{"test": "actual_three_file_surfaces_400", "result": "PASS", "before": [255, 255, 255], "after": [40, 40, 40]}
+{"test": "actual_three_file_surfaces_650", "result": "PASS", "before": [40, 40, 40], "after": [40, 40, 40]}
+{"test": "actual_three_file_surfaces_890", "result": "PASS", "before": [255, 255, 255], "after": [40, 40, 40]}

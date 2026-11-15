@@ -1,0 +1,13 @@
+{"test":"synthetic_cross_process_source_ready","result":"PASS"}
+{"test":"child_class_ready","result":"PASS"}
+{"test":"dark_frame_ready_before_child","result":"PASS"}
+{"test":"source_background_capture_starts_white","result":"PASS"}
+{"test":"capture_closed_before_attaching_child","result":"PASS"}
+{"test":"child_created_with_parent_dpi_without_reparenting","result":"PASS"}
+{"test":"child_displays_existing_dark_swap_chain","result":"PASS"}
+{"probe":"native_child_alignment","moves":80,"mismatches":0}
+{"test":"frozen_child_follows_parent_without_external_repositioning","result":"PASS"}
+{"test":"same_output_buffers_reused_for_child","result":"PASS"}
+{"test":"parent_and_utility_dpi_contexts_preserved","result":"PASS"}
+{"probe":"capture_restart_after_child","fresh_frames":56,"feedback_pixels":0}
+{"test":"capture_restart_reads_original_without_child_feedback","result":"PASS"}

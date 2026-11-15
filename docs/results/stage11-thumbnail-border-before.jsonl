@@ -1,0 +1,1 @@
+{"test": "actual_thumbnail_outer_padding_matches_card", "result": "FAIL", "samples": [[255, 255, 255], [255, 255, 255], [255, 255, 255]]}

@@ -52,6 +52,7 @@ struct Graphics;
 void DumpFrame(Graphics& graphics, const std::filesystem::path& directory, UINT_PTR identity);
 
 struct Graphics {
+    std::ostream* closeReport{};
     bool borderAttempted{}, borderSuppressed{};
     HRESULT borderError{};
     void ConfigureBorder() {
@@ -81,10 +82,12 @@ struct Graphics {
     Direct3D11CaptureFramePool pool{nullptr};
     GraphicsCaptureSession session{nullptr};
     int width{}, height{};
+    int displayWidth{}, displayHeight{}, requestedWidth{}, requestedHeight{};
     HMONITOR monitor{};
     bool hasInput{};
     bool sizeChanged{};
     bool directFrames{};
+    bool capturePaused{};
     bool backgroundMeasured{};
     std::array<float, 4> background{};
     MediaMask media;
@@ -119,8 +122,8 @@ struct Graphics {
 
     ~Graphics() {
         // 프레임 소유권 반환 후 캡처를 닫고 COM 자원을 역순 해제
-        if (session) session.Close();
-        if (pool) pool.Close();
+        CloseCapture(session, closeReport, "session");
+        CloseCapture(pool, closeReport, "pool");
         if (context) { context->ClearState(); context->Flush(); }
     }
 
@@ -142,7 +145,41 @@ struct Graphics {
         check_hresult(device->CreateRenderTargetView(back.get(), nullptr, outputView.put()));
     }
 
+    void StretchOutput(int newWidth, int newHeight) {
+        if (displayWidth == newWidth && displayHeight == newHeight) return;
+        const D2D_MATRIX_3X2_F matrix{float(newWidth)/width,0,0,float(newHeight)/height,0,0};
+        check_hresult(visual->SetTransform(matrix));
+        check_hresult(composition->Commit());
+        displayWidth = newWidth; displayHeight = newHeight;
+    }
+
+    void RequestSize(int newWidth, int newHeight, UINT dpi) {
+        if (requestedWidth == newWidth && requestedHeight == newHeight) return;
+        if (!requestedWidth && width == newWidth && height == newHeight) return;
+        // 마지막 다크 출력은 유지하고 입력 프레임 풀만 최종 크기로 갱신
+        pool.Recreate(runtimeDevice, DirectXPixelFormat::B8G8R8A8UIntNormalized, CaptureBuffers, {newWidth,newHeight});
+        requestedWidth = newWidth; requestedHeight = newHeight; sourceDpi = dpi;
+    }
+
+    void PauseCapture() {
+        if (capturePaused) return;
+        CloseCapture(session,closeReport,"moving_session");session=nullptr;
+        CloseCapture(pool,closeReport,"moving_pool");pool=nullptr;
+        capturePaused=true;
+    }
+    void ResumeCapture(UINT dpi) {
+        if (!capturePaused) return;
+        const auto size=item.Size();
+        pool=Direct3D11CaptureFramePool::CreateFreeThreaded(runtimeDevice,DirectXPixelFormat::B8G8R8A8UIntNormalized,CaptureBuffers,size);
+        session=pool.CreateCaptureSession(item);
+        borderAttempted=borderSuppressed=false;borderError=S_OK;ConfigureBorder();
+        session.IsCursorCaptureEnabled(false);session.StartCapture();
+        requestedWidth=size.Width;requestedHeight=size.Height;sourceDpi=dpi;
+        capturePaused=false;
+    }
+
     void Initialize(HWND source, HWND surface, std::ofstream& report, const Graphics* shared = nullptr) {
+        closeReport = &report;
         if (!GraphicsCaptureSession::IsSupported()) throw std::runtime_error("WGC unsupported");
         D3D_FEATURE_LEVEL feature{};
         if (shared) { device = shared->device; context = shared->context; feature = device->GetFeatureLevel(); }
@@ -208,6 +245,7 @@ struct Graphics {
         check_hresult(device->CreateBuffer(&bufferDesc, nullptr, settings.put()));
         }
         Resize(size.Width, size.Height);
+        displayWidth = width; displayHeight = height;
         sourceDpi = GetDpiForWindow(source);
         if (directFrames) media.Initialize(device.get(), static_cast<UINT>(width), static_cast<UINT>(height), shared ? &shared->media : nullptr);
         if (shared) runtimeDevice = shared->runtimeDevice;
@@ -224,21 +262,43 @@ struct Graphics {
     }
 
     bool Render(ShaderSettings params, bool force) {
+        if(capturePaused) return false;
         ConfigureBorder();
         auto frame = pool.TryGetNextFrame();
         if (!frame && (!force || !hasInput)) return false;
+        bool resetTransform = false;
         if (frame) {
             const auto size = frame.ContentSize();
             if (size.Width <= 0 || size.Height <= 0) { frame.Close(); return false; }
-            if (width != size.Width || height != size.Height) {
+            if (directFrames && requestedWidth && (size.Width != requestedWidth || size.Height != requestedHeight)) {
+                frame.Close(); return false;
+            }
+            if (directFrames && !requestedWidth && (width != size.Width || height != size.Height)) {
+                frame.Close(); RequestSize(size.Width,size.Height,sourceDpi); return false;
+            }
+            if (!directFrames && (width != size.Width || height != size.Height)) {
                 frame.Close(); sizeChanged = true; return false;
             }
             auto access = frame.Surface().as<::Windows::Graphics::DirectX::Direct3D11::IDirect3DDxgiInterfaceAccess>();
             com_ptr<ID3D11Texture2D> texture;
             check_hresult(access->GetInterface(__uuidof(ID3D11Texture2D), texture.put_void()));
             D3D11_TEXTURE2D_DESC desc{}; texture->GetDesc(&desc);
-            if (desc.Width < static_cast<UINT>(width) || desc.Height < static_cast<UINT>(height)) {
+            if (desc.Width < static_cast<UINT>(size.Width) || desc.Height < static_cast<UINT>(size.Height)) {
                 frame.Close(); return false;
+            }
+            if (directFrames && requestedWidth) {
+                if (width != size.Width || height != size.Height) {
+                    context->ClearState(); inputView = nullptr; outputView = nullptr;
+                    check_hresult(swap->ResizeBuffers(0,size.Width,size.Height,DXGI_FORMAT_UNKNOWN,0));
+                    Resize(size.Width,size.Height);
+                    if (media.width != std::min(192u,UINT(width)) || media.height != std::min(192u,UINT(height))) {
+                        MediaMask shared; shared.compute = media.compute; shared.constants = media.constants;
+                        media = {}; media.Initialize(device.get(),width,height,&shared);
+                    }
+                    backgroundMeasured = false;
+                }
+                media.cardSpans.clear(); requestedWidth = requestedHeight = 0;
+                resetTransform = true;
             }
             // 프레임을 쌓지 않고 반환 전에 자체 GPU 텍스처에 유효 영역만 복사
             D3D11_BOX box{0, 0, 0, static_cast<UINT>(width), static_cast<UINT>(height), 1};
@@ -246,7 +306,7 @@ struct Graphics {
                 if (!backgroundMeasured && width >= 8 && height >= 8) DetectBackground(texture.get());
                 inputView = nullptr;
                 check_hresult(device->CreateShaderResourceView(texture.get(), nullptr, inputView.put()));
-                if (background[3] >= 0) media.Update(context.get(), inputView.get(), width, height, sourceDpi, background.data(), params.exclude);
+                if (background[3] >= 0) media.Update(context.get(), inputView.get(), width, height, sourceDpi, background.data(), params.exclude,params.apply);
             } else context->CopySubresourceRegion(input.get(), 0, 0, 0, 0, texture.get(), 0, &box);
             texture = nullptr; access = nullptr;
             if (!directFrames) frame.Close();
@@ -274,6 +334,11 @@ struct Graphics {
             diagnosticDirectory.clear();
         }
         check_hresult(swap->Present(directFrames ? 0 : 1, 0));
+        if (resetTransform) {
+            const D2D_MATRIX_3X2_F identity{1,0,0,1,0,0};
+            check_hresult(visual->SetTransform(identity)); check_hresult(composition->Commit());
+            displayWidth = width; displayHeight = height;
+        }
         if (directFrames) { inputView = nullptr; frame.Close(); }
         return true;
     }
@@ -750,7 +815,7 @@ struct Engine {
     }
 
     void Create(HINSTANCE instance) {
-        WNDCLASSW wc{}; wc.hInstance = instance; wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+        WNDCLASSW wc{}; wc.hInstance = instance; wc.hCursor = LoadCursorW(nullptr, IDC_ARROW); wc.hIcon = LoadIconW(instance, MAKEINTRESOURCEW(IDI_KAKAO_APP));
         wc.hbrBackground = dashboard.background;
         wc.lpfnWndProc = ControlProc; wc.lpszClassName = L"WindowShadeControl";
         if (!RegisterClassW(&wc)) winrt::throw_last_error();

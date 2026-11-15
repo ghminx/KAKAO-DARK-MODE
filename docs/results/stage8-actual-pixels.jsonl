@@ -1,0 +1,3 @@
+{"test": "actual_zip_surface", "result": "PASS", "before": [255, 255, 255], "after": [40, 40, 40]}
+{"test": "actual_editor_separator", "result": "PASS", "before": [255, 255, 255], "after": [8, 8, 8]}
+{"test": "actual_inline_date_surface", "result": "PASS", "before": [147, 152, 156], "after": [26, 26, 26]}

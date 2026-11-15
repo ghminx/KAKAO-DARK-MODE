@@ -1,0 +1,41 @@
+[
+  {
+    "window": "chat_a",
+    "samples": 678,
+    "stable_mismatch_samples": 0,
+    "maximum_delta_px": 0,
+    "mismatch_tolerance_px": 2,
+    "attached_samples": 354,
+    "hidden_samples": 0,
+    "requested_distance_px": 500,
+    "requested_duration_ms": 120,
+    "round_trips": 1,
+    "includes_release_tail_ms": 100
+  },
+  {
+    "window": "chat_b",
+    "samples": 691,
+    "stable_mismatch_samples": 0,
+    "maximum_delta_px": 0,
+    "mismatch_tolerance_px": 2,
+    "attached_samples": 351,
+    "hidden_samples": 0,
+    "requested_distance_px": 500,
+    "requested_duration_ms": 120,
+    "round_trips": 1,
+    "includes_release_tail_ms": 100
+  },
+  {
+    "window": "main",
+    "samples": 682,
+    "stable_mismatch_samples": 0,
+    "maximum_delta_px": 0,
+    "mismatch_tolerance_px": 2,
+    "attached_samples": 367,
+    "hidden_samples": 0,
+    "requested_distance_px": 500,
+    "requested_duration_ms": 120,
+    "round_trips": 1,
+    "includes_release_tail_ms": 100
+  }
+]

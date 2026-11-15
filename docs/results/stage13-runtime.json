@@ -1,0 +1,22 @@
+{
+  "condition": "normal_product_after_layout_restoration_before_ui_automation",
+  "samples": 10,
+  "elapsed_first_ms": 90031,
+  "elapsed_last_ms": 180047,
+  "surfaces": 6,
+  "devices": 1,
+  "errors": 0.0,
+  "ram_mean_MiB": 64.15,
+  "ram_max_MiB": 64.55,
+  "private_commit_mean_MiB": 64.67,
+  "gpu_local_mean_MiB": 68.45,
+  "capture_buffers_per_window": 1,
+  "output_buffers_per_window": 2,
+  "maximum_media_grid": [
+    192,
+    192
+  ],
+  "ui_animation_timer_ms": 16,
+  "ui_animation_duration_ms": 160,
+  "ui_animation_timer_runs_only_during_transition": true
+}

@@ -1,0 +1,13 @@
+{
+  "running": true,
+  "visible_surfaces": 3,
+  "startup_command": "\"C:\\WIP\\kakao_dark\\dist\\KakaoDark\\KakaoDark.exe\" --background",
+  "settings": [
+    "KakaoDark 1",
+    "dark 1",
+    "startup 1"
+  ],
+  "sha256": "2B382F4D28DB8057767857C07E2535EFB17EE6BC4497382F98D8118FFE59DF27",
+  "build_sha256": "2B382F4D28DB8057767857C07E2535EFB17EE6BC4497382F98D8118FFE59DF27",
+  "bytes": 280576
+}

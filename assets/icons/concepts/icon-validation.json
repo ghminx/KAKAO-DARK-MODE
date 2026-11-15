@@ -1,0 +1,554 @@
+[
+    {
+        "concept":  "a",
+        "role":  "app",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "app",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "app",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "app",
+        "requested_size":  48,
+        "actual_width":  48,
+        "actual_height":  48,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "app",
+        "requested_size":  64,
+        "actual_width":  64,
+        "actual_height":  64,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "app",
+        "requested_size":  128,
+        "actual_width":  128,
+        "actual_height":  128,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "app",
+        "requested_size":  256,
+        "actual_width":  256,
+        "actual_height":  256,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-dark-on",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-dark-on",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-dark-on",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-dark-on",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-dark-off",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-dark-off",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-dark-off",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-dark-off",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-light-on",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-light-on",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-light-on",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-light-on",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-light-off",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-light-off",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-light-off",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "a",
+        "role":  "tray-light-off",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "app",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "app",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "app",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "app",
+        "requested_size":  48,
+        "actual_width":  48,
+        "actual_height":  48,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "app",
+        "requested_size":  64,
+        "actual_width":  64,
+        "actual_height":  64,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "app",
+        "requested_size":  128,
+        "actual_width":  128,
+        "actual_height":  128,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "app",
+        "requested_size":  256,
+        "actual_width":  256,
+        "actual_height":  256,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-dark-on",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-dark-on",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-dark-on",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-dark-on",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-dark-off",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-dark-off",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-dark-off",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-dark-off",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-light-on",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-light-on",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-light-on",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-light-on",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-light-off",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-light-off",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-light-off",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "b",
+        "role":  "tray-light-off",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "app",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "app",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "app",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "app",
+        "requested_size":  48,
+        "actual_width":  48,
+        "actual_height":  48,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "app",
+        "requested_size":  64,
+        "actual_width":  64,
+        "actual_height":  64,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "app",
+        "requested_size":  128,
+        "actual_width":  128,
+        "actual_height":  128,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "app",
+        "requested_size":  256,
+        "actual_width":  256,
+        "actual_height":  256,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-dark-on",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-dark-on",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-dark-on",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-dark-on",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-dark-off",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-dark-off",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-dark-off",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-dark-off",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-light-on",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-light-on",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-light-on",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-light-on",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-light-off",
+        "requested_size":  16,
+        "actual_width":  16,
+        "actual_height":  16,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-light-off",
+        "requested_size":  20,
+        "actual_width":  20,
+        "actual_height":  20,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-light-off",
+        "requested_size":  24,
+        "actual_width":  24,
+        "actual_height":  24,
+        "result":  "PASS"
+    },
+    {
+        "concept":  "c",
+        "role":  "tray-light-off",
+        "requested_size":  32,
+        "actual_width":  32,
+        "actual_height":  32,
+        "result":  "PASS"
+    }
+]

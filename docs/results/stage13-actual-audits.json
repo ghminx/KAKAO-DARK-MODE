@@ -1,0 +1,60 @@
+{
+  "switch_before": {
+    "samples": 612,
+    "hidden": 0,
+    "reversed": 0,
+    "missing": 2,
+    "focus_verified": 12,
+    "geometry_changes": 0,
+    "result": "FAIL"
+  },
+  "switch_pixels_before": {
+    "samples": 594,
+    "windows": 4,
+    "light_samples": 2,
+    "stable_light_samples": 2,
+    "max_light": 384.0
+  },
+  "switch_after": {
+    "samples": 469,
+    "hidden": 0,
+    "reversed": 0,
+    "missing": 0,
+    "focus_verified": 12,
+    "geometry_changes": 0,
+    "result": "PASS"
+  },
+  "switch_pixels_after": {
+    "samples": 468,
+    "windows": 4,
+    "light_samples": 0,
+    "stable_light_samples": 0,
+    "max_light": 0.0
+  },
+  "switch_after_second": {
+    "samples": 639,
+    "hidden": 0,
+    "reversed": 0,
+    "missing": 0,
+    "focus_verified": 12,
+    "geometry_changes": 0,
+    "result": "PASS"
+  },
+  "switch_pixels_after_second": {
+    "samples": 632,
+    "windows": 4,
+    "light_samples": 0,
+    "stable_light_samples": 0,
+    "max_light": 0.0
+  },
+  "fast_drag": {
+    "actions": 6,
+    "samples": 503,
+    "capture_failures": 0,
+    "blue_samples": 4,
+    "stable_blue_samples": 0,
+    "resolved": false
+  },
+  "ui_accessibility_on_off_verified": true,
+  "layout_restored_windows": 6
+}

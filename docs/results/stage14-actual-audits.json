@@ -1,0 +1,26 @@
+[
+  {
+    "window": "chat_a",
+    "samples": 307,
+    "bright_samples_over_30_pixels": 1,
+    "stable_bright_samples_over_30_pixels": 0,
+    "coordinate_difference_samples": 4,
+    "observed_positions": 32
+  },
+  {
+    "window": "chat_b",
+    "samples": 305,
+    "bright_samples_over_30_pixels": 1,
+    "stable_bright_samples_over_30_pixels": 0,
+    "coordinate_difference_samples": 4,
+    "observed_positions": 34
+  },
+  {
+    "window": "main",
+    "samples": 308,
+    "bright_samples_over_30_pixels": 4,
+    "stable_bright_samples_over_30_pixels": 0,
+    "coordinate_difference_samples": 12,
+    "observed_positions": 36
+  }
+]

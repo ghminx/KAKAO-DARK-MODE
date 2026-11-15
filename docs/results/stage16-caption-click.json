@@ -1,0 +1,6 @@
+{
+  "process": "KakaoTalk.exe",
+  "caption_click_without_move_restores_capture": true,
+  "surface_visible": true,
+  "position_and_size_unchanged": true
+}

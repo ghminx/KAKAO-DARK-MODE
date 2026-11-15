@@ -14,6 +14,8 @@ bool animate{};
 bool automated{}, sizes{}, alternate{};
 bool probe{};
 HWND popup{};
+HWND scrollDate{}, syntheticScroll{};
+HWND attachmentViewer{};
 int imeStarts{}, imeUpdates{}, imeResults{}, imeEnds{}, candidates{};
 HKL previousLayout{};
 DWORD previousConversion{}, previousSentence{};
@@ -123,6 +125,26 @@ LRESULT ProbeCommand(HWND window, FixtureProbe command, LPARAM argument) {
     case FixtureProbe::CloseMenu: EndMenu(); return 1;
     case FixtureProbe::MoveStart: NotifyWinEvent(EVENT_SYSTEM_MOVESIZESTART, window, OBJID_WINDOW, CHILDID_SELF); return 1;
     case FixtureProbe::MoveEnd: NotifyWinEvent(EVENT_SYSTEM_MOVESIZEEND, window, OBJID_WINDOW, CHILDID_SELF); return 1;
+    case FixtureProbe::OpenScrollDate: {
+        if(!syntheticScroll) syntheticScroll=CreateWindowW(L"_EVA_CustomScrollCtrl",L"",WS_CHILD|WS_VISIBLE,600,260,20,220,window,nullptr,nullptr,nullptr);
+        RECT r{};GetWindowRect(syntheticScroll,&r);
+        scrollDate=CreateWindowExW(WS_EX_NOACTIVATE|WS_EX_TOOLWINDOW,L"EVA_Window",L"",WS_POPUP,r.right+2,r.top+20,120,40,window,nullptr,nullptr,nullptr);
+        SetWindowRgn(scrollDate,CreateRoundRectRgn(0,0,120,40,16,16),TRUE);
+        ShowWindow(scrollDate,SW_SHOWNOACTIVATE);return reinterpret_cast<LRESULT>(scrollDate);
+    }
+    case FixtureProbe::CloseScrollDate:
+        if(scrollDate){DestroyWindow(scrollDate);scrollDate=nullptr;}return 1;
+    case FixtureProbe::OpenAttachmentViewer:
+        attachmentViewer=CreateWindowExW(WS_EX_NOACTIVATE|WS_EX_TOOLWINDOW,L"EVA_Window_Dblclk",L"Synthetic image 2026-11-15",
+            WS_POPUP,1520,40,640,720,window,nullptr,nullptr,nullptr);
+        SetWindowPos(attachmentViewer,HWND_TOPMOST,1520,40,640,720,SWP_NOACTIVATE|SWP_SHOWWINDOW);
+        return reinterpret_cast<LRESULT>(attachmentViewer);
+    case FixtureProbe::RenameAttachmentViewer:
+        if(argument==2)CreateWindowW(L"EDIT",L"",WS_CHILD|WS_VISIBLE,20,20,100,40,attachmentViewer,reinterpret_cast<HMENU>(1006),nullptr,nullptr);
+        if(argument==3)DestroyWindow(GetDlgItem(attachmentViewer,1006));
+        return SetWindowTextW(attachmentViewer,argument==1 ? L"Synthetic ordinary popup" : L"Synthetic image 2026-11-15");
+    case FixtureProbe::CloseAttachmentViewer:
+        if(attachmentViewer){DestroyWindow(attachmentViewer);attachmentViewer=nullptr;}return 1;
     case FixtureProbe::RestoreInput: RestoreInput(); return 1;
     default: return 0;
     }
@@ -230,6 +252,11 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
     wc.hInstance = instance; wc.lpfnWndProc = WindowProc; wc.lpszClassName = alternate ? L"WindowShadeFixtureOther" : L"WindowShadeFixture";
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW); wc.hbrBackground = reinterpret_cast<HBRUSH>(COLOR_WINDOW + 1);
     if (!RegisterClassW(&wc)) return 1;
+    if(probe){WNDCLASSW helper{};helper.hInstance=instance;helper.lpfnWndProc=DefWindowProcW;helper.hbrBackground=static_cast<HBRUSH>(GetStockObject(BLACK_BRUSH));
+        helper.lpszClassName=L"_EVA_CustomScrollCtrl";if(!RegisterClassW(&helper))return 1;
+        helper.lpszClassName=L"EVA_Window";if(!RegisterClassW(&helper))return 1;
+        helper.hbrBackground=static_cast<HBRUSH>(GetStockObject(WHITE_BRUSH));
+        helper.lpszClassName=L"EVA_Window_Dblclk";if(!RegisterClassW(&helper))return 1;}
     const auto window = CreateWindowExW(automated ? WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW : 0,
         wc.lpszClassName, L"WindowShade Fixture - synthetic only", automated ? WS_POPUP : WS_OVERLAPPEDWINDOW,
         automated ? 0 : 80, automated ? 0 : 80, 640, 720, nullptr, nullptr, instance, nullptr);

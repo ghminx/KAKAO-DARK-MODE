@@ -127,6 +127,155 @@ int main() {
         check_hresult(context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped));
         const auto grayEdge = pixel(171, 30) & 0xffffff;
         check((grayEdge & 255) == ((grayEdge >> 8) & 255) && (grayEdge & 255) == ((grayEdge >> 16) & 255), "clear_type_gray_text_without_black_core_is_neutral");
-        context->Unmap(staging.get(), 0); return failed ? 1 : 0;
+        context->Unmap(staging.get(), 0);
+        fill(0,0,width,height,0xffb2c7d9);
+        fill(150, 80, 160, 80, 0xffffffff); fill(160, 90, 70, 2, 0xff000000);
+        fill(280, 95, 20, 25, 0xff888888); fill(160, 142, 75, 3, 0xff0088ff);
+        views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
+        context->UpdateSubresource(input.get(), 0, nullptr, source.data(), allocation * 4, 0);
+        mask.Update(context.get(), view.get(), width, height, 96, background, {0,.95f,1,1});
+        settings.exclude = {0,.95f,1,1}; context->UpdateSubresource(buffer.get(), 0, nullptr, &settings, 0, 0);
+        views[0] = view.get(); views[1] = mask.maskView.get(); context->PSSetShaderResources(0, 2, views);
+        context->Draw(3, 0); context->CopyResource(staging.get(), output.get());
+        check_hresult(context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped));
+        check(pixel(240,130)==0xff282828,"gray_zip_icon_with_bottom_links_is_a_file_card");
+        context->Unmap(staging.get(), 0);
+        fill(130,20,170,20,0xff000000);fill(170,24,1,12,0xffffffff);
+        fill(169,24,1,12,0xffff5a00);fill(171,24,1,12,0xff005aff);
+        views[0]=views[1]=nullptr;context->PSSetShaderResources(0,2,views);
+        context->UpdateSubresource(input.get(),0,nullptr,source.data(),allocation*4,0);
+        views[0]=view.get();views[1]=mask.maskView.get();context->PSSetShaderResources(0,2,views);
+        context->Draw(3,0);context->CopyResource(staging.get(),output.get());
+        check_hresult(context->Map(staging.get(),0,D3D11_MAP_READ,0,&mapped));
+        const auto selectedEdge=pixel(171,30)&0xffffff;
+        check((selectedEdge&255)==((selectedEdge>>8)&255)&&(selectedEdge&255)==((selectedEdge>>16)&255),"selected_white_glyph_on_black_has_no_saturated_color_fringe");
+        context->Unmap(staging.get(), 0);
+        fill(0,0,width,height,0xffb2c7d9);fill(20,80,90,8,0xffffffff);
+        views[0]=views[1]=nullptr;context->PSSetShaderResources(0,2,views);context->UpdateSubresource(input.get(),0,nullptr,source.data(),allocation*4,0);
+        mask.Update(context.get(),view.get(),width,height,96,background,{0,.95f,1,1},{0,80.f/height,1,.75f});
+        views[0]=view.get();views[1]=mask.maskView.get();context->PSSetShaderResources(0,2,views);context->Draw(3,0);context->CopyResource(staging.get(),output.get());
+        check_hresult(context->Map(staging.get(),0,D3D11_MAP_READ,0,&mapped));
+        check(pixel(50,84)==0xffffffff,"white_photo_clipped_at_chat_viewport_stays_white");
+        context->Unmap(staging.get(), 0);
+        bool scrollingWhitePreserved = true;
+        for (const UINT visibleHeight : {8u, 24u, 32u, 36u, 48u}) {
+            fill(0, 0, width, height, 0xffb2c7d9); fill(20, 80, 260, visibleHeight, 0xffffffff);
+            views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
+            context->UpdateSubresource(input.get(), 0, nullptr, source.data(), allocation * 4, 0);
+            mask.Update(context.get(), view.get(), width, height, 96, background, {0,.95f,1,1}, {0,80.f/height,1,.75f});
+            views[0] = view.get(); views[1] = mask.maskView.get(); context->PSSetShaderResources(0, 2, views);
+            context->Draw(3, 0); context->CopyResource(staging.get(), output.get());
+            check_hresult(context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped));
+            scrollingWhitePreserved &= pixel(150,80+visibleHeight/2) == 0xffffffff;
+            context->Unmap(staging.get(), 0);
+        }
+        check(scrollingWhitePreserved, "scrolling_photo_does_not_flip_at_size_and_aspect_thresholds");
+        bool dateSurfaceStable = true;
+        for (UINT top = 80; top < 90; ++top) {
+            fill(0, 0, width, height, 0xffb2c7d9); fill(75, top, 170, 31, 0xffa0b3c3);
+            fill(130, top+8, 50, 3, 0xff000000);
+            views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
+            context->UpdateSubresource(input.get(), 0, nullptr, source.data(), allocation * 4, 0);
+            mask.Update(context.get(), view.get(), width, height, 96, background, {0,.95f,1,1}, {0,60.f/height,1,.8f});
+            views[0] = view.get(); views[1] = mask.maskView.get(); context->PSSetShaderResources(0, 2, views);
+            context->Draw(3, 0); context->CopyResource(staging.get(), output.get());
+            check_hresult(context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped));
+            dateSurfaceStable &= pixel(160,top+20) == 0xff1a1a1a;
+            context->Unmap(staging.get(), 0);
+        }
+        check(dateSurfaceStable, "centered_tinted_date_badge_stays_dark_while_scrolling");
+        bool outlinedCardsGray = true;
+        for (const UINT32 iconColor : {0xff008844u, 0xffee2222u}) {
+            fill(0, 0, width, height, 0xffb2c7d9); fill(150, 80, 160, 80, 0xffffffff);
+            fill(160, 90, 70, 2, 0xff000000); fill(280, 95, 20, 25, iconColor);
+            fill(282, 97, 16, 21, 0xffffffff); fill(160, 142, 75, 3, 0xff0088ff);
+            views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
+            context->UpdateSubresource(input.get(), 0, nullptr, source.data(), allocation * 4, 0);
+            mask.Update(context.get(), view.get(), width, height, 96, background, {0,.95f,1,1});
+            views[0] = view.get(); views[1] = mask.maskView.get(); context->PSSetShaderResources(0, 2, views);
+            context->Draw(3, 0); context->CopyResource(staging.get(), output.get());
+            check_hresult(context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped));
+            outlinedCardsGray &= pixel(240,130) == 0xff282828;
+            context->Unmap(staging.get(), 0);
+        }
+        check(outlinedCardsGray, "colored_outline_file_icons_with_blue_links_are_gray_cards");
+        bool stackedCardsStable = true;
+        for (UINT shift = 0; shift < 5; ++shift) {
+            fill(0, 0, width, height, 0xffb2c7d9);
+            for (UINT index = 0; index < 3; ++index) {
+                const UINT y = 60 + index*47 + shift;
+                fill(150,y,160,45,0xffffffff); fill(160,y+7,55,2,0xff000000);
+                fill(280,y+7,18,15,0xff008844); fill(160,y+35,55,2,0xff0088ff);
+            }
+            views[0] = views[1] = nullptr; context->PSSetShaderResources(0, 2, views);
+            context->UpdateSubresource(input.get(), 0, nullptr, source.data(), allocation * 4, 0);
+            mask.Update(context.get(), view.get(), width, height, 96, background, {0,.95f,1,1});
+            views[0] = view.get(); views[1] = mask.maskView.get(); context->PSSetShaderResources(0, 2, views);
+            context->Draw(3, 0); context->CopyResource(staging.get(), output.get());
+            check_hresult(context->Map(staging.get(), 0, D3D11_MAP_READ, 0, &mapped));
+            for (UINT index = 0; index < 3; ++index) stackedCardsStable &= pixel(240,85+index*47+shift) == 0xff282828;
+            context->Unmap(staging.get(), 0);
+        }
+        check(stackedCardsStable, "stacked_file_cards_keep_separate_dark_surfaces_while_scrolling");
+        fill(0,0,width,height,0xffb2c7d9);
+        for (UINT index=0; index<3; ++index) {
+            const UINT y=60+index*47;
+            fill(150,y,160,45,0xffffffff); fill(160,y+7,55,2,0xff000000);
+            fill(280,y+7,18,15,0xff008844); fill(160,y+35,55,2,0xff0088ff);
+        }
+        fill(0,0,width,80,0xffb2c7d9); fill(20,80,90,20,0xffffffff);
+        mask.cardSpans.clear();
+        views[0]=views[1]=nullptr; context->PSSetShaderResources(0,2,views);
+        context->UpdateSubresource(input.get(),0,nullptr,source.data(),allocation*4,0);
+        mask.Update(context.get(),view.get(),width,height,96,background,{0,.95f,1,1},{0,80.f/height,1,.95f});
+        views[0]=view.get(); views[1]=mask.maskView.get(); context->PSSetShaderResources(0,2,views);
+        context->Draw(3,0); context->CopyResource(staging.get(),output.get());
+        check_hresult(context->Map(staging.get(),0,D3D11_MAP_READ,0,&mapped));
+        check(pixel(240,88)==0xff282828,"clipped_file_card_uses_complete_neighbor_column");
+        check(pixel(50,85)==0xffffffff,"clipped_white_photo_in_different_column_is_preserved");
+        context->Unmap(staging.get(),0);
+        fill(0,0,width,height,0xffb2c7d9); fill(110,70,200,110,0xffffffff);
+        fill(125,80,80,2,0xff000000); fill(125,164,75,3,0xff0088ff);
+        fill(250,80,50,16,0xff151515); fill(254,83,12,8,0xff3399cc);
+        fill(260,108,30,2,0xff000000); fill(250,126,50,4,0xff777777);
+        views[0]=views[1]=nullptr; context->PSSetShaderResources(0,2,views);
+        context->UpdateSubresource(input.get(),0,nullptr,source.data(),allocation*4,0);
+        mask.Update(context.get(),view.get(),width,height,96,background,{0,.95f,1,1});
+        views[0]=view.get(); views[1]=mask.maskView.get(); context->PSSetShaderResources(0,2,views);
+        context->Draw(3,0); context->CopyResource(staging.get(),output.get());
+        check_hresult(context->Map(staging.get(),0,D3D11_MAP_READ,0,&mapped));
+        check(pixel(270,120)==0xffffffff && pixel(280,85)==0xff151515 && pixel(258,86)==0xff3399cc,
+            "attachment_preview_preserves_white_dark_and_colored_pixels");
+        context->Unmap(staging.get(),0);
+        fill(0,0,width,height,0xffb2c7d9);fill(130,20,170,20,0xffffffff);
+        fill(170,24,1,12,0xff000000);fill(169,24,1,12,0xffff5a00);fill(171,24,1,12,0xff005aff);
+        fill(230,24,2,12,0xff0088ff);fill(229,24,1,12,0xff80c4ff);fill(232,24,1,12,0xff80c4ff);
+        views[0]=views[1]=nullptr;context->PSSetShaderResources(0,2,views);
+        context->UpdateSubresource(input.get(),0,nullptr,source.data(),allocation*4,0);
+        mask.Update(context.get(),view.get(),width,height,96,background,{0,.95f,1,1});
+        views[0]=view.get();views[1]=mask.maskView.get();context->PSSetShaderResources(0,2,views);
+        context->Draw(3,0);context->CopyResource(staging.get(),output.get());
+        check_hresult(context->Map(staging.get(),0,D3D11_MAP_READ,0,&mapped));
+        check(std::abs(int(pixel(169,30)&255)-int(pixel(171,30)&255))<=1,
+            "opposite_clear_type_edges_have_equal_grayscale_coverage");
+        check(((pixel(229,30)>>16)&255)<20 && (pixel(229,30)&255)>100 && (pixel(229,30)&255)<170,
+            "blue_text_edge_recomposited_without_white_backdrop");
+        context->Unmap(staging.get(),0);
+        // 윤곽선 때문에 완전한 직선 혼합에서 벗어난 실제 프로필 경계 재현
+        fill(0,0,width,height,0xffffffff); fill(20,80,90,90,0xff94bfe7);
+        fill(20,100,1,12,0xffe7ecf0); fill(21,100,1,12,0xffc8d7e4);
+        fill(60,110,20,20,0xffffffff);
+        views[0]=views[1]=nullptr;context->PSSetShaderResources(0,2,views);
+        context->UpdateSubresource(input.get(),0,nullptr,source.data(),allocation*4,0);
+        const float whiteBackground[]{1,1,1,0};
+        mask.Update(context.get(),view.get(),width,height,96,whiteBackground,{});
+        settings.backgroundKnown=0;settings.exclude={};context->UpdateSubresource(buffer.get(),0,nullptr,&settings,0,0);
+        views[0]=view.get();views[1]=mask.maskView.get();context->PSSetShaderResources(0,2,views);
+        context->Draw(3,0);context->CopyResource(staging.get(),output.get());
+        check_hresult(context->Map(staging.get(),0,D3D11_MAP_READ,0,&mapped));
+        check(((pixel(20,105)>>16)&255)<130,"profile_white_matte_edge_is_recomposited");
+        check(pixel(65,120)==0xffffffff,"genuine_white_inside_profile_is_preserved");
+        context->Unmap(staging.get(),0);
+        return failed ? 1 : 0;
     } catch (const winrt::hresult_error& error) { std::cerr << "GPU test error " << static_cast<unsigned long>(error.code()) << '\n'; return 2; }
 }

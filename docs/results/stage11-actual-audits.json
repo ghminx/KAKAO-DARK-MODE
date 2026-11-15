@@ -1,0 +1,42 @@
+[
+  {
+    "condition": "stack-before",
+    "samples": 321,
+    "positions": 20,
+    "hidden": 0,
+    "source_above_dark_surface": 5,
+    "top_uncovered": 39,
+    "aligned_top_uncovered": 37,
+    "maximum_position_offset_px": 16
+  },
+  {
+    "condition": "transparent-live-after",
+    "samples": 321,
+    "positions": 41,
+    "hidden": 0,
+    "source_above_dark_surface": 20,
+    "top_uncovered": 0,
+    "aligned_top_uncovered": 0,
+    "maximum_position_offset_px": 20
+  },
+  {
+    "condition": "owned-switches",
+    "samples": 306,
+    "positions": 4,
+    "hidden": 0,
+    "source_above_dark_surface": 0,
+    "top_uncovered": 0,
+    "aligned_top_uncovered": 0,
+    "maximum_position_offset_px": 0
+  },
+  {
+    "condition": "owned-drag",
+    "samples": 320,
+    "positions": 43,
+    "hidden": 0,
+    "source_above_dark_surface": 0,
+    "top_uncovered": 1,
+    "aligned_top_uncovered": 0,
+    "maximum_position_offset_px": 16
+  }
+]

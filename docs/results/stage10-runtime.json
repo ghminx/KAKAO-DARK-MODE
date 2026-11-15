@@ -1,0 +1,19 @@
+{
+  "condition": "normal_product_three_visible_surfaces",
+  "samples": 18,
+  "elapsed_first_ms": 10016,
+  "elapsed_last_ms": 180016,
+  "captures": 3,
+  "devices": 1,
+  "errors": 0,
+  "ram_mean_MiB": 61.55,
+  "ram_max_MiB": 61.61,
+  "private_commit_mean_MiB": 61.38,
+  "gpu_local_mean_MiB": 28.99,
+  "capture_buffers_per_window": 1,
+  "output_buffers_per_window": 2,
+  "media_grid_maximum": [
+    192,
+    192
+  ]
+}

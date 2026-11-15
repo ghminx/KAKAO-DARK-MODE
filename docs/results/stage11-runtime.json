@@ -1,0 +1,19 @@
+{
+  "condition": "normal_product_six_surfaces",
+  "samples": 20,
+  "elapsed_first_ms": 10015,
+  "elapsed_last_ms": 200015,
+  "surfaces": 6,
+  "devices": 1,
+  "errors": 0,
+  "ram_mean_MiB": 63.21,
+  "ram_max_MiB": 63.41,
+  "private_commit_mean_MiB": 64.47,
+  "gpu_local_mean_MiB": 40.0,
+  "capture_buffers_per_window": 1,
+  "output_buffers_per_window": 2,
+  "maximum_media_grid": [
+    192,
+    192
+  ]
+}

@@ -1,0 +1,3 @@
+{"test": "live_chat_profile_matte", "result": "PASS", "edge_samples": 4, "output_rgb": [[35, 41, 47], [52, 62, 71], [35, 41, 46], [71, 83, 95]]}
+{"test": "live_main_profile_matte", "result": "PASS", "edge_samples": 4, "output_rgb": [[93, 99, 105], [82, 93, 104], [98, 119, 139], [70, 77, 83]]}
+{"test": "live_photo_interior_original_colors", "result": "PASS", "pixels": 135000, "changed_pixels": 0}

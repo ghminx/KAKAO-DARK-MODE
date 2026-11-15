@@ -1,0 +1,8 @@
+{
+  "build_sha256": "BC76E1C8BFE3E55C2BE1EE68DA05D102C28E4B5921C43BA53536D39B45616975",
+  "deployed_sha256": "BC76E1C8BFE3E55C2BE1EE68DA05D102C28E4B5921C43BA53536D39B45616975",
+  "bytes": 296960,
+  "dark": true,
+  "startup": true,
+  "startup_path_matches": true
+}

@@ -1,0 +1,11 @@
+{
+  "test": "actual_kakao_drag_region_audit",
+  "samples": 488,
+  "distinct_positions": 136,
+  "horizontal_travel_px": 199,
+  "hidden_samples": 0,
+  "moving_samples": 170,
+  "exposed_strip_samples": 488,
+  "exposed_strip_holes": 0,
+  "constant_size": true
+}

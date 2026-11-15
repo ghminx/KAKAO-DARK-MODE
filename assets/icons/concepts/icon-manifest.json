@@ -1,0 +1,218 @@
+{
+  "status": "approved",
+  "authoring": "VectorCraft",
+  "recommended": "a",
+  "icons": [
+    {
+      "concept": "a",
+      "role": "app",
+      "path": "a-moon-chat/app.ico",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ],
+      "bytes": 15168
+    },
+    {
+      "concept": "a",
+      "role": "tray-dark-on",
+      "path": "a-moon-chat/tray-dark-on.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 2053
+    },
+    {
+      "concept": "a",
+      "role": "tray-dark-off",
+      "path": "a-moon-chat/tray-dark-off.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 2153
+    },
+    {
+      "concept": "a",
+      "role": "tray-light-on",
+      "path": "a-moon-chat/tray-light-on.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 2119
+    },
+    {
+      "concept": "a",
+      "role": "tray-light-off",
+      "path": "a-moon-chat/tray-light-off.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 2185
+    },
+    {
+      "concept": "b",
+      "role": "app",
+      "path": "b-layered-window/app.ico",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ],
+      "bytes": 14215
+    },
+    {
+      "concept": "b",
+      "role": "tray-dark-on",
+      "path": "b-layered-window/tray-dark-on.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 2407
+    },
+    {
+      "concept": "b",
+      "role": "tray-dark-off",
+      "path": "b-layered-window/tray-dark-off.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 2327
+    },
+    {
+      "concept": "b",
+      "role": "tray-light-on",
+      "path": "b-layered-window/tray-light-on.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 2304
+    },
+    {
+      "concept": "b",
+      "role": "tray-light-off",
+      "path": "b-layered-window/tray-light-off.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 2423
+    },
+    {
+      "concept": "c",
+      "role": "app",
+      "path": "c-dark-d/app.ico",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256
+      ],
+      "bytes": 12618
+    },
+    {
+      "concept": "c",
+      "role": "tray-dark-on",
+      "path": "c-dark-d/tray-dark-on.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 1893
+    },
+    {
+      "concept": "c",
+      "role": "tray-dark-off",
+      "path": "c-dark-d/tray-dark-off.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 1970
+    },
+    {
+      "concept": "c",
+      "role": "tray-light-on",
+      "path": "c-dark-d/tray-light-on.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 1890
+    },
+    {
+      "concept": "c",
+      "role": "tray-light-off",
+      "path": "c-dark-d/tray-light-off.ico",
+      "sizes": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "bytes": 2005
+    },
+    {
+      "concept": "a",
+      "role": "header",
+      "path": "a-moon-chat/header.ico",
+      "sizes": [
+        32,
+        48,
+        64,
+        96
+      ],
+      "bytes": 4135
+    }
+  ],
+  "selected": "a",
+  "applied_concept": "a",
+  "runtime_resource_ids": {
+    "app": 101,
+    "header": 102,
+    "tray-dark-on": 103,
+    "tray-dark-off": 104,
+    "tray-light-on": 105,
+    "tray-light-off": 106
+  }
+}

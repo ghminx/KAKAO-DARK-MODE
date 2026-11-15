@@ -1,0 +1,2 @@
+{"test":"retiring_target_keeps_list_valid_during_window_callbacks","result":"PASS"}
+{"test":"release_hides_state_before_window_callbacks","result":"PASS"}

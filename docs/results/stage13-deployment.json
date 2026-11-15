@@ -1,0 +1,15 @@
+{
+  "sha256": "AADCBD6B46C2417C4E384B5023D757202CE7ECFC4B2262A199FFBCDDE9371671",
+  "build_matches": true,
+  "binary_bytes": 290304,
+  "normal_running": true,
+  "deployed_path_running": true,
+  "startup_points_to_deployed_binary": true,
+  "dark_setting": true,
+  "startup_setting": true,
+  "diagnostic_processes": 0,
+  "synthetic_processes": 0,
+  "last_captures": 3,
+  "last_overlays": 3,
+  "last_errors": 0
+}

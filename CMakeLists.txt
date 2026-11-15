@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(WindowShade VERSION 0.5.0 LANGUAGES CXX)
+project(WindowShade VERSION 0.5.0 LANGUAGES CXX RC)
 if(NOT WIN32)
   message(FATAL_ERROR "Windows SDK and MSVC are required")
 endif()
@@ -21,11 +21,11 @@ add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/generated/media.h"
   COMMAND "${FXC}" /nologo /O3 /T cs_5_0 /E CS /Vn media_bytes
     /Fh "${CMAKE_CURRENT_BINARY_DIR}/generated/media.h" "${CMAKE_CURRENT_SOURCE_DIR}/src/media.hlsl"
   DEPENDS src/media.hlsl VERBATIM)
-add_executable(WindowShade.Poc WIN32 src/poc.cpp src/profile.cpp src/app.manifest
+add_executable(WindowShade.Poc WIN32 src/poc.cpp src/profile.cpp src/app.manifest src/app.rc
   "${CMAKE_CURRENT_BINARY_DIR}/generated/vs.h" "${CMAKE_CURRENT_BINARY_DIR}/generated/ps.h" "${CMAKE_CURRENT_BINARY_DIR}/generated/media.h")
-target_include_directories(WindowShade.Poc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
+target_include_directories(WindowShade.Poc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated" "${CMAKE_CURRENT_SOURCE_DIR}/assets/icons/concepts/a-moon-chat")
 set_target_properties(WindowShade.Poc PROPERTIES OUTPUT_NAME WindowShade)
-target_link_libraries(WindowShade.Poc PRIVATE d3d11 dxgi dcomp dwmapi windowsapp psapi shell32 wtsapi32 advapi32)
+target_link_libraries(WindowShade.Poc PRIVATE d3d11 dxgi dcomp dwmapi windowsapp psapi shell32 wtsapi32 advapi32 comctl32)
 add_executable(WindowShade.Fixture WIN32 tools/fixture.cpp src/app.manifest)
 target_link_libraries(WindowShade.Fixture PRIVATE comctl32 shell32 imm32)
 add_executable(WindowShade.InputCheck tools/input_check.cpp src/profile.cpp src/app.manifest)
@@ -48,3 +48,9 @@ target_link_libraries(WindowShade.FrameCheck PRIVATE d3d11 windowsapp)
 add_dependencies(WindowShade.FrameCheck WindowShade.Poc)
 add_executable(WindowShade.BorderCheck tools/border_check.cpp)
 target_link_libraries(WindowShade.BorderCheck PRIVATE windowsapp)
+add_executable(WindowShade.CleanupCheck tools/cleanup_check.cpp)
+target_link_libraries(WindowShade.CleanupCheck PRIVATE windowsapp)
+add_executable(WindowShade.LifecycleCheck tools/lifecycle_check.cpp src/profile.cpp src/app.manifest src/app.rc)
+target_include_directories(WindowShade.LifecycleCheck PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated" "${CMAKE_CURRENT_SOURCE_DIR}/assets/icons/concepts/a-moon-chat")
+target_link_libraries(WindowShade.LifecycleCheck PRIVATE d3d11 dxgi dcomp dwmapi windowsapp psapi shell32 wtsapi32 advapi32 comctl32)
+add_dependencies(WindowShade.LifecycleCheck WindowShade.Poc)

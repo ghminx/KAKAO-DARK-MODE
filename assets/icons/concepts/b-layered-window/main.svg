@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <title>KAKAO DARK 겹친 창</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="앱_아이콘_바탕" data-name="앱 아이콘 바탕" d="M29.98 1 L98.02 1 C114.025 1 127 13.975 127 29.98 L127 98.02 C127 114.025 114.025 127 98.02 127 L29.98 127 C13.975 127 1 114.025 1 98.02 L1 29.98 C1 13.975 13.975 1 29.98 1 Z" fill="#17191e" stroke="#3a3e46" stroke-width="0.984" stroke-miterlimit="10"/>
+    <path id="뒤쪽_창" data-name="뒤쪽 창" d="M34.469 87.625 L31.516 87.625 C28.267 87.625 25.609 84.967 25.609 81.719 L25.609 34.469 C25.609 29.448 29.448 25.609 34.469 25.609 L78.766 25.609 C83.786 25.609 87.625 29.448 87.625 34.469" fill="none" stroke="#f2f2f2" stroke-width="7.383" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="다크_창" data-name="다크 창" d="M55.141 43.328 L93.531 43.328 C98.552 43.328 102.391 47.167 102.391 52.188 L102.391 93.531 C102.391 98.552 98.552 102.391 93.531 102.391 L55.141 102.391 C50.12 102.391 46.281 98.552 46.281 93.531 L46.281 52.188 C46.281 47.167 50.12 43.328 55.141 43.328 Z M46.281 61.047 L102.391 61.047" fill="none" stroke="#fde500" stroke-width="7.383" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
